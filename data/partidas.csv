@@ -1,0 +1,1726 @@
+jogo_id,rodada,data_utc,mandante,visitante,gols_mandante,gols_visitante,gols_mandante_1t,gols_visitante_1t,arbitro,estadio
+15237889,1,1769637600,Atlético Mineiro,Palmeiras,2,2,1,1,Bruno Arleu de Araujo,Arena MRV
+15237891,1,1769637600,Coritiba,Red Bull Bragantino,0,1,0,0,Paulo Cesar Zanovelli da Silva,Estádio Major Antônio Couto Pereira
+15237890,1,1769637600,Internacional,Athletico,0,1,0,1,Flavio Rodrigues De Souza,Estádio Beira-Rio
+15237892,1,1769637600,Vitória,Remo,2,0,0,0,Ramon Abatti Abel,Estádio Manoel Barradas
+15237884,1,1769639400,Fluminense,Grêmio,2,1,0,0,Davi de Oliveira Lacerda,Estádio do Maracanã
+15237893,1,1769641200,Chapecoense,Santos,4,2,1,1,Savio Pereira Sampaio,Arena Condá
+15237887,1,1769641200,Corinthians,Bahia,1,2,1,2,Anderson Daronco,Estádio Urbano Caldeira
+15237886,1,1769646600,São Paulo,Flamengo,2,1,0,0,Wilton Pereira Sampaio,MorumBIS
+15237888,1,1769727600,Mirassol,Vasco da Gama,2,1,1,1,Rodrigo Jose Pereira de Lima,Estádio José Maria de Campos Maia
+15237885,1,1769733000,Botafogo,Cruzeiro,4,0,0,0,Matheus Delgado Candançan,Estádio Nilton Santos
+15237894,2,1770242400,Flamengo,Internacional,1,1,0,1,Rodrigo Jose Pereira de Lima,Estádio do Maracanã
+15237898,2,1770242400,Red Bull Bragantino,Atlético Mineiro,1,0,1,0,Lucas Paulo Torezin,Estádio Cícero de Souza Marques
+15237903,2,1770246000,Remo,Mirassol,2,2,2,0,Alex Gomes Stefano,Mangueirão
+15237896,2,1770246000,Santos,São Paulo,1,1,1,0,Anderson Daronco,Estádio Urbano Caldeira
+15237900,2,1770251400,Grêmio,Botafogo,5,3,1,2,Felipe Fernandes de Lima,Arena do Grêmio
+15237897,2,1770251400,Palmeiras,Vitória,5,1,3,0,Savio Pereira Sampaio,Arena Barueri
+15237902,2,1770328800,Bahia,Fluminense,1,1,0,1,Matheus Delgado Candançan,Arena Fonte Nova
+15237895,2,1770332400,Vasco da Gama,Chapecoense,1,1,0,0,Wilton Pereira Sampaio,Estádio São Januário
+15237899,2,1770337800,Cruzeiro,Coritiba,1,2,1,1,Bruno Arleu de Araujo,Governador Magalhães Pinto
+15369877,2,1771540200,Athletico,Corinthians,0,1,0,1,Rodrigo Jose Pereira de Lima,Arena da Baixada
+15237912,3,1770769800,Vitória,Flamengo,1,2,0,2,Raphael Claus,Estádio Manoel Barradas
+15237913,3,1770847200,Chapecoense,Coritiba,3,3,1,1,Wagner do Nascimento Magalhaes,Arena Condá
+15237908,3,1770847200,Mirassol,Cruzeiro,2,2,1,1,Braulio Da Silva Machado,Estádio José Maria de Campos Maia
+15237909,3,1770850800,Atlético Mineiro,Remo,3,3,1,1,Matheus Delgado Candançan,Arena MRV
+15237906,3,1770856200,São Paulo,Grêmio,2,0,1,0,Savio Pereira Sampaio,MorumBIS
+15237905,3,1770856200,Vasco da Gama,Bahia,0,1,0,1,Paulo Cesar Zanovelli da Silva,Estádio São Januário
+15237911,3,1770933600,Athletico,Santos,2,1,1,1,Ramon Abatti Abel,Arena da Baixada
+15237904,3,1770935400,Fluminense,Botafogo,1,0,0,0,Rafael Rodrigo Klein,Estádio do Maracanã
+15237907,3,1770937200,Corinthians,Red Bull Bragantino,2,0,0,0,Felipe Fernandes de Lima,Neo Química Arena
+15237910,3,1770942600,Internacional,Palmeiras,1,3,1,1,Davi de Oliveira Lacerda,Estádio Beira-Rio
+15237918,4,1772056800,Red Bull Bragantino,Athletico,1,1,1,0,Wagner do Nascimento Magalhaes,Estádio Cícero de Souza Marques
+15237924,4,1772056800,Remo,Internacional,1,1,1,1,Bruno Arleu de Araujo,Mangueirão
+15237922,4,1772058600,Coritiba,São Paulo,0,1,0,0,Wilton Pereira Sampaio,Estádio Major Antônio Couto Pereira
+15237919,4,1772060400,Cruzeiro,Corinthians,1,1,1,0,Davi de Oliveira Lacerda,Governador Magalhães Pinto
+15237921,4,1772065800,Grêmio,Atlético Mineiro,2,1,0,0,Raphael Claus,Arena do Grêmio
+15237917,4,1772065800,Palmeiras,Fluminense,2,1,2,1,Felipe Fernandes de Lima,Arena Barueri
+15237916,4,1772143200,Santos,Vasco da Gama,2,1,1,1,Rafael Rodrigo Klein,Estádio Urbano Caldeira
+16390771,4,1784327400,Bahia,Chapecoense,2,0,2,0,Paulo Cesar Zanovelli da Silva,Arena Fonte Nova
+16390770,4,1784845800,Botafogo,Vitória,0,0,0,0,Jonathan Benkenstein Pinheiro,Estádio Nilton Santos
+15237929,5,1773189000,Mirassol,Santos,2,2,1,0,Raphael Claus,Estádio José Maria de Campos Maia
+15237930,5,1773266400,Atlético Mineiro,Internacional,1,0,1,0,Ramon Abatti Abel,Arena MRV
+15237933,5,1773270000,Bahia,Vitória,1,1,1,1,Rafael Rodrigo Klein,Arena Fonte Nova
+15237928,5,1773275400,Corinthians,Coritiba,0,2,0,1,Paulo Cesar Zanovelli da Silva,Neo Química Arena
+15237925,5,1773275400,Flamengo,Cruzeiro,2,0,1,0,Flavio Rodrigues De Souza,Estádio do Maracanã
+15237934,5,1773352800,Remo,Fluminense,0,2,0,1,Wilton Pereira Sampaio,Mangueirão
+15237926,5,1773354600,Vasco da Gama,Palmeiras,2,1,0,1,Savio Pereira Sampaio,Estádio São Januário
+15237927,5,1773356400,São Paulo,Chapecoense,2,0,0,0,Lucas Casagrande,Estádio Doutor Oswaldo Teixeira Duarte
+15237931,5,1773361800,Grêmio,Red Bull Bragantino,1,1,1,0,Davi de Oliveira Lacerda,Arena do Grêmio
+15651590,5,1774823400,Athletico,Botafogo,4,1,2,1,Paulo Cesar Zanovelli da Silva,Arena da Baixada
+15237943,6,1773523800,Vitória,Atlético Mineiro,2,0,1,0,Joao Vitor Gobi,Estádio Manoel Barradas
+15237936,6,1773531000,Botafogo,Flamengo,0,3,0,2,Anderson Daronco,Estádio Nilton Santos
+15237935,6,1773601200,Fluminense,Athletico,3,2,2,1,Matheus Delgado Candançan,Estádio do Maracanã
+15237941,6,1773601200,Internacional,Bahia,0,1,0,1,Fernando Antonio Mendes de Salles Nascimento Filho,Estádio Beira-Rio
+15237937,6,1773601200,Santos,Corinthians,1,1,1,1,Flavio Rodrigues De Souza,Estádio Urbano Caldeira
+15237942,6,1773610200,Coritiba,Remo,1,0,1,0,Rafael Rodrigo Klein,Estádio Major Antônio Couto Pereira
+15237938,6,1773610200,Palmeiras,Mirassol,1,0,1,0,Rodrigo Jose Pereira de Lima,Nubank Parque
+15237940,6,1773617400,Cruzeiro,Vasco da Gama,3,3,1,0,Lucas Paulo Torezin,Governador Magalhães Pinto
+15237939,6,1773617400,Red Bull Bragantino,São Paulo,1,2,1,0,Bruno Arleu de Araujo,Estádio Cícero de Souza Marques
+15237944,6,1773702000,Chapecoense,Grêmio,1,1,1,1,Bruno Pereira Vasconcelos,Arena Condá
+15237953,7,1773871200,Bahia,Red Bull Bragantino,2,0,2,0,Ramon Abatti Abel,Arena Fonte Nova
+15237948,7,1773871200,Palmeiras,Botafogo,2,1,1,0,Rafael Rodrigo Klein,Nubank Parque
+15237952,7,1773873000,Athletico,Cruzeiro,2,1,2,0,Rodrigo Jose Pereira de Lima,Arena da Baixada
+15237950,7,1773874800,Atlético Mineiro,São Paulo,1,0,0,0,Fernando Antonio Mendes de Salles Nascimento Filho,Arena MRV
+15237949,7,1773874800,Mirassol,Coritiba,0,1,0,0,Bruno Arleu de Araujo,Estádio José Maria de Campos Maia
+15237947,7,1773880200,Santos,Internacional,1,2,0,0,Davi de Oliveira Lacerda,Estádio Urbano Caldeira
+15237946,7,1773880200,Vasco da Gama,Fluminense,3,2,0,1,Raphael Claus,Estádio do Maracanã
+15237951,7,1773957600,Grêmio,Vitória,2,0,1,0,Alex Gomes Stefano,Arena do Grêmio
+15237945,7,1773961200,Flamengo,Remo,3,0,1,0,Paulo Cesar Zanovelli da Silva,Estádio do Maracanã
+15237954,7,1773966600,Chapecoense,Corinthians,0,0,0,0,Wilton Pereira Sampaio,Arena Condá
+15237959,8,1774119600,Red Bull Bragantino,Botafogo,1,2,1,1,Lucas Casagrande,Estádio Cícero de Souza Marques
+15237955,8,1774128600,Fluminense,Atlético Mineiro,1,0,1,0,Flavio Rodrigues De Souza,Estádio do Maracanã
+15237957,8,1774137600,São Paulo,Palmeiras,0,1,0,1,Anderson Daronco,MorumBIS
+15237962,8,1774206000,Athletico,Coritiba,2,0,1,0,Raphael Claus,Arena da Baixada
+15237960,8,1774206000,Cruzeiro,Santos,0,0,0,0,Ramon Abatti Abel,Governador Magalhães Pinto
+15237964,8,1774206000,Remo,Bahia,4,1,1,1,Joao Vitor Gobi,Mangueirão
+15237956,8,1774206000,Vasco da Gama,Grêmio,2,1,2,1,Davi de Oliveira Lacerda,Estádio São Januário
+15237961,8,1774215000,Internacional,Chapecoense,2,0,1,0,Bruno Arleu de Araujo,Estádio Beira-Rio
+15237963,8,1774215000,Vitória,Mirassol,1,0,1,0,Wagner do Nascimento Magalhaes,Estádio Manoel Barradas
+15237958,8,1774222200,Corinthians,Flamengo,1,1,1,1,Rodrigo Jose Pereira de Lima,Neo Química Arena
+15237966,9,1775082600,Botafogo,Mirassol,3,2,2,1,Wilton Pereira Sampaio,Estádio Nilton Santos
+15237971,9,1775082600,Internacional,São Paulo,1,1,1,0,Lucas Casagrande,Estádio Beira-Rio
+15237973,9,1775084400,Bahia,Athletico,3,0,2,0,Jonathan Benkenstein Pinheiro,Arena Fonte Nova
+15237970,9,1775084400,Cruzeiro,Vitória,3,0,3,0,Yuri Elino Ferreira Da Cruz,Governador Magalhães Pinto
+15237972,9,1775086200,Coritiba,Vasco da Gama,1,1,0,1,Ramon Abatti Abel,Estádio Major Antônio Couto Pereira
+15237965,9,1775089800,Fluminense,Corinthians,3,1,2,0,Davi de Oliveira Lacerda,Estádio do Maracanã
+15235602,9,1775167200,Chapecoense,Atlético Mineiro,0,4,0,3,Joao Vitor Gobi,Arena Condá
+15237967,9,1775167200,Santos,Remo,2,0,1,0,Savio Pereira Sampaio,Estádio Urbano Caldeira
+15237968,9,1775176200,Palmeiras,Grêmio,2,1,1,0,Bruno Arleu de Araujo,Arena Barueri
+15237969,9,1775176200,Red Bull Bragantino,Flamengo,3,0,2,0,Fernando Antonio Mendes de Salles Nascimento Filho,Estádio Cícero de Souza Marques
+15235504,10,1775338200,São Paulo,Cruzeiro,4,1,2,0,Rodrigo Jose Pereira de Lima,MorumBIS
+15235507,10,1775345400,Coritiba,Fluminense,1,1,0,0,Rafael Rodrigo Klein,Estádio Major Antônio Couto Pereira
+15235514,10,1775347200,Vasco da Gama,Botafogo,1,2,0,0,Wagner do Nascimento Magalhaes,Estádio São Januário
+15235513,10,1775415600,Chapecoense,Vitória,1,1,0,0,Jonathan Benkenstein Pinheiro,Arena Condá
+15235503,10,1775421000,Atlético Mineiro,Athletico,2,1,1,0,Matheus Delgado Candançan,Arena MRV
+15235603,10,1775421000,Flamengo,Santos,3,1,0,0,Anderson Daronco,Estádio do Maracanã
+15235511,10,1775428200,Bahia,Palmeiras,1,2,0,1,Lucas Casagrande,Arena Fonte Nova
+15235509,10,1775428200,Corinthians,Internacional,0,1,0,0,Felipe Fernandes de Lima,Neo Química Arena
+15235518,10,1775430000,Mirassol,Red Bull Bragantino,0,1,0,0,Flavio Rodrigues De Souza,Estádio José Maria de Campos Maia
+15235505,10,1775431800,Grêmio,Remo,0,0,0,0,Edina Alves Batista,Arena do Grêmio
+15235542,11,1775935800,Remo,Vasco da Gama,1,1,0,0,Rodrigo Jose Pereira de Lima,Mangueirão
+15235517,11,1775935800,Vitória,São Paulo,2,0,1,0,Anderson Daronco,Estádio Manoel Barradas
+15235515,11,1775943000,Mirassol,Bahia,1,2,1,0,Paulo Cesar Zanovelli da Silva,Estádio José Maria de Campos Maia
+15235510,11,1775948400,Santos,Atlético Mineiro,1,0,0,0,Rafael Rodrigo Klein,Estádio Urbano Caldeira
+15235546,11,1775950200,Internacional,Grêmio,0,0,0,0,Bruno Arleu de Araujo,Estádio Beira-Rio
+15235543,11,1776002400,Athletico,Chapecoense,2,0,0,0,Andre Luis Skettino Policarpo Bento,Arena da Baixada
+15235508,11,1776020400,Botafogo,Coritiba,2,2,0,1,Davi de Oliveira Lacerda,Estádio Nilton Santos
+15235506,11,1776027600,Fluminense,Flamengo,1,2,0,1,Raphael Claus,Estádio do Maracanã
+15235512,11,1776029400,Corinthians,Palmeiras,0,0,0,0,Flavio Rodrigues De Souza,Neo Química Arena
+15235516,11,1776029400,Cruzeiro,Red Bull Bragantino,2,1,1,1,Ramon Abatti Abel,Governador Magalhães Pinto
+15235526,12,1776547800,Chapecoense,Botafogo,1,4,1,3,Matheus Delgado Candançan,Arena Condá
+15235520,12,1776547800,Vasco da Gama,São Paulo,2,1,0,1,Savio Pereira Sampaio,Estádio São Januário
+15235525,12,1776553200,Vitória,Corinthians,0,0,0,0,Alex Gomes Stefano,Estádio Manoel Barradas
+15235528,12,1776555000,Cruzeiro,Grêmio,2,0,0,0,Raphael Claus,Governador Magalhães Pinto
+15235523,12,1776607200,Internacional,Mirassol,1,2,0,2,Davi de Oliveira Lacerda,Estádio Beira-Rio
+15235524,12,1776625200,Coritiba,Atlético Mineiro,2,0,1,0,Fernando Antonio Mendes de Salles Nascimento Filho,Estádio Major Antônio Couto Pereira
+15235522,12,1776625200,Santos,Fluminense,2,3,1,1,Wilton Pereira Sampaio,Estádio Urbano Caldeira
+15235550,12,1776634200,Palmeiras,Athletico,1,0,1,0,Felipe Fernandes de Lima,Nubank Parque
+15235521,12,1776634200,Red Bull Bragantino,Remo,4,2,2,2,Jonathan Benkenstein Pinheiro,Estádio Cícero de Souza Marques
+15235519,12,1776637800,Flamengo,Bahia,2,0,1,0,Flavio Rodrigues De Souza,Estádio do Maracanã
+15235537,13,1777152600,Bahia,Santos,2,2,0,2,Ramon Abatti Abel,Arena Fonte Nova
+15235529,13,1777152600,Botafogo,Internacional,2,2,0,0,Fernando Antonio Mendes de Salles Nascimento Filho,Arena BRB Mané Garrincha
+15235536,13,1777152600,Remo,Cruzeiro,0,1,0,1,Wilton Pereira Sampaio,Mangueirão
+15235530,13,1777161600,São Paulo,Mirassol,1,0,0,0,Raphael Claus,Estádio Brinco de Ouro da Princesa
+15235531,13,1777230000,Corinthians,Vasco da Gama,1,0,1,0,Davi de Oliveira Lacerda,Neo Química Arena
+15235534,13,1777230000,Grêmio,Coritiba,1,0,1,0,Felipe Fernandes de Lima,Arena do Grêmio
+15235535,13,1777239000,Athletico,Vitória,3,1,1,1,Bruno Arleu de Araujo,Arena da Baixada
+15235532,13,1777239000,Red Bull Bragantino,Palmeiras,0,1,0,1,Joao Vitor Gobi,Estádio Cícero de Souza Marques
+15235533,13,1777246200,Atlético Mineiro,Flamengo,0,4,0,3,Rafael Rodrigo Klein,Arena MRV
+15235527,13,1777246200,Fluminense,Chapecoense,2,1,0,0,Savio Pereira Sampaio,Estádio do Maracanã
+15235541,14,1777748400,Botafogo,Remo,1,2,1,0,Rodrigo Jose Pereira de Lima,Estádio Nilton Santos
+15235540,14,1777757400,Palmeiras,Santos,1,1,0,1,Raphael Claus,Nubank Parque
+15235551,14,1777757400,Vitória,Coritiba,4,1,2,1,Rafael Rodrigo Klein,Estádio Manoel Barradas
+15235553,14,1777764600,Athletico,Grêmio,0,0,0,0,Savio Pereira Sampaio,Arena da Baixada
+15235548,14,1777766400,Cruzeiro,Atlético Mineiro,1,3,0,2,Flavio Rodrigues De Souza,Governador Magalhães Pinto
+15235538,14,1777834800,Flamengo,Vasco da Gama,2,2,1,0,Wilton Pereira Sampaio,Estádio do Maracanã
+15235539,14,1777834800,São Paulo,Bahia,2,2,1,0,Davi de Oliveira Lacerda,Estádio Cícero de Souza Marques
+15235549,14,1777843800,Chapecoense,Red Bull Bragantino,1,2,1,1,Paulo Cesar Zanovelli da Silva,Arena Condá
+15235545,14,1777843800,Internacional,Fluminense,2,0,1,0,Felipe Fernandes de Lima,Estádio Beira-Rio
+15235544,14,1777851000,Mirassol,Corinthians,2,1,2,0,Matheus Delgado Candançan,Estádio José Maria de Campos Maia
+15235556,15,1778353200,Coritiba,Internacional,2,2,1,0,Wagner do Nascimento Magalhaes,Estádio Major Antônio Couto Pereira
+15235547,15,1778360400,Fluminense,Vitória,2,2,1,0,Braulio Da Silva Machado,Estádio do Maracanã
+15235559,15,1778371200,Bahia,Cruzeiro,1,2,1,1,Rodrigo Jose Pereira de Lima,Arena Fonte Nova
+15235558,15,1778439600,Atlético Mineiro,Botafogo,1,1,1,0,Ramon Abatti Abel,Arena MRV
+15235565,15,1778445600,Remo,Palmeiras,1,1,1,1,Rafael Rodrigo Klein,Mangueirão
+15235554,15,1778448600,Corinthians,São Paulo,3,2,1,1,Anderson Daronco,Neo Química Arena
+15235563,15,1778448600,Mirassol,Chapecoense,1,1,0,0,Felipe Fernandes de Lima,Estádio José Maria de Campos Maia
+15235557,15,1778448600,Santos,Red Bull Bragantino,2,0,1,0,Alex Gomes Stefano,Estádio Urbano Caldeira
+15235555,15,1778452200,Grêmio,Flamengo,0,1,0,0,Davi de Oliveira Lacerda,Arena do Grêmio
+15235552,15,1778455800,Vasco da Gama,Athletico,1,0,1,0,Raphael Claus,Estádio São Januário
+15235566,16,1778967000,Atlético Mineiro,Mirassol,3,1,1,1,Lucas Casagrande,Arena MRV
+15235567,16,1778967000,Internacional,Vasco da Gama,4,1,2,0,Ramon Abatti Abel,Estádio Beira-Rio
+15235560,16,1778968800,Fluminense,São Paulo,2,1,2,0,Wilton Pereira Sampaio,Estádio do Maracanã
+15235564,16,1778976000,Palmeiras,Cruzeiro,1,1,1,1,Savio Pereira Sampaio,Nubank Parque
+15235562,16,1779026400,Santos,Coritiba,0,3,0,3,Paulo Cesar Zanovelli da Silva,Neo Química Arena
+15235573,16,1779044400,Bahia,Grêmio,1,1,0,0,Fernando Antonio Mendes de Salles Nascimento Filho,Arena Fonte Nova
+15235561,16,1779044400,Botafogo,Corinthians,3,1,2,1,Felipe Fernandes de Lima,Estádio Nilton Santos
+15235568,16,1779053400,Chapecoense,Remo,2,3,1,1,Alex Gomes Stefano,Arena Condá
+15235587,16,1779053400,Red Bull Bragantino,Vitória,2,0,1,0,Wagner do Nascimento Magalhaes,Estádio Cícero de Souza Marques
+15235588,16,1779057000,Athletico,Flamengo,1,1,1,0,Rafael Rodrigo Klein,Arena da Baixada
+15235570,17,1779566400,São Paulo,Botafogo,1,1,1,0,Lucas Casagrande,MorumBIS
+15235576,17,1779566400,Vitória,Internacional,2,0,1,0,Felipe Fernandes de Lima,Estádio Manoel Barradas
+15235575,17,1779573600,Grêmio,Santos,3,2,1,1,Bruno Arleu de Araujo,Arena do Grêmio
+15235577,17,1779573600,Mirassol,Fluminense,1,0,1,0,Savio Pereira Sampaio,Estádio José Maria de Campos Maia
+15235572,17,1779580800,Flamengo,Palmeiras,0,3,0,1,Davi de Oliveira Lacerda,Estádio do Maracanã
+15235574,17,1779649200,Cruzeiro,Chapecoense,2,1,1,0,Flavio Rodrigues De Souza,Governador Magalhães Pinto
+15235582,17,1779649200,Remo,Athletico,1,2,1,1,Rodrigo Jose Pereira de Lima,Mangueirão
+15235571,17,1779658200,Corinthians,Atlético Mineiro,1,0,0,0,Rafael Rodrigo Klein,Neo Química Arena
+15235569,17,1779665400,Vasco da Gama,Red Bull Bragantino,0,3,0,1,Fernando Antonio Mendes de Salles Nascimento Filho,Estádio São Januário
+15235578,17,1779750000,Coritiba,Bahia,3,2,0,1,Anderson Daronco,Estádio Major Antônio Couto Pereira
+15235589,18,1780167600,Athletico,Mirassol,1,0,0,0,Fernando Antonio Mendes de Salles Nascimento Filho,Arena da Baixada
+15235579,18,1780167600,Flamengo,Coritiba,3,0,1,0,Flavio Rodrigues De Souza,Estádio do Maracanã
+15235585,18,1780173000,Bahia,Botafogo,2,1,0,1,Davi de Oliveira Lacerda,Arena Fonte Nova
+15235583,18,1780173000,Grêmio,Corinthians,1,3,1,1,Lucas Paulo Torezin,Arena do Grêmio
+15235580,18,1780182000,Santos,Vitória,3,1,1,0,Rafael Rodrigo Klein,Estádio Urbano Caldeira
+15235584,18,1780236000,Red Bull Bragantino,Internacional,3,1,2,0,Alex Gomes Stefano,Estádio Cícero de Souza Marques
+15235581,18,1780254000,Palmeiras,Chapecoense,1,0,0,0,Felipe Fernandes de Lima,Nubank Parque
+15235590,18,1780254000,Vasco da Gama,Atlético Mineiro,0,1,0,1,Anderson Daronco,Estádio São Januário
+15235586,18,1780270200,Cruzeiro,Fluminense,1,1,0,1,Lucas Casagrande,Governador Magalhães Pinto
+15237974,18,1780270200,Remo,São Paulo,1,0,0,0,Jonathan Benkenstein Pinheiro,Estádio Banpará Baenão
+15237976,19,1784241000,Botafogo,Santos,2,1,1,0,Rodrigo Jose Pereira de Lima,Estádio Nilton Santos
+15237983,19,1784241000,Vitória,Vasco da Gama,1,0,0,0,Matheus Delgado Candançan,Estádio Manoel Barradas
+15237975,19,1784329200,Fluminense,Red Bull Bragantino,1,1,0,1,Davi de Oliveira Lacerda,Estádio do Maracanã
+15237979,19,1784329200,Mirassol,Grêmio,2,1,2,0,Bruno Arleu de Araujo,Estádio José Maria de Campos Maia
+15237980,19,1784673000,Atlético Mineiro,Bahia,1,1,1,0,Braulio Da Silva Machado,Arena MRV
+15237982,19,1784759400,Coritiba,Palmeiras,1,3,0,2,Anderson Daronco,Estádio Major Antônio Couto Pereira
+15237984,19,1784766600,Chapecoense,Flamengo,0,4,0,2,Rafael Rodrigo Klein,Arena Condá
+15237981,19,1784766600,Internacional,Cruzeiro,1,2,0,1,Flavio Rodrigues De Souza,Estádio Beira-Rio
+15237977,19,1784766600,São Paulo,Athletico,1,2,1,0,Alex Gomes Stefano,Estádio Cícero de Souza Marques
+15237978,19,1784845800,Corinthians,Remo,3,0,3,0,Lucas Casagrande,Neo Química Arena
+15235404,20,1785015000,Athletico,Internacional,2,0,1,0,Rodrigo Jose Pereira de Lima,Arena da Baixada
+15235411,20,1785015000,Santos,Chapecoense,2,2,1,0,Fernando Antonio Mendes de Salles Nascimento Filho,Estádio Urbano Caldeira
+15235487,20,1785022200,Vasco da Gama,Mirassol,1,1,0,1,Rafael Rodrigo Klein,Estádio São Januário
+15235408,20,1785092400,Bahia,Corinthians,1,1,1,1,Ramon Abatti Abel,Arena Fonte Nova
+15235416,20,1785092400,Cruzeiro,Botafogo,0,1,0,1,Davi de Oliveira Lacerda,Governador Magalhães Pinto
+15237985,20,1785101400,Flamengo,São Paulo,1,1,0,0,Anderson Daronco,Estádio do Maracanã
+15235403,20,1785101400,Grêmio,Fluminense,1,1,0,0,Edina Alves Batista,Arena do Grêmio
+15235410,20,1785101400,Red Bull Bragantino,Coritiba,0,0,0,0,Felipe Fernandes de Lima,Estádio Cícero de Souza Marques
+15235405,20,1785105000,Palmeiras,Atlético Mineiro,1,2,0,0,Bruno Arleu de Araujo,Nubank Parque
+15235429,20,1785105000,Remo,Vitória,2,0,1,0,Flavio Rodrigues De Souza,Mangueirão
+15235488,21,1785364200,Internacional,Flamengo,1,1,1,0,Matheus Delgado Candançan,Estádio Beira-Rio
+15235433,21,1785364200,Mirassol,Remo,2,1,1,1,Lucas Paulo Torezin,Estádio José Maria de Campos Maia
+15235417,21,1785371400,Fluminense,Bahia,0,0,0,0,Raphael Claus,Estádio do Maracanã
+15235418,21,1785371400,Vitória,Palmeiras,0,4,0,2,Alex Gomes Stefano,Estádio Manoel Barradas
+15235406,21,1785450600,Corinthians,Athletico,0,0,0,0,Paulo Cesar Zanovelli da Silva,Neo Química Arena
+13473343,1,1743283800,Cruzeiro,Mirassol,2,1,2,1,Alex Gomes Stefano,Governador Magalhães Pinto
+13473346,1,1743283800,Fortaleza,Fluminense,2,0,2,0,Rodrigo Jose Pereira de Lima,Estádio Governador Plácido Castelo
+13473344,1,1743283800,Grêmio,Atlético Mineiro,2,1,2,0,Raphael Claus,Arena do Grêmio
+13473347,1,1743283800,Juventude,Vitória,2,0,1,0,Paulo Cesar Zanovelli da Silva,Estádio Alfredo Jaconi
+13473341,1,1743283800,São Paulo,Sport Recife,0,0,0,0,Felipe Fernandes de Lima,MorumBIS
+13473338,1,1743292800,Flamengo,Internacional,1,1,0,1,Davi de Oliveira Lacerda,Estádio do Maracanã
+13473340,1,1743361200,Palmeiras,Botafogo,0,0,0,0,Ramon Abatti Abel,Nubank Parque
+13473339,1,1743370200,Vasco da Gama,Santos,2,1,0,1,Rafael Rodrigo Klein,Estádio São Januário
+13473345,1,1743375600,Bahia,Corinthians,1,1,1,0,Bruno Arleu de Araujo,Arena Fonte Nova
+13473342,1,1743462000,Red Bull Bragantino,Ceará,2,2,1,2,Bruno Pereira Vasconcelos,Estádio Nabi Abi Chedid
+13473356,2,1743888600,Ceará,Grêmio,2,0,1,0,Edina Alves Batista,Estádio Governador Plácido Castelo
+13473350,2,1743888600,Corinthians,Vasco da Gama,3,0,2,0,Anderson Daronco,Neo Química Arena
+13473349,2,1743897600,Botafogo,Juventude,2,0,1,0,Rodrigo Jose Pereira de Lima,Estádio Nilton Santos
+13473353,2,1743966000,Atlético Mineiro,São Paulo,0,0,0,0,Ramon Abatti Abel,Arena MRV
+13473348,2,1743966000,Fluminense,Red Bull Bragantino,2,1,1,0,Wilton Pereira Sampaio,Estádio do Maracanã
+13473354,2,1743975000,Internacional,Cruzeiro,3,0,2,0,Marcelo de Lima Henrique,Estádio Beira-Rio
+13473352,2,1743975000,Mirassol,Fortaleza,1,1,0,1,Savio Pereira Sampaio,Estádio José Maria de Campos Maia
+13473357,2,1743975000,Sport Recife,Palmeiras,1,2,1,1,Bruno Arleu de Araujo,Ilha do Retiro
+13473355,2,1743975000,Vitória,Flamengo,1,2,0,0,Rafael Rodrigo Klein,Estádio Manoel Barradas
+13473351,2,1743982200,Santos,Bahia,2,2,0,1,Alex Gomes Stefano,Estádio Urbano Caldeira
+13473367,3,1744484400,Juventude,Ceará,2,1,1,1,Lucas Casagrande,Estádio Alfredo Jaconi
+13473362,3,1744484400,Red Bull Bragantino,Botafogo,1,0,1,0,Anderson Daronco,Estádio Nabi Abi Chedid
+13473360,3,1744493400,Palmeiras,Corinthians,2,0,2,0,Rafael Rodrigo Klein,Nubank Parque
+13473359,3,1744502400,Vasco da Gama,Sport Recife,3,1,2,0,Savio Pereira Sampaio,Estádio São Januário
+13473365,3,1744570800,Bahia,Mirassol,1,1,1,1,Braulio Da Silva Machado,Arena Fonte Nova
+13473364,3,1744576200,Grêmio,Flamengo,0,2,0,1,Ramon Abatti Abel,Arena do Grêmio
+13473361,3,1744576200,São Paulo,Cruzeiro,1,1,0,0,Rodrigo Jose Pereira de Lima,MorumBIS
+13473358,3,1744583400,Fluminense,Santos,1,0,0,0,Felipe Fernandes de Lima,Estádio do Maracanã
+13473366,3,1744585200,Fortaleza,Internacional,0,0,0,0,Flavio Rodrigues De Souza,Estádio Governador Plácido Castelo
+13473363,3,1744587000,Atlético Mineiro,Vitória,2,2,0,0,Davi de Oliveira Lacerda,Arena MRV
+13473376,4,1744763400,Ceará,Vasco da Gama,2,1,1,0,Denis da Silva Ribeiro Serafim,Estádio Governador Plácido Castelo
+13473369,4,1744839000,Botafogo,São Paulo,2,2,1,2,Davi de Oliveira Lacerda,Estádio Nilton Santos
+13473372,4,1744840800,Mirassol,Grêmio,4,1,2,0,Lucas Paulo Torezin,Estádio José Maria de Campos Maia
+13473377,4,1744840800,Sport Recife,Red Bull Bragantino,0,1,0,1,Paulo Cesar Zanovelli da Silva,Ilha do Retiro
+13473370,4,1744842600,Corinthians,Fluminense,0,2,0,0,Rodrigo Jose Pereira de Lima,Neo Química Arena
+13473374,4,1744842600,Internacional,Palmeiras,0,1,0,0,Felipe Fernandes de Lima,Estádio Beira-Rio
+13473368,4,1744849800,Flamengo,Juventude,6,0,3,0,Matheus Delgado Candançan,Estádio do Maracanã
+13473371,4,1744849800,Santos,Atlético Mineiro,2,0,2,0,Braulio Da Silva Machado,Estádio Urbano Caldeira
+13473375,4,1744849800,Vitória,Fortaleza,2,1,1,0,Raphael Claus,Estádio Manoel Barradas
+13473373,4,1744936200,Cruzeiro,Bahia,3,0,1,0,Flavio Rodrigues De Souza,Governador Magalhães Pinto
+13473380,5,1745089200,Corinthians,Sport Recife,2,1,0,1,Anderson Daronco,Neo Química Arena
+13473379,5,1745098200,Vasco da Gama,Flamengo,0,0,0,0,Raphael Claus,Estádio São Januário
+13473384,5,1745107200,Grêmio,Internacional,1,1,1,0,Braulio Da Silva Machado,Arena do Grêmio
+13473387,5,1745157600,Juventude,Mirassol,2,2,2,1,Paulo Belence Alves Dos Prazeres Filho,Estádio Alfredo Jaconi
+13473383,5,1745175600,Atlético Mineiro,Botafogo,1,0,0,0,Ramon Abatti Abel,Arena MRV
+13473381,5,1745175600,São Paulo,Santos,2,1,2,1,Wilton Pereira Sampaio,MorumBIS
+13473378,5,1745184600,Fluminense,Vitória,1,1,1,0,Matheus Delgado Candançan,Estádio do Maracanã
+13473386,5,1745184600,Fortaleza,Palmeiras,1,2,0,1,Paulo Cesar Zanovelli da Silva,Estádio Governador Plácido Castelo
+13473382,5,1745191800,Red Bull Bragantino,Cruzeiro,1,0,1,0,Alex Gomes Stefano,Estádio Nabi Abi Chedid
+13473385,5,1745276400,Bahia,Ceará,1,0,0,0,Rafael Rodrigo Klein,Arena Fonte Nova
+13473394,6,1745694000,Internacional,Juventude,3,1,2,1,Flavio Rodrigues De Souza,Estádio Beira-Rio
+13473396,6,1745703000,Ceará,São Paulo,1,1,1,1,Anderson Daronco,Estádio Governador Plácido Castelo
+13473392,6,1745703000,Mirassol,Atlético Mineiro,2,2,1,0,Davi de Oliveira Lacerda,Estádio José Maria de Campos Maia
+13473397,6,1745708400,Sport Recife,Fortaleza,0,0,0,0,Matheus Delgado Candançan,Ilha do Retiro
+13473389,6,1745712000,Botafogo,Fluminense,2,0,1,0,Bruno Arleu de Araujo,Estádio Nilton Santos
+13473388,6,1745780400,Flamengo,Corinthians,4,0,3,0,Ramon Abatti Abel,Estádio do Maracanã
+13473393,6,1745789400,Cruzeiro,Vasco da Gama,1,0,0,0,Rafael Rodrigo Klein,Parque do Sabiá
+13473390,6,1745789400,Palmeiras,Bahia,0,1,0,0,Wilton Pereira Sampaio,Nubank Parque
+13473395,6,1745789400,Vitória,Grêmio,1,1,0,1,Felipe Fernandes de Lima,Estádio Manoel Barradas
+13473391,6,1745796600,Santos,Red Bull Bragantino,1,2,0,0,Raphael Claus,Estádio Urbano Caldeira
+13473401,7,1746232200,São Paulo,Fortaleza,0,0,0,0,Wagner do Nascimento Magalhaes,MorumBIS
+13473406,7,1746307800,Ceará,Vitória,1,0,0,0,Alex Gomes Stefano,Estádio Governador Plácido Castelo
+13473400,7,1746307800,Corinthians,Internacional,4,2,1,2,Paulo Cesar Zanovelli da Silva,Neo Química Arena
+13473398,7,1746307800,Fluminense,Sport Recife,2,1,0,1,Rafael Rodrigo Klein,Estádio do Maracanã
+13473405,7,1746316800,Bahia,Botafogo,1,0,1,0,Flavio Rodrigues De Souza,Arena Fonte Nova
+13473404,7,1746385200,Grêmio,Santos,1,0,0,0,Bruno Arleu de Araujo,Arena do Grêmio
+13473399,7,1746385200,Vasco da Gama,Palmeiras,0,1,0,0,Davi de Oliveira Lacerda,Arena BRB Mané Garrincha
+13473403,7,1746394200,Cruzeiro,Flamengo,2,1,1,1,Wilton Pereira Sampaio,Governador Magalhães Pinto
+13473402,7,1746482400,Red Bull Bragantino,Mirassol,1,0,0,0,Lucas Canetto Bellote,Estádio Cícero de Souza Marques
+13473407,7,1746486000,Juventude,Atlético Mineiro,0,1,0,1,Bruno Pereira Vasconcelos,Estádio Alfredo Jaconi
+13473416,8,1746903600,Fortaleza,Juventude,5,0,1,0,Lucas Paulo Torezin,Estádio Presidente Vargas
+13473414,8,1746912600,Grêmio,Red Bull Bragantino,1,1,0,0,Davi de Oliveira Lacerda,Arena do Grêmio
+13473412,8,1746912600,Mirassol,Corinthians,2,1,0,1,Joao Vitor Gobi,Estádio José Maria de Campos Maia
+13473415,8,1746912600,Vitória,Vasco da Gama,2,1,0,1,Wilton Pereira Sampaio,Estádio Manoel Barradas
+13473408,8,1746921600,Flamengo,Bahia,1,0,1,0,Anderson Daronco,Estádio do Maracanã
+13473417,8,1746990000,Sport Recife,Cruzeiro,0,4,0,3,Raphael Claus,Ilha do Retiro
+13473413,8,1746995400,Atlético Mineiro,Fluminense,3,2,0,0,Ramon Abatti Abel,Arena MRV
+13473410,8,1746995400,Palmeiras,São Paulo,1,0,0,0,Rafael Rodrigo Klein,Arena Barueri
+13473409,8,1747004400,Botafogo,Internacional,4,0,2,0,Matheus Delgado Candançan,Estádio Nilton Santos
+13473411,8,1747090800,Santos,Ceará,0,0,0,0,Felipe Fernandes de Lima,Nubank Parque
+13473426,9,1747508400,Ceará,Sport Recife,2,0,1,0,Gustavo Ervino Bauermann,Estádio Governador Plácido Castelo
+13473419,9,1747517400,Vasco da Gama,Fortaleza,3,0,1,0,Anderson Daronco,Estádio São Januário
+13473421,9,1747526400,São Paulo,Grêmio,2,1,0,1,Rodrigo Jose Pereira de Lima,MorumBIS
+13473425,9,1747594800,Bahia,Vitória,2,1,1,0,Ramon Abatti Abel,Arena Fonte Nova
+13473420,9,1747594800,Corinthians,Santos,1,0,0,0,Raphael Claus,Neo Química Arena
+13473427,9,1747594800,Juventude,Fluminense,1,1,0,0,Wilton Pereira Sampaio,Estádio Alfredo Jaconi
+13473418,9,1747603800,Flamengo,Botafogo,0,0,0,0,Bruno Arleu de Araujo,Estádio do Maracanã
+13473422,9,1747603800,Red Bull Bragantino,Palmeiras,1,2,1,0,Marcelo de Lima Henrique,Estádio Cícero de Souza Marques
+13473423,9,1747611000,Cruzeiro,Atlético Mineiro,0,0,0,0,Flavio Rodrigues De Souza,Governador Magalhães Pinto
+13473424,9,1747611000,Internacional,Mirassol,1,1,0,1,Wagner do Nascimento Magalhaes,Estádio Beira-Rio
+13473428,10,1748122200,Fluminense,Vasco da Gama,2,1,1,1,Rodrigo Jose Pereira de Lima,Estádio do Maracanã
+13473431,10,1748122200,São Paulo,Mirassol,0,2,0,0,Alex Gomes Stefano,MorumBIS
+13473434,10,1748131200,Atlético Mineiro,Corinthians,0,0,0,0,Rafael Rodrigo Klein,Arena MRV
+13473435,10,1748181600,Grêmio,Bahia,1,0,0,0,Bruno Arleu de Araujo,Arena do Grêmio
+13473430,10,1748199600,Palmeiras,Flamengo,0,2,0,0,Ramon Abatti Abel,Nubank Parque
+13473438,10,1748199600,Sport Recife,Internacional,1,1,1,0,Davi de Oliveira Lacerda,Ilha do Retiro
+13473436,10,1748208600,Vitória,Santos,0,1,0,1,Anderson Daronco,Estádio Manoel Barradas
+13473437,10,1748215800,Fortaleza,Cruzeiro,0,2,0,2,Joao Vitor Gobi,Estádio Governador Plácido Castelo
+13473432,10,1748300400,Red Bull Bragantino,Juventude,1,0,1,0,Lucas Casagrande,Estádio Cícero de Souza Marques
+13788130,10,1749078000,Botafogo,Ceará,3,2,1,0,Edina Alves Batista,Estádio Nilton Santos
+13472704,11,1748727000,Bahia,São Paulo,2,1,0,0,Anderson Daronco,Arena Fonte Nova
+13472680,11,1748736000,Vasco da Gama,Red Bull Bragantino,0,2,0,2,Paulo Cesar Zanovelli da Silva,Estádio São Januário
+13472692,11,1748786400,Mirassol,Sport Recife,1,0,1,0,Lucas Casagrande,Estádio José Maria de Campos Maia
+13472712,11,1748804400,Juventude,Grêmio,0,2,0,2,Raphael Claus,Estádio Alfredo Jaconi
+13472688,11,1748804400,Santos,Botafogo,0,1,0,0,Davi de Oliveira Lacerda,Estádio Urbano Caldeira
+13472708,11,1748813400,Ceará,Atlético Mineiro,0,1,0,0,Alex Gomes Stefano,Estádio Governador Plácido Castelo
+13472684,11,1748813400,Corinthians,Vitória,0,0,0,0,Felipe Fernandes de Lima,Neo Química Arena
+13472675,11,1748813400,Flamengo,Fortaleza,5,0,1,0,Gustavo Ervino Bauermann,Estádio do Maracanã
+13472696,11,1748817000,Cruzeiro,Palmeiras,2,1,2,0,Rodrigo Jose Pereira de Lima,Governador Magalhães Pinto
+13472700,11,1748820600,Internacional,Fluminense,0,2,0,1,Lucas Paulo Torezin,Estádio Beira-Rio
+13472733,12,1749765600,Red Bull Bragantino,Bahia,0,3,0,2,Lucas Paulo Torezin,Estádio Cícero de Souza Marques
+13472746,12,1749765600,Vitória,Cruzeiro,0,0,0,0,Alex Gomes Stefano,Estádio Manoel Barradas
+13472750,12,1749767400,Fortaleza,Santos,2,3,0,2,Paulo Cesar Zanovelli da Silva,Estádio Governador Plácido Castelo
+13472741,12,1749769200,Grêmio,Corinthians,1,1,1,1,Davi de Oliveira Lacerda,Arena do Grêmio
+13472737,12,1749774600,Atlético Mineiro,Internacional,2,0,1,0,Flavio Rodrigues De Souza,Arena MRV
+13472729,12,1749774600,São Paulo,Vasco da Gama,1,3,0,2,Rafael Rodrigo Klein,MorumBIS
+14550035,12,1758148200,Botafogo,Mirassol,3,3,3,0,Bruno Pereira Vasconcelos,Estádio Nilton Santos
+14693875,12,1760220000,Palmeiras,Juventude,4,1,2,0,Davi de Oliveira Lacerda,Nubank Parque
+14824794,12,1761775200,Fluminense,Ceará,1,0,1,0,Flavio Rodrigues De Souza,Estádio do Maracanã
+14933649,12,1763242200,Sport Recife,Flamengo,1,5,1,1,Rafael Rodrigo Klein,Ilha do Retiro
+13472758,13,1752348600,Flamengo,São Paulo,2,0,0,0,Wilton Pereira Sampaio,Estádio do Maracanã
+13472782,13,1752348600,Internacional,Vitória,1,0,0,0,Rodrigo Jose Pereira de Lima,Estádio Beira-Rio
+13472762,13,1752355800,Vasco da Gama,Botafogo,0,2,0,0,Anderson Daronco,Arena BRB Mané Garrincha
+13472786,13,1752364800,Bahia,Atlético Mineiro,2,1,0,0,Davi de Oliveira Lacerda,Arena Fonte Nova
+13472766,13,1752444000,Corinthians,Red Bull Bragantino,1,2,0,1,Bruno Arleu de Araujo,Neo Química Arena
+13472778,13,1752449400,Cruzeiro,Grêmio,4,1,2,0,Lucas Paulo Torezin,Governador Magalhães Pinto
+13472790,13,1752449400,Fortaleza,Ceará,0,1,0,0,Raphael Claus,Estádio Governador Plácido Castelo
+13472794,13,1752534000,Juventude,Sport Recife,2,0,1,0,Jefferson Ferreira de Moraes,Estádio Alfredo Jaconi
+14689171,13,1759968000,Mirassol,Fluminense,2,1,1,0,Rodrigo Jose Pereira de Lima,Estádio José Maria de Campos Maia
+14863346,13,1763251200,Santos,Palmeiras,1,0,0,0,Raphael Claus,Estádio Urbano Caldeira
+13472807,14,1752703200,Palmeiras,Mirassol,1,1,0,0,Savio Pereira Sampaio,Nubank Parque
+13472829,14,1752705000,Ceará,Corinthians,0,1,0,0,Paulo Cesar Zanovelli da Silva,Estádio Governador Plácido Castelo
+13472811,14,1752706800,Santos,Flamengo,1,0,0,0,Felipe Fernandes de Lima,Estádio Urbano Caldeira
+13472803,14,1752712200,Botafogo,Vitória,0,0,0,0,Lucas Casagrande,Estádio Nilton Santos
+13472815,14,1752712200,Red Bull Bragantino,São Paulo,2,2,1,1,Alex Gomes Stefano,Estádio Cícero de Souza Marques
+13472798,14,1752791400,Fluminense,Cruzeiro,0,2,0,2,Rafael Rodrigo Klein,Estádio do Maracanã
+13472823,14,1753831800,Grêmio,Fortaleza,2,1,2,1,Alex Gomes Stefano,Arena do Grêmio
+14333880,14,1755727200,Juventude,Vasco da Gama,2,0,2,0,Matheus Delgado Candançan,Estádio Alfredo Jaconi
+14689178,14,1759960800,Atlético Mineiro,Sport Recife,3,1,2,0,Alex Gomes Stefano,Arena MRV
+14689179,14,1761170400,Bahia,Internacional,1,0,1,0,Flavio Rodrigues De Souza,Arena Fonte Nova
+13472853,15,1752951600,Fortaleza,Bahia,1,1,1,0,Wilton Pereira Sampaio,Estádio Governador Plácido Castelo
+13472839,15,1752957000,Vasco da Gama,Grêmio,1,1,0,0,Felipe Fernandes de Lima,Estádio São Januário
+13472848,15,1752960600,Mirassol,Santos,3,0,0,0,Matheus Delgado Candançan,Estádio José Maria de Campos Maia
+13472845,15,1752969600,São Paulo,Corinthians,2,0,2,0,Anderson Daronco,MorumBIS
+13472851,15,1753020000,Internacional,Ceará,1,0,1,0,Davi de Oliveira Lacerda,Estádio Beira-Rio
+13472850,15,1753038000,Cruzeiro,Juventude,4,0,1,0,Lucas Casagrande,Governador Magalhães Pinto
+13472852,15,1753038000,Vitória,Red Bull Bragantino,1,0,1,0,Rodrigo Jose Pereira de Lima,Estádio Manoel Barradas
+13472842,15,1753043400,Palmeiras,Atlético Mineiro,3,2,1,1,Alex Gomes Stefano,Nubank Parque
+13472854,15,1753043400,Sport Recife,Botafogo,0,1,0,0,Flavio Rodrigues De Souza,Ilha do Retiro
+13472836,15,1753050600,Flamengo,Fluminense,1,0,0,0,Raphael Claus,Estádio do Maracanã
+13472863,16,1753308000,Ceará,Mirassol,0,2,0,2,Lucas Casagrande,Estádio Governador Plácido Castelo
+13472855,16,1753308000,Fluminense,Palmeiras,1,2,1,1,Ramon Abatti Abel,Estádio do Maracanã
+13472857,16,1753309800,Corinthians,Cruzeiro,0,0,0,0,Alex Gomes Stefano,Neo Química Arena
+13472859,16,1753317000,Red Bull Bragantino,Flamengo,1,2,0,0,Davi de Oliveira Lacerda,Estádio Cícero de Souza Marques
+13472858,16,1753317000,Santos,Internacional,1,2,0,1,Lucas Paulo Torezin,Estádio Urbano Caldeira
+13472862,16,1753317000,Vitória,Sport Recife,2,2,0,0,Lucas Canetto Bellote,Estádio Manoel Barradas
+13472864,16,1753394400,Juventude,São Paulo,0,1,0,0,Savio Pereira Sampaio,Estádio Alfredo Jaconi
+14549632,16,1758753000,Grêmio,Botafogo,1,1,0,0,Lucas Paulo Torezin,Arena do Grêmio
+14543946,16,1758753000,Vasco da Gama,Bahia,3,1,1,1,Joao Vitor Gobi,Estádio São Januário
+15011357,16,1762990200,Atlético Mineiro,Fortaleza,3,3,2,0,Savio Pereira Sampaio,Arena MRV
+13472866,17,1753565400,Botafogo,Corinthians,1,1,1,0,Rodrigo Jose Pereira de Lima,Estádio Nilton Santos
+13472873,17,1753565400,Fortaleza,Red Bull Bragantino,3,1,2,1,Wagner do Nascimento Magalhaes,Estádio Governador Plácido Castelo
+13472869,17,1753565400,Mirassol,Vitória,1,1,1,1,Bruno Arleu de Araujo,Estádio José Maria de Campos Maia
+13472874,17,1753565400,Sport Recife,Santos,2,2,1,0,Rafael Rodrigo Klein,Ilha do Retiro
+13472867,17,1753574400,Palmeiras,Grêmio,1,0,1,0,Paulo Cesar Zanovelli da Silva,Nubank Parque
+13472870,17,1753642800,Cruzeiro,Ceará,1,2,1,1,Raphael Claus,Governador Magalhães Pinto
+13472868,17,1753642800,São Paulo,Fluminense,3,1,1,0,Davi de Oliveira Lacerda,MorumBIS
+13472872,17,1753651800,Bahia,Juventude,3,0,1,0,Matheus Delgado Candançan,Arena Fonte Nova
+13472871,17,1753651800,Internacional,Vasco da Gama,1,1,0,1,Flavio Rodrigues De Souza,Estádio Beira-Rio
+13472865,17,1753659000,Flamengo,Atlético Mineiro,1,0,0,0,Ramon Abatti Abel,Estádio do Maracanã
+13472884,18,1754161200,Sport Recife,Bahia,0,0,0,0,Anderson Daronco,Ilha do Retiro
+13472879,18,1754170200,Mirassol,Vasco da Gama,3,2,0,0,Wilton Pereira Sampaio,Estádio José Maria de Campos Maia
+13472875,18,1754179200,Fluminense,Grêmio,1,0,1,0,Lucas Paulo Torezin,Estádio do Maracanã
+13472876,18,1754247600,Botafogo,Cruzeiro,0,2,0,2,Matheus Delgado Candançan,Estádio Nilton Santos
+13472877,18,1754247600,Corinthians,Fortaleza,1,1,0,1,Felipe Fernandes de Lima,Neo Química Arena
+13472880,18,1754256600,Atlético Mineiro,Red Bull Bragantino,2,1,1,0,Bruno Arleu de Araujo,Arena MRV
+13472883,18,1754256600,Ceará,Flamengo,1,1,0,1,Rodrigo Jose Pereira de Lima,Estádio Governador Plácido Castelo
+13472882,18,1754260200,Vitória,Palmeiras,2,2,1,0,Davi de Oliveira Lacerda,Estádio Manoel Barradas
+13472881,18,1754263800,Internacional,São Paulo,1,2,0,1,Alex Gomes Stefano,Estádio Beira-Rio
+13472878,18,1754348400,Santos,Juventude,3,1,2,1,Paulo Cesar Zanovelli da Silva,Estádio Urbano Caldeira
+13472886,19,1754775000,Flamengo,Mirassol,2,1,1,0,Paulo Cesar Zanovelli da Silva,Estádio do Maracanã
+13472890,19,1754775000,Red Bull Bragantino,Internacional,1,3,0,2,Felipe Fernandes de Lima,Estádio Cícero de Souza Marques
+13472889,19,1754775000,São Paulo,Vitória,2,0,1,0,Bruno Arleu de Araujo,MorumBIS
+13472894,19,1754782200,Fortaleza,Botafogo,0,5,0,2,Anderson Daronco,Estádio Governador Plácido Castelo
+13472893,19,1754784000,Bahia,Fluminense,3,3,2,1,Jefferson Ferreira de Moraes,Arena Fonte Nova
+13472888,19,1754852400,Palmeiras,Ceará,2,1,0,0,Lucas Paulo Torezin,Nubank Parque
+13472887,19,1754852400,Vasco da Gama,Atlético Mineiro,1,1,1,1,Davi de Oliveira Lacerda,Estádio São Januário
+13472891,19,1754861400,Cruzeiro,Santos,1,2,1,0,Wilton Pereira Sampaio,Governador Magalhães Pinto
+13472892,19,1754868600,Grêmio,Sport Recife,0,1,0,0,Yuri Elino Ferreira Da Cruz,Arena do Grêmio
+13472895,19,1754953200,Juventude,Corinthians,2,1,1,0,Lucas Casagrande,Estádio Alfredo Jaconi
+13472905,20,1755370800,Ceará,Red Bull Bragantino,1,0,1,0,Yuri Elino Ferreira Da Cruz,Estádio Governador Plácido Castelo
+13472896,20,1755370800,Fluminense,Fortaleza,2,1,1,0,Rafael Rodrigo Klein,Estádio do Maracanã
+13472906,20,1755379800,Sport Recife,São Paulo,2,2,1,0,Lucas Paulo Torezin,Ilha do Retiro
+13472904,20,1755379800,Vitória,Juventude,2,2,1,0,Raphael Claus,Estádio Manoel Barradas
+13472899,20,1755388800,Corinthians,Bahia,1,2,1,2,Paulo Cesar Zanovelli da Silva,Neo Química Arena
+13472902,20,1755457200,Atlético Mineiro,Grêmio,1,3,1,1,Alex Gomes Stefano,Arena MRV
+13472900,20,1755457200,Santos,Vasco da Gama,0,6,0,1,Ramon Abatti Abel,Estádio Urbano Caldeira
+13472903,20,1755466200,Internacional,Flamengo,1,3,0,2,Rodrigo Jose Pereira de Lima,Estádio Beira-Rio
+13472898,20,1755473400,Botafogo,Palmeiras,0,1,0,1,Davi de Oliveira Lacerda,Estádio Nilton Santos
+13472901,20,1755558000,Mirassol,Cruzeiro,1,1,0,1,Bruno Arleu de Araujo,Estádio José Maria de Campos Maia
+13472674,21,1755975600,Red Bull Bragantino,Fluminense,4,2,2,1,Lucas Paulo Torezin,Estádio Cícero de Souza Marques
+13472676,21,1755984600,Cruzeiro,Internacional,2,1,1,1,Matheus Delgado Candançan,Governador Magalhães Pinto
+13472678,21,1755993600,Grêmio,Ceará,0,0,0,0,Davi de Oliveira Lacerda,Arena do Grêmio
+13472679,21,1756062000,Bahia,Santos,2,0,1,0,Rafael Rodrigo Klein,Arena Fonte Nova
+13472670,21,1756062000,Vasco da Gama,Corinthians,2,3,0,1,Rodrigo Jose Pereira de Lima,Estádio São Januário
+13472682,21,1756071000,Fortaleza,Mirassol,0,1,0,1,Bruno Pereira Vasconcelos,Estádio Governador Plácido Castelo
+13472683,21,1756071000,Juventude,Botafogo,1,3,1,1,Flavio Rodrigues De Souza,Estádio Alfredo Jaconi
+13472673,21,1756078200,São Paulo,Atlético Mineiro,2,0,1,0,Lucas Casagrande,MorumBIS
+13472671,21,1756159200,Palmeiras,Sport Recife,3,0,1,0,Paulo Cesar Zanovelli da Silva,Nubank Parque
+13472668,21,1756166400,Flamengo,Vitória,8,0,3,0,Felipe Fernandes de Lima,Estádio do Maracanã
+13472701,22,1756580400,Ceará,Juventude,0,1,0,0,Afro Rocha De Carvalho Filho,Estádio Governador Plácido Castelo
+13472687,22,1756589400,Botafogo,Red Bull Bragantino,4,1,3,1,Lucas Casagrande,Estádio Nilton Santos
+13472695,22,1756598400,Cruzeiro,São Paulo,1,0,0,0,Anderson Daronco,Governador Magalhães Pinto
+13472686,22,1756666800,Flamengo,Grêmio,1,1,0,0,Paulo Cesar Zanovelli da Silva,Estádio do Maracanã
+13472691,22,1756666800,Santos,Fluminense,0,0,0,0,Wilton Pereira Sampaio,Estádio Urbano Caldeira
+13472689,22,1756675800,Corinthians,Palmeiras,1,1,1,1,Ramon Abatti Abel,Neo Química Arena
+13472693,22,1756675800,Mirassol,Bahia,5,1,3,0,Marcelo de Lima Henrique,Estádio José Maria de Campos Maia
+13472699,22,1756675800,Vitória,Atlético Mineiro,1,0,1,0,Alex Gomes Stefano,Estádio Manoel Barradas
+13472697,22,1756683000,Internacional,Fortaleza,2,1,1,1,Joao Vitor Gobi,Estádio Beira-Rio
+13472703,22,1756683000,Sport Recife,Vasco da Gama,2,3,1,2,Raphael Claus,Ilha do Retiro
+13472721,23,1757790000,Fortaleza,Vitória,2,0,1,0,Edina Alves Batista,Estádio Governador Plácido Castelo
+13472717,23,1757790000,Grêmio,Mirassol,0,1,0,1,Lucas Casagrande,Arena do Grêmio
+13472709,23,1757799000,Palmeiras,Internacional,4,1,4,0,Lucas Paulo Torezin,Nubank Parque
+13472705,23,1757808000,Fluminense,Corinthians,0,1,0,0,Felipe Fernandes de Lima,Estádio do Maracanã
+13472713,23,1757858400,Red Bull Bragantino,Sport Recife,1,1,0,0,Anderson Daronco,Estádio Cícero de Souza Marques
+13472714,23,1757876400,Atlético Mineiro,Santos,1,1,0,0,Bruno Arleu de Araujo,Arena MRV
+13472722,23,1757876400,Juventude,Flamengo,0,2,0,1,Raphael Claus,Estádio Alfredo Jaconi
+13472711,23,1757881800,São Paulo,Botafogo,1,0,1,0,Wilton Pereira Sampaio,MorumBIS
+13472707,23,1757892600,Vasco da Gama,Ceará,2,2,1,1,Matheus Delgado Candançan,Estádio São Januário
+13472718,23,1757977200,Bahia,Cruzeiro,1,2,0,0,Flavio Rodrigues De Souza,Arena Fonte Nova
+13472738,24,1758394800,Vitória,Fluminense,0,1,0,1,Matheus Delgado Candançan,Estádio Manoel Barradas
+13472726,24,1758403800,Botafogo,Atlético Mineiro,1,0,0,0,Flavio Rodrigues De Souza,Estádio Nilton Santos
+13472739,24,1758403800,Ceará,Bahia,1,1,1,0,Lucas Casagrande,Estádio Governador Plácido Castelo
+13472728,24,1758412800,Palmeiras,Fortaleza,4,1,1,1,Alex Gomes Stefano,Nubank Parque
+13472732,24,1758481200,Mirassol,Juventude,2,0,2,0,Davi de Oliveira Lacerda,Estádio José Maria de Campos Maia
+13472724,24,1758486600,Flamengo,Vasco da Gama,1,1,1,1,Rafael Rodrigo Klein,Estádio do Maracanã
+13472735,24,1758486600,Internacional,Grêmio,2,3,2,2,Marcelo de Lima Henrique,Estádio Beira-Rio
+13472742,24,1758486600,Sport Recife,Corinthians,1,0,0,0,Savio Pereira Sampaio,Ilha do Retiro
+13472734,24,1758497400,Cruzeiro,Red Bull Bragantino,2,1,1,1,Lucas Paulo Torezin,Governador Magalhães Pinto
+13472730,24,1758497400,Santos,São Paulo,1,0,0,0,Rodrigo Jose Pereira de Lima,Estádio Urbano Caldeira
+13472759,25,1758999600,Fortaleza,Sport Recife,1,0,1,0,Davi de Oliveira Lacerda,Estádio Governador Plácido Castelo
+13472760,25,1759008600,Juventude,Internacional,1,1,0,1,Matheus Delgado Candançan,Estádio Alfredo Jaconi
+13472745,25,1759008600,Vasco da Gama,Cruzeiro,2,0,1,0,Rodrigo Jose Pereira de Lima,Estádio São Januário
+13472753,25,1759017600,Atlético Mineiro,Mirassol,1,0,1,0,Rafael Rodrigo Klein,Arena MRV
+13472755,25,1759068000,Grêmio,Vitória,3,1,1,0,Raphael Claus,Arena do Grêmio
+13472756,25,1759086000,Bahia,Palmeiras,1,0,0,0,Anderson Daronco,Arena Fonte Nova
+13472743,25,1759086000,Fluminense,Botafogo,2,0,1,0,Ramon Abatti Abel,Estádio do Maracanã
+13472751,25,1759095000,Red Bull Bragantino,Santos,2,2,1,0,Flavio Rodrigues De Souza,Estádio Cícero de Souza Marques
+13472747,25,1759102200,Corinthians,Flamengo,1,2,0,0,Wilton Pereira Sampaio,Neo Química Arena
+13472749,25,1759186800,São Paulo,Ceará,0,1,0,0,Bruno Arleu de Araujo,MorumBIS
+13472772,26,1759278600,Atlético Mineiro,Juventude,0,0,0,0,Lucas Casagrande,Arena MRV
+13472770,26,1759356000,Mirassol,Red Bull Bragantino,1,1,0,1,Wilton Pereira Sampaio,Estádio José Maria de Campos Maia
+13472767,26,1759356000,Palmeiras,Vasco da Gama,3,0,3,0,Murilo Ugolini Klein,Nubank Parque
+13472780,26,1759356000,Sport Recife,Fluminense,2,2,0,0,Raphael Claus,Ilha do Retiro
+13472773,26,1759357800,Internacional,Corinthians,1,1,0,1,Rodrigo Jose Pereira de Lima,Estádio Beira-Rio
+13472764,26,1759365000,Botafogo,Bahia,2,1,1,0,Felipe Fernandes de Lima,Estádio Nilton Santos
+13472768,26,1759365000,Santos,Grêmio,1,1,0,0,Paulo Cesar Zanovelli da Silva,Estádio Urbano Caldeira
+13472776,26,1759442400,Vitória,Ceará,1,0,1,0,Matheus Delgado Candançan,Estádio Manoel Barradas
+13472777,26,1759444200,Fortaleza,São Paulo,0,2,0,1,Anderson Daronco,Estádio Governador Plácido Castelo
+13472763,26,1759447800,Flamengo,Cruzeiro,0,0,0,0,Ramon Abatti Abel,Estádio do Maracanã
+13472781,27,1759613400,Fluminense,Atlético Mineiro,3,0,1,0,Davi de Oliveira Lacerda,Estádio do Maracanã
+13472793,27,1759613400,Internacional,Botafogo,2,0,1,0,Flavio Rodrigues De Souza,Estádio Beira-Rio
+13472789,27,1759613400,Red Bull Bragantino,Grêmio,1,0,0,0,Lucas Casagrande,Estádio Cícero de Souza Marques
+13472785,27,1759622400,Corinthians,Mirassol,3,0,1,0,Felipe Fernandes de Lima,Neo Química Arena
+13472788,27,1759690800,São Paulo,Palmeiras,2,3,2,0,Ramon Abatti Abel,MorumBIS
+13472784,27,1759690800,Vasco da Gama,Vitória,4,3,1,2,Fernando Antonio Mendes de Salles Nascimento Filho,Estádio São Januário
+13472796,27,1759699800,Bahia,Flamengo,1,0,1,0,Rodrigo Jose Pereira de Lima,Arena Fonte Nova
+13472799,27,1759699800,Juventude,Fortaleza,1,2,1,0,Lucas Paulo Torezin,Estádio Alfredo Jaconi
+13472797,27,1759707000,Ceará,Santos,3,0,1,0,Anderson Daronco,Estádio Governador Plácido Castelo
+13472792,27,1759707000,Cruzeiro,Sport Recife,1,1,0,1,Jefferson Ferreira de Moraes,Governador Magalhães Pinto
+13472805,28,1760565600,Palmeiras,Red Bull Bragantino,5,1,1,1,Raphael Claus,Nubank Parque
+13472802,28,1760567400,Botafogo,Flamengo,0,3,0,1,Alex Gomes Stefano,Estádio Nilton Santos
+13472809,28,1760569200,Mirassol,Internacional,3,1,2,1,Bruno Arleu de Araujo,Estádio José Maria de Campos Maia
+13472818,28,1760569200,Sport Recife,Ceará,1,1,0,0,Savio Pereira Sampaio,Ilha do Retiro
+13472810,28,1760574600,Atlético Mineiro,Cruzeiro,1,1,0,0,Paulo Cesar Zanovelli da Silva,Arena MRV
+13472816,28,1760574600,Fortaleza,Vasco da Gama,0,2,0,1,Wilton Pereira Sampaio,Estádio Governador Plácido Castelo
+13472806,28,1760574600,Santos,Corinthians,3,1,2,0,Flavio Rodrigues De Souza,Estádio Urbano Caldeira
+13472812,28,1760652000,Grêmio,São Paulo,2,0,1,0,Davi de Oliveira Lacerda,Arena do Grêmio
+13472801,28,1760661000,Fluminense,Juventude,1,0,0,0,Jefferson Ferreira de Moraes,Estádio do Maracanã
+13472814,28,1760661000,Vitória,Bahia,2,1,1,1,Anderson Daronco,Estádio Manoel Barradas
+13472824,29,1760823000,Corinthians,Atlético Mineiro,1,0,0,0,Alex Gomes Stefano,Neo Química Arena
+13472828,29,1760832000,Cruzeiro,Fortaleza,1,0,1,0,Rodrigo Jose Pereira de Lima,Governador Magalhães Pinto
+13472820,29,1760900400,Flamengo,Palmeiras,3,2,3,1,Wilton Pereira Sampaio,Estádio do Maracanã
+13472832,29,1760909400,Ceará,Botafogo,0,2,0,1,Davi de Oliveira Lacerda,Estádio Governador Plácido Castelo
+13472830,29,1760909400,Internacional,Sport Recife,2,0,1,0,Lucas Paulo Torezin,Estádio Beira-Rio
+13472827,29,1760909400,Mirassol,São Paulo,3,0,2,0,Matheus Delgado Candançan,Estádio José Maria de Campos Maia
+13472831,29,1760916600,Bahia,Grêmio,4,0,2,0,Raphael Claus,Arena Fonte Nova
+13472834,29,1760997600,Juventude,Red Bull Bragantino,1,0,1,0,Felipe Fernandes de Lima,Estádio Alfredo Jaconi
+13472822,29,1760999400,Vasco da Gama,Fluminense,2,0,1,0,Wagner do Nascimento Magalhaes,Estádio do Maracanã
+13472825,29,1761006600,Santos,Vitória,0,1,0,1,Rafael Rodrigo Klein,Estádio Urbano Caldeira
+13472843,30,1761418800,Atlético Mineiro,Ceará,1,0,1,0,Bruno Arleu de Araujo,Arena MRV
+13472846,30,1761418800,Vitória,Corinthians,0,1,0,0,Wilton Pereira Sampaio,Estádio Manoel Barradas
+13472835,30,1761424200,Fluminense,Internacional,1,0,0,0,Raphael Claus,Estádio do Maracanã
+13472849,30,1761427800,Sport Recife,Mirassol,1,2,1,1,Jefferson Ferreira de Moraes,Ilha do Retiro
+13472847,30,1761431400,Fortaleza,Flamengo,1,0,1,0,Davi de Oliveira Lacerda,Estádio Governador Plácido Castelo
+13472840,30,1761438600,São Paulo,Bahia,2,0,2,0,Lucas Paulo Torezin,MorumBIS
+13472837,30,1761505200,Botafogo,Santos,2,2,2,1,Rodrigo Jose Pereira de Lima,Estádio Nilton Santos
+13472844,30,1761505200,Grêmio,Juventude,3,1,1,0,Alex Gomes Stefano,Arena do Grêmio
+13472841,30,1761514200,Red Bull Bragantino,Vasco da Gama,0,3,0,1,Savio Pereira Sampaio,Estádio Cícero de Souza Marques
+13472838,30,1761521400,Palmeiras,Cruzeiro,0,0,0,0,Rafael Rodrigo Klein,Nubank Parque
+13472677,31,1762023600,Cruzeiro,Vitória,3,1,3,1,Jefferson Ferreira de Moraes,Governador Magalhães Pinto
+13472669,31,1762023600,Santos,Fortaleza,1,1,0,1,Anderson Daronco,Estádio Urbano Caldeira
+13472672,31,1762030800,Mirassol,Botafogo,0,0,0,0,Jonathan Benkenstein Pinheiro,Estádio José Maria de Campos Maia
+13472665,31,1762041600,Flamengo,Sport Recife,3,0,0,0,Fernando Antonio Mendes de Salles Nascimento Filho,Estádio do Maracanã
+13472685,31,1762110000,Bahia,Red Bull Bragantino,2,1,0,1,Marcelo de Lima Henrique,Arena Fonte Nova
+13472690,31,1762110000,Ceará,Fluminense,2,0,1,0,Lucas Paulo Torezin,Estádio Governador Plácido Castelo
+13472667,31,1762110000,Corinthians,Grêmio,2,0,1,0,Davi de Oliveira Lacerda,Neo Química Arena
+13472681,31,1762119000,Internacional,Atlético Mineiro,0,0,0,0,Alex Gomes Stefano,Estádio Beira-Rio
+13472694,31,1762119000,Juventude,Palmeiras,0,2,0,1,Savio Pereira Sampaio,Estádio Alfredo Jaconi
+13472666,31,1762126200,Vasco da Gama,São Paulo,0,2,0,1,Wilton Pereira Sampaio,Estádio São Januário
+13472715,32,1762380000,Red Bull Bragantino,Corinthians,2,1,1,0,Edina Alves Batista,Estádio Cícero de Souza Marques
+13472736,32,1762380000,Sport Recife,Juventude,0,2,0,1,Andre Luiz Skettino Policarpo Bento,Ilha do Retiro
+13472727,32,1762380000,Vitória,Internacional,1,0,0,0,Felipe Fernandes de Lima,Estádio Manoel Barradas
+13472702,32,1762381800,Botafogo,Vasco da Gama,3,0,1,0,Bruno Arleu de Araujo,Estádio Nilton Santos
+13472719,32,1762383600,Atlético Mineiro,Bahia,3,0,0,0,Davi de Oliveira Lacerda,Arena MRV
+13472723,32,1762383600,Grêmio,Cruzeiro,0,1,0,1,Lucas Paulo Torezin,Arena do Grêmio
+13472710,32,1762389000,São Paulo,Flamengo,2,2,1,1,Rodrigo Jose Pereira de Lima,Estádio Urbano Caldeira
+13472698,32,1762468200,Fluminense,Mirassol,1,0,1,0,Anderson Daronco,Estádio do Maracanã
+13472731,32,1762470000,Ceará,Fortaleza,1,1,0,1,Wilton Pereira Sampaio,Estádio Governador Plácido Castelo
+13472706,32,1762475400,Palmeiras,Santos,2,0,0,0,Raphael Claus,Nubank Parque
+13472779,33,1762628400,Sport Recife,Atlético Mineiro,2,4,1,0,Matheus Delgado Candançan,Ilha do Retiro
+13472744,33,1762635600,Vasco da Gama,Juventude,1,3,1,2,Fernando Antonio Mendes de Salles Nascimento Filho,Estádio São Januário
+13472765,33,1762637400,Internacional,Bahia,2,2,1,0,Lucas Paulo Torezin,Estádio Beira-Rio
+13472752,33,1762646400,São Paulo,Red Bull Bragantino,0,1,0,0,Bruno Arleu de Araujo,Estádio Urbano Caldeira
+13472748,33,1762714800,Corinthians,Ceará,0,1,0,1,Felipe Fernandes de Lima,Neo Química Arena
+13472761,33,1762714800,Cruzeiro,Fluminense,0,0,0,0,Rodrigo Jose Pereira de Lima,Governador Magalhães Pinto
+13472769,33,1762714800,Vitória,Botafogo,0,0,0,0,Anderson Daronco,Estádio Manoel Barradas
+13472740,33,1762723800,Flamengo,Santos,3,2,1,0,Savio Pereira Sampaio,Estádio do Maracanã
+13472774,33,1762731000,Fortaleza,Grêmio,2,2,1,2,Jefferson Ferreira de Moraes,Estádio Governador Plácido Castelo
+13472757,33,1762731000,Mirassol,Palmeiras,2,1,2,1,Flavio Rodrigues De Souza,Estádio José Maria de Campos Maia
+13472787,34,1763508600,Botafogo,Sport Recife,3,2,1,2,Bruno Pereira Vasconcelos,Estádio Nilton Santos
+13472783,34,1763598600,Fluminense,Flamengo,2,1,2,0,Davi de Oliveira Lacerda,Estádio do Maracanã
+13472808,34,1763598600,Grêmio,Vasco da Gama,2,0,0,0,Raphael Claus,Arena do Grêmio
+13472795,34,1763598600,Santos,Mirassol,1,1,1,0,Matheus Delgado Candançan,Estádio Urbano Caldeira
+13472821,34,1763665200,Juventude,Cruzeiro,3,3,2,1,Savio Pereira Sampaio,Estádio Alfredo Jaconi
+13472813,34,1763672400,Bahia,Fortaleza,2,3,0,2,Rafael Rodrigo Klein,Arena Fonte Nova
+13472791,34,1763677800,Corinthians,São Paulo,3,1,1,0,Anderson Daronco,Neo Química Arena
+13472817,34,1763685000,Ceará,Internacional,1,2,0,0,Rodrigo Jose Pereira de Lima,Estádio Governador Plácido Castelo
+15121159,34,1764799200,Red Bull Bragantino,Vitória,4,0,2,0,Wagner do Nascimento Magalhaes,Estádio Cícero de Souza Marques
+15121158,34,1764808200,Atlético Mineiro,Palmeiras,0,3,0,2,Rafael Rodrigo Klein,Arena MRV
+13472603,35,1763850600,Botafogo,Grêmio,3,2,2,0,Felipe Fernandes de Lima,Estádio Nilton Santos
+13472588,35,1763857800,Flamengo,Red Bull Bragantino,3,0,0,0,Fernando Antonio Mendes de Salles Nascimento Filho,Estádio do Maracanã
+13472597,35,1763857800,Palmeiras,Fluminense,0,0,0,0,Jonathan Benkenstein Pinheiro,Nubank Parque
+13472595,35,1763924400,Bahia,Vasco da Gama,1,0,0,0,Jefferson Ferreira de Moraes,Arena Fonte Nova
+13472589,35,1763924400,São Paulo,Juventude,2,1,1,0,Andre Luis Skettino Policarpo Bento,Estádio Urbano Caldeira
+13472609,35,1763933400,Sport Recife,Vitória,1,3,1,2,Yuri Elino Ferreira Da Cruz,Ilha do Retiro
+13472594,35,1763940600,Cruzeiro,Corinthians,3,0,1,0,Alex Gomes Stefano,Governador Magalhães Pinto
+13472612,35,1764021600,Mirassol,Ceará,3,0,2,0,Lucas Casagrande,Estádio José Maria de Campos Maia
+13472601,35,1764028800,Internacional,Santos,1,1,1,0,Davi de Oliveira Lacerda,Estádio Beira-Rio
+13472608,35,1764538200,Fortaleza,Atlético Mineiro,1,0,1,0,Davi de Oliveira Lacerda,Estádio Governador Plácido Castelo
+13472615,36,1764117000,Atlético Mineiro,Flamengo,1,1,1,0,Rafael Rodrigo Klein,Arena MRV
+13472616,36,1764117000,Grêmio,Palmeiras,3,2,1,1,Savio Pereira Sampaio,Arena do Grêmio
+13472614,36,1764194400,Red Bull Bragantino,Fortaleza,0,1,0,0,Bruno Arleu de Araujo,Estádio Cícero de Souza Marques
+13472605,36,1764286200,Fluminense,São Paulo,6,0,3,0,Lucas Paulo Torezin,Estádio do Maracanã
+13472619,36,1764367200,Juventude,Bahia,1,1,1,1,Fernando Antonio Mendes de Salles Nascimento Filho,Estádio Alfredo Jaconi
+13472606,36,1764369000,Vasco da Gama,Internacional,5,1,2,1,Rodrigo Jose Pereira de Lima,Estádio São Januário
+13472613,36,1764376200,Santos,Sport Recife,3,0,2,0,Felipe Fernandes de Lima,Estádio Urbano Caldeira
+13472617,36,1764442800,Vitória,Mirassol,2,0,1,0,Wilton Pereira Sampaio,Estádio Manoel Barradas
+13472618,36,1764460800,Ceará,Cruzeiro,1,1,0,0,Savio Pereira Sampaio,Estádio Governador Plácido Castelo
+13472611,36,1764529200,Corinthians,Botafogo,2,2,1,0,Jonathan Benkenstein Pinheiro,Neo Química Arena
+13472632,37,1763330400,Red Bull Bragantino,Atlético Mineiro,2,0,0,0,Marcelo de Lima Henrique,Estádio Cícero de Souza Marques
+13472623,37,1763591400,Palmeiras,Vitória,0,0,0,0,Lucas Paulo Torezin,Nubank Parque
+13472621,37,1764712800,Vasco da Gama,Mirassol,0,2,0,0,Paulo Cesar Zanovelli da Silva,Estádio São Januário
+13472604,37,1764721800,Grêmio,Fluminense,1,2,0,1,Raphael Claus,Arena do Grêmio
+13472590,37,1764799200,Fortaleza,Corinthians,2,1,1,0,Savio Pereira Sampaio,Estádio Governador Plácido Castelo
+13472584,37,1764801000,Juventude,Santos,0,3,0,0,Wilton Pereira Sampaio,Estádio Alfredo Jaconi
+13472598,37,1764802800,Bahia,Sport Recife,2,0,1,0,Flavio Rodrigues De Souza,Arena Fonte Nova
+13472599,37,1764802800,São Paulo,Internacional,3,0,2,0,Bruno Arleu de Araujo,Estádio Urbano Caldeira
+13472620,37,1764808200,Flamengo,Ceará,1,0,1,0,Rodrigo Jose Pereira de Lima,Estádio do Maracanã
+13472634,37,1764887400,Cruzeiro,Botafogo,2,2,1,0,Anderson Daronco,Governador Magalhães Pinto
+13472593,38,1765056600,Mirassol,Flamengo,3,3,2,2,Lucas Casagrande,Estádio José Maria de Campos Maia
+13472596,38,1765134000,Atlético Mineiro,Vasco da Gama,5,0,2,0,Lucas Paulo Torezin,Arena MRV
+13472610,38,1765134000,Botafogo,Fortaleza,4,2,1,1,Paulo Cesar Zanovelli da Silva,Estádio Nilton Santos
+13472591,38,1765134000,Ceará,Palmeiras,1,3,1,1,Bruno Arleu de Araujo,Estádio Governador Plácido Castelo
+13472600,38,1765134000,Corinthians,Juventude,1,1,1,0,Felipe Fernandes de Lima,Neo Química Arena
+13472602,38,1765134000,Fluminense,Bahia,2,0,0,0,Matheus Delgado Candançan,Estádio do Maracanã
+13472592,38,1765134000,Internacional,Red Bull Bragantino,3,1,0,0,Davi de Oliveira Lacerda,Estádio Beira-Rio
+13472633,38,1765134000,Santos,Cruzeiro,3,0,2,0,Rodrigo Jose Pereira de Lima,Estádio Urbano Caldeira
+13472607,38,1765134000,Sport Recife,Grêmio,0,4,0,3,Edina Alves Batista,Ilha do Retiro
+13472635,38,1765134000,Vitória,São Paulo,1,0,0,0,Wilton Pereira Sampaio,Estádio Manoel Barradas
+12116983,1,1713043800,Criciúma,Juventude,1,1,1,0,Bruno Pereira Vasconcelos,Estádio Heriberto Hülse
+12116974,1,1713043800,Internacional,Bahia,2,1,0,0,Rodrigo Jose Pereira de Lima,Estádio Beira-Rio
+12116977,1,1713052800,Fluminense,Red Bull Bragantino,2,2,1,0,Maguielson Lima Barbosa,Estádio do Maracanã
+12116980,1,1713052800,São Paulo,Fortaleza,1,2,0,0,Alex Gomes Stefano,MorumBIS
+12116981,1,1713121200,Athletico,Cuiabá,4,0,3,0,Jonathan Benkenstein Pinheiro,Arena da Baixada
+12116982,1,1713121200,Atlético Goianiense,Flamengo,1,2,0,1,Andre Luiz Skettino Policarpo Bento,Estádio Antônio Accioly
+12116979,1,1713121200,Corinthians,Atlético Mineiro,0,0,0,0,Yuri Elino Ferreira Da Cruz,Neo Química Arena
+12116978,1,1713121200,Vasco da Gama,Grêmio,2,1,2,0,Flavio Rodrigues De Souza,Estádio São Januário
+12116975,1,1713124800,Cruzeiro,Botafogo,3,2,1,1,Matheus Delgado Candançan,Governador Magalhães Pinto
+12116976,1,1713130200,Vitória,Palmeiras,0,1,0,1,Braulio Da Silva Machado,Estádio Manoel Barradas
+12116986,2,1713313800,Bahia,Fluminense,2,1,1,1,Joao Vitor Gobi,Arena Fonte Nova
+12116984,2,1713391200,Grêmio,Athletico,2,0,1,0,Marcelo de Lima Henrique,Arena do Grêmio
+12116990,2,1713391200,Red Bull Bragantino,Vasco da Gama,2,1,1,0,Paulo Cesar Zanovelli da Silva,Estádio Nabi Abi Chedid
+12116985,2,1713394800,Atlético Mineiro,Criciúma,1,1,1,0,Paulo Belence Alves Dos Prazeres Filho,Arena MRV
+12116991,2,1713394800,Fortaleza,Cruzeiro,1,1,1,0,Bruno Mota Correia,Estádio Governador Plácido Castelo
+12116993,2,1713394800,Juventude,Corinthians,2,0,0,0,Bruno Arleu de Araujo,Estádio Alfredo Jaconi
+12116989,2,1713394800,Palmeiras,Internacional,0,1,0,1,Lucas Paulo Torezin,Nubank Parque
+12116987,2,1713400200,Flamengo,São Paulo,2,1,1,0,Anderson Daronco,Estádio do Maracanã
+12116988,2,1713486600,Botafogo,Atlético Goianiense,1,0,1,0,Luiz Flávio de Oliveira,Estádio Nilton Santos
+12376683,2,1717628400,Cuiabá,Vitória,0,0,0,0,Wilton Pereira Sampaio,Arena Pantanal
+12116997,3,1713639600,Fluminense,Vasco da Gama,2,1,1,0,Wilton Pereira Sampaio,Estádio do Maracanã
+12116994,3,1713648600,Grêmio,Cuiabá,1,0,1,0,Bruno Pereira Vasconcelos,Arena do Grêmio
+12117000,3,1713648600,Red Bull Bragantino,Corinthians,1,0,1,0,Rafael Rodrigo Klein,Estádio Nabi Abi Chedid
+12116995,3,1713657600,Atlético Mineiro,Cruzeiro,3,0,3,0,Ramon Abatti Abel,Arena MRV
+12117001,3,1713726000,Athletico,Internacional,1,0,0,0,Felipe Fernandes de Lima,Arena da Baixada
+12116999,3,1713726000,Palmeiras,Flamengo,0,0,0,0,Rodrigo Jose Pereira de Lima,Nubank Parque
+12116996,3,1713726000,Vitória,Bahia,2,2,1,0,Raphael Claus,Estádio Manoel Barradas
+12117002,3,1713735000,Atlético Goianiense,São Paulo,0,3,0,1,Braulio Da Silva Machado,Estádio Antônio Accioly
+12116998,3,1713735000,Botafogo,Juventude,5,1,2,0,Arthur Gomes Rabelo,Estádio Nilton Santos
+12479063,3,1721858400,Criciúma,Fortaleza,1,1,1,0,Jonathan Benkenstein Pinheiro,Estádio Heriberto Hülse
+12117008,4,1714244400,Vasco da Gama,Criciúma,0,4,0,1,Caio Max Augusto Vieira,Estádio São Januário
+12117012,4,1714253400,Cuiabá,Atlético Mineiro,0,3,0,1,Savio Pereira Sampaio,Arena Pantanal
+12117006,4,1714262400,Bahia,Grêmio,1,0,1,0,Braulio Da Silva Machado,Arena Fonte Nova
+12117007,4,1714312800,Flamengo,Botafogo,0,2,0,0,Raphael Claus,Estádio do Maracanã
+12117009,4,1714330800,Corinthians,Fluminense,3,0,2,0,Ramon Abatti Abel,Neo Química Arena
+12117005,4,1714330800,Cruzeiro,Vitória,3,1,0,0,Fabio Augusto Santos Sa Junior,Governador Magalhães Pinto
+12117011,4,1714339800,Fortaleza,Red Bull Bragantino,1,1,1,1,Davi de Oliveira Lacerda,Estádio Governador Plácido Castelo
+12117013,4,1714339800,Juventude,Athletico,1,1,1,0,Alex Gomes Stefano,Estádio Alfredo Jaconi
+12117004,4,1714345200,Internacional,Atlético Goianiense,1,1,0,0,Edina Alves Batista,Estádio Beira-Rio
+12117010,4,1714431600,São Paulo,Palmeiras,0,0,0,0,Wilton Pereira Sampaio,MorumBIS
+12117017,5,1714849200,Fluminense,Atlético Mineiro,2,2,1,0,Raphael Claus,Estádio do Maracanã
+12117020,5,1714858200,Red Bull Bragantino,Flamengo,1,1,1,0,Paulo Cesar Zanovelli da Silva,Estádio Nabi Abi Chedid
+12117019,5,1714867200,Corinthians,Fortaleza,0,0,0,0,Felipe Fernandes de Lima,Neo Química Arena
+12117021,5,1714935600,Athletico,Vasco da Gama,1,0,1,0,Anderson Daronco,Arena da Baixada
+12117016,5,1714935600,Vitória,São Paulo,1,3,0,1,Ramon Abatti Abel,Estádio Manoel Barradas
+12117018,5,1714944600,Botafogo,Bahia,1,2,0,1,Rafael Rodrigo Klein,Estádio Nilton Santos
+12117022,5,1714944600,Cuiabá,Palmeiras,0,2,0,1,Bruno Arleu de Araujo,Arena Pantanal
+12376871,5,1717624800,Juventude,Atlético Goianiense,1,0,1,0,Raphael Claus,Estádio Alfredo Jaconi
+12629260,5,1724884200,Cruzeiro,Internacional,0,0,0,0,Joao Vitor Gobi,Governador Magalhães Pinto
+12860733,5,1727301600,Grêmio,Criciúma,1,2,0,1,Davi de Oliveira Lacerda,Arena do Grêmio
+12117027,6,1715454000,Flamengo,Corinthians,2,0,1,0,Ramon Abatti Abel,Estádio do Maracanã
+12117032,6,1715540400,Atlético Goianiense,Cruzeiro,0,1,0,0,Rodrigo Jose Pereira de Lima,Estádio Antônio Accioly
+12117031,6,1715540400,Fortaleza,Botafogo,1,1,1,1,Wilton Pereira Sampaio,Estádio Governador Plácido Castelo
+12117029,6,1715540400,Palmeiras,Athletico,0,2,0,1,Braulio Da Silva Machado,Nubank Parque
+12117026,6,1715549400,Bahia,Red Bull Bragantino,1,0,1,0,Gustavo Ervino Bauermann,Arena Fonte Nova
+12117028,6,1715549400,Vasco da Gama,Vitória,2,1,0,0,Raphael Claus,Estádio São Januário
+12117030,6,1715641200,São Paulo,Fluminense,2,1,1,1,Anderson Daronco,MorumBIS
+12376912,6,1717959600,Criciúma,Cuiabá,2,5,0,3,Bruno Arleu de Araujo,Estádio Heriberto Hülse
+12629257,6,1723674600,Internacional,Juventude,2,1,0,1,Gustavo Ervino Bauermann,Estádio Beira-Rio
+12943807,6,1728513000,Atlético Mineiro,Grêmio,2,1,2,1,Luiz Flávio de Oliveira,Arena MRV
+12357242,7,1717268400,Grêmio,Red Bull Bragantino,0,2,0,1,Ramon Abatti Abel,Arena do Grêmio
+12369730,7,1717268400,Vitória,Atlético Goianiense,0,2,0,1,Kleber Ariel Goncalves da Silva,Estádio Manoel Barradas
+12357205,7,1717277400,Cuiabá,Internacional,0,1,0,0,Anderson Ribeiro Goncalves,Arena Pantanal
+12357233,7,1717277400,Fluminense,Juventude,1,1,1,0,Matheus Delgado Candançan,Estádio do Maracanã
+12357219,7,1717286400,Corinthians,Botafogo,0,1,0,0,Anderson Daronco,Neo Química Arena
+12357241,7,1717354800,Atlético Mineiro,Bahia,1,1,0,0,Bruno Arleu de Araujo,Arena MRV
+12357197,7,1717354800,Criciúma,Palmeiras,1,2,0,0,Rafael Rodrigo Klein,Estádio Heriberto Hülse
+12357227,7,1717354800,Vasco da Gama,Flamengo,1,6,1,3,Braulio Da Silva Machado,Estádio São Januário
+12357218,7,1717363800,Fortaleza,Athletico,1,0,1,0,Joao Vitor Gobi,Estádio Governador Plácido Castelo
+12357263,7,1717363800,São Paulo,Cruzeiro,2,0,1,0,Lucas Paulo Torezin,MorumBIS
+12357114,8,1718143200,Atlético Goianiense,Corinthians,2,2,0,1,Paulo Cesar Zanovelli da Silva,Estádio Antônio Accioly
+12359685,8,1718143200,Juventude,Vitória,1,1,1,1,Wagner do Nascimento Magalhaes,Estádio Alfredo Jaconi
+12357122,8,1718146800,Botafogo,Fluminense,1,0,0,0,Flavio Rodrigues De Souza,Estádio Nilton Santos
+12357103,8,1718152200,Red Bull Bragantino,Atlético Mineiro,1,2,1,2,Rafael Rodrigo Klein,Estádio Nabi Abi Chedid
+12357177,8,1718316000,Cruzeiro,Cuiabá,2,1,1,0,Marcelo de Lima Henrique,Governador Magalhães Pinto
+12357104,8,1718319600,Athletico,Criciúma,3,1,1,1,Jonathan Benkenstein Pinheiro,Arena da Baixada
+12357143,8,1718319600,Flamengo,Grêmio,2,1,1,0,Luiz Flávio de Oliveira,Estádio do Maracanã
+12357186,8,1718319600,Internacional,São Paulo,0,0,0,0,Braulio Da Silva Machado,Estádio Heriberto Hülse
+12357162,8,1718325000,Bahia,Fortaleza,1,0,0,0,Felipe Fernandes de Lima,Arena Fonte Nova
+12356168,8,1718325000,Palmeiras,Vasco da Gama,2,0,1,0,Ramon Abatti Abel,Nubank Parque
+12117060,9,1718487000,Red Bull Bragantino,Juventude,2,1,1,1,Emerson Ricardo de Almeida Andrade,Estádio Nabi Abi Chedid
+12117057,9,1718496000,Fluminense,Atlético Goianiense,1,2,1,0,Gustavo Ervino Bauermann,Estádio do Maracanã
+12117061,9,1718564400,Athletico,Flamengo,1,1,0,0,Anderson Daronco,Arena da Baixada
+12117059,9,1718564400,Corinthians,São Paulo,2,2,2,2,Ramon Abatti Abel,Neo Química Arena
+12117056,9,1718564400,Vitória,Internacional,2,1,1,0,Bruno Arleu de Araujo,Estádio Manoel Barradas
+12117063,9,1718573400,Criciúma,Bahia,2,2,1,0,Flavio Rodrigues De Souza,Estádio Heriberto Hülse
+12117062,9,1718573400,Cuiabá,Fortaleza,5,0,4,0,Jefferson Ferreira de Moraes,Arena Pantanal
+12117054,9,1718573400,Grêmio,Botafogo,1,2,1,1,Paulo Cesar Zanovelli da Silva,Estádio Kleber Andrade
+12117058,9,1718573400,Vasco da Gama,Cruzeiro,0,0,0,0,Rafael Rodrigo Klein,Estádio São Januário
+12117055,9,1718667000,Atlético Mineiro,Palmeiras,0,4,0,1,Rodrigo Jose Pereira de Lima,Arena MRV
+12117072,10,1718834400,Atlético Goianiense,Criciúma,1,2,1,0,Alex Gomes Stefano,Estádio Antônio Accioly
+12117068,10,1718834400,Botafogo,Athletico,1,1,0,0,Ramon Abatti Abel,Estádio Nilton Santos
+12117071,10,1718838000,Fortaleza,Grêmio,1,0,1,0,Joao Vitor Gobi,Estádio Governador Plácido Castelo
+12117073,10,1718838000,Juventude,Vasco da Gama,2,0,0,0,Paulo Cesar Zanovelli da Silva,Estádio Alfredo Jaconi
+12117070,10,1718838000,São Paulo,Cuiabá,0,1,0,0,Gustavo Ervino Bauermann,MorumBIS
+12117065,10,1718843400,Cruzeiro,Fluminense,2,0,1,0,Matheus Delgado Candançan,Governador Magalhães Pinto
+12117064,10,1718843400,Internacional,Corinthians,1,0,1,0,Wagner do Nascimento Magalhaes,Orlando Scarpelli
+12117066,10,1718919000,Vitória,Atlético Mineiro,4,2,2,1,Marcelo de Lima Henrique,Estádio Manoel Barradas
+12117067,10,1718924400,Flamengo,Bahia,2,1,1,1,Braulio Da Silva Machado,Estádio do Maracanã
+12117069,10,1718929800,Palmeiras,Red Bull Bragantino,2,1,1,0,Anderson Daronco,Nubank Parque
+12117083,11,1719082800,Criciúma,Botafogo,2,1,1,0,Luiz Flávio de Oliveira,Estádio Heriberto Hülse
+12117074,11,1719088200,Grêmio,Internacional,0,1,0,0,Ramon Abatti Abel,Estádio Major Antônio Couto Pereira
+12117082,11,1719091800,Cuiabá,Atlético Goianiense,0,0,0,0,Bruno Pereira Vasconcelos,Arena Pantanal
+12117078,11,1719102600,Vasco da Gama,São Paulo,4,1,2,1,Caio Max Augusto Vieira,Estádio São Januário
+12117081,11,1719169200,Athletico,Corinthians,1,1,1,0,Felipe Fernandes de Lima,Arena da Baixada
+12117076,11,1719169200,Bahia,Cruzeiro,4,1,1,1,Paulo Belence Alves Dos Prazeres Filho,Arena Fonte Nova
+12117077,11,1719169200,Fluminense,Flamengo,0,1,0,0,Rafael Rodrigo Klein,Estádio do Maracanã
+12117075,11,1719178200,Atlético Mineiro,Fortaleza,1,1,0,1,Flavio Rodrigues De Souza,Arena MRV
+12117079,11,1719178200,Palmeiras,Juventude,3,1,0,0,Davi de Oliveira Lacerda,Nubank Parque
+12117080,11,1719178200,Red Bull Bragantino,Vitória,2,1,1,1,Jonathan Benkenstein Pinheiro,Estádio Nabi Abi Chedid
+12117088,12,1719439200,Botafogo,Red Bull Bragantino,2,1,1,1,Gustavo Ervino Bauermann,Estádio Nilton Santos
+12117085,12,1719439200,Cruzeiro,Athletico,2,0,1,0,Davi de Oliveira Lacerda,Governador Magalhães Pinto
+12117092,12,1719442800,Atlético Goianiense,Grêmio,1,1,0,0,Bruno Arleu de Araujo,Estádio Antônio Accioly
+12117089,12,1719442800,Corinthians,Cuiabá,1,1,0,1,Fabio Augusto Santos Sa Junior,Neo Química Arena
+12117093,12,1719442800,Juventude,Flamengo,2,1,1,1,Matheus Delgado Candançan,Estádio Alfredo Jaconi
+12117086,12,1719448200,Bahia,Vasco da Gama,2,1,1,1,Joao Vitor Gobi,Arena Fonte Nova
+12117091,12,1719448200,Fortaleza,Palmeiras,3,0,1,0,Alex Gomes Stefano,Estádio Governador Plácido Castelo
+12117084,12,1719448200,Internacional,Atlético Mineiro,1,2,0,0,Luiz Flávio de Oliveira,Estádio Beira-Rio
+12117087,12,1719525600,Fluminense,Vitória,0,1,0,0,Flavio Rodrigues De Souza,Estádio do Maracanã
+12117090,12,1719529200,São Paulo,Criciúma,2,1,2,0,Bruno Pereira Vasconcelos,MorumBIS
+12117102,13,1719696600,Cuiabá,Red Bull Bragantino,1,1,1,1,Felipe Fernandes de Lima,Arena Pantanal
+12117098,13,1719696600,Vasco da Gama,Botafogo,1,1,0,0,Ramon Abatti Abel,Estádio São Januário
+12117095,13,1719756000,Atlético Mineiro,Atlético Goianiense,1,1,1,1,Jonathan Benkenstein Pinheiro,Arena MRV
+12117101,13,1719774000,Fortaleza,Juventude,2,1,2,0,Rodrigo Jose Pereira de Lima,Estádio Governador Plácido Castelo
+12117094,13,1719774000,Grêmio,Fluminense,1,0,0,0,Paulo Cesar Zanovelli da Silva,Arena do Grêmio
+12117100,13,1719774000,São Paulo,Bahia,3,1,2,0,Marcelo de Lima Henrique,MorumBIS
+12117103,13,1719783000,Criciúma,Internacional,1,1,0,1,Wagner do Nascimento Magalhaes,Estádio Heriberto Hülse
+12117097,13,1719783000,Flamengo,Cruzeiro,2,1,1,1,Braulio Da Silva Machado,Estádio do Maracanã
+12117096,13,1719783000,Vitória,Athletico,0,1,0,0,Bruno Arleu de Araujo,Estádio Manoel Barradas
+12117099,13,1719874800,Palmeiras,Corinthians,2,0,0,0,Anderson Daronco,Nubank Parque
+12117112,14,1720044000,Cuiabá,Botafogo,1,2,1,1,Paulo Cesar Zanovelli da Silva,Arena Pantanal
+12117113,14,1720047600,Criciúma,Cruzeiro,1,0,0,0,Joao Vitor Gobi,Estádio Heriberto Hülse
+12117108,14,1720047600,Vasco da Gama,Fortaleza,2,0,1,0,Matheus Delgado Candançan,Estádio São Januário
+12117111,14,1720053000,Athletico,São Paulo,1,2,1,1,Alex Gomes Stefano,Arena da Baixada
+12117105,14,1720053000,Atlético Mineiro,Flamengo,2,4,0,2,Ramon Abatti Abel,Arena MRV
+12117110,14,1720053000,Red Bull Bragantino,Atlético Goianiense,3,1,3,1,Davi de Oliveira Lacerda,Estádio Nabi Abi Chedid
+12117106,14,1720130400,Bahia,Juventude,2,0,0,0,Wagner do Nascimento Magalhaes,Arena Fonte Nova
+12117104,14,1720130400,Grêmio,Palmeiras,2,2,1,0,Marcelo de Lima Henrique,Arena do Grêmio
+12117109,14,1720134000,Corinthians,Vitória,3,2,2,1,Gustavo Ervino Bauermann,Neo Química Arena
+12117107,14,1720134000,Fluminense,Internacional,1,1,1,1,Felipe Fernandes de Lima,Estádio do Maracanã
+12117117,15,1720306800,Flamengo,Cuiabá,1,1,0,1,Rodrigo Jose Pereira de Lima,Estádio do Maracanã
+12117120,15,1720306800,São Paulo,Red Bull Bragantino,2,0,0,0,Bruno Pereira Vasconcelos,MorumBIS
+12117115,15,1720378800,Cruzeiro,Corinthians,3,0,2,0,Alex Gomes Stefano,Governador Magalhães Pinto
+12117121,15,1720378800,Fortaleza,Fluminense,1,0,0,0,Davi de Oliveira Lacerda,Estádio Governador Plácido Castelo
+12117123,15,1720378800,Juventude,Grêmio,3,0,2,0,Matheus Delgado Candançan,Estádio Alfredo Jaconi
+12117114,15,1720386000,Internacional,Vasco da Gama,1,2,0,0,Gustavo Ervino Bauermann,Estádio Beira-Rio
+12117122,15,1720387800,Atlético Goianiense,Athletico,1,2,0,0,Joao Vitor Gobi,Estádio Antônio Accioly
+12117119,15,1720387800,Palmeiras,Bahia,2,0,1,0,Jonathan Benkenstein Pinheiro,Nubank Parque
+12117116,15,1720387800,Vitória,Criciúma,2,1,2,1,Bruno Mota Correia,Estádio Manoel Barradas
+12117118,15,1720395000,Botafogo,Atlético Mineiro,3,0,1,0,Rafael Rodrigo Klein,Estádio Nilton Santos
+12117124,16,1720647000,Grêmio,Cruzeiro,0,2,0,2,Bruno Arleu de Araujo,Estádio Centenário
+12117131,16,1720648800,Athletico,Bahia,1,3,0,2,Felipe Fernandes de Lima,Arena da Baixada
+12117128,16,1720648800,Vasco da Gama,Corinthians,2,0,0,0,Rafael Rodrigo Klein,Estádio São Januário
+12117129,16,1720737000,Palmeiras,Atlético Goianiense,3,1,1,1,Wagner do Nascimento Magalhaes,Nubank Parque
+12117133,16,1720738800,Criciúma,Fluminense,1,1,0,0,Anderson Daronco,Estádio Heriberto Hülse
+12117127,16,1720738800,Flamengo,Fortaleza,1,2,1,1,Edina Alves Batista,Estádio do Maracanã
+12117125,16,1720744200,Atlético Mineiro,São Paulo,2,1,2,1,Marcelo de Lima Henrique,Arena MRV
+12117126,16,1720744200,Vitória,Botafogo,0,1,0,0,Ramon Abatti Abel,Estádio Manoel Barradas
+12731927,16,1725577200,Cuiabá,Juventude,0,0,0,0,Felipe Fernandes de Lima,Arena Pantanal
+12851651,16,1727301600,Red Bull Bragantino,Internacional,2,2,1,1,Rodrigo Jose Pereira de Lima,Estádio Nabi Abi Chedid
+12117136,17,1720897200,Bahia,Cuiabá,1,2,0,1,Davi de Oliveira Lacerda,Arena Fonte Nova
+12117135,17,1720897200,Cruzeiro,Red Bull Bragantino,2,1,1,0,Savio Pereira Sampaio,Governador Magalhães Pinto
+12117143,17,1721167200,Juventude,Atlético Mineiro,1,1,1,1,Alex Gomes Stefano,Estádio Alfredo Jaconi
+12117139,17,1721174400,Corinthians,Criciúma,2,1,0,1,Jonathan Benkenstein Pinheiro,Neo Química Arena
+12117142,17,1721253600,Atlético Goianiense,Vasco da Gama,0,1,0,0,Matheus Delgado Candançan,Estádio Antônio Accioly
+12117140,17,1721257200,São Paulo,Grêmio,1,0,1,0,Gustavo Ervino Bauermann,MorumBIS
+12117138,17,1721262600,Botafogo,Palmeiras,1,0,0,0,Anderson Daronco,Estádio Nilton Santos
+12117141,17,1721262600,Fortaleza,Vitória,3,1,2,0,Rafael Rodrigo Klein,Estádio Governador Plácido Castelo
+12946543,17,1729636200,Fluminense,Athletico,1,0,0,0,Braulio Da Silva Machado,Estádio do Maracanã
+12946553,17,1730325600,Internacional,Flamengo,1,1,0,1,Davi de Oliveira Lacerda,Estádio Beira-Rio
+12117147,18,1721502000,Flamengo,Criciúma,2,1,0,1,Maguielson Lima Barbosa,Arena BRB Mané Garrincha
+12117148,18,1721511000,Botafogo,Internacional,1,0,1,0,Flavio Rodrigues De Souza,Estádio Nilton Santos
+12117149,18,1721520000,Palmeiras,Cruzeiro,2,0,1,0,Davi de Oliveira Lacerda,Nubank Parque
+12117144,18,1721570400,Grêmio,Vitória,2,0,0,0,Savio Pereira Sampaio,Estádio Centenário
+12117145,18,1721588400,Atlético Mineiro,Vasco da Gama,2,0,2,0,Raphael Claus,Arena MRV
+12117146,18,1721588400,Bahia,Corinthians,0,1,0,1,Felipe Fernandes de Lima,Arena Fonte Nova
+12117151,18,1721597400,Fortaleza,Atlético Goianiense,3,1,1,1,Lucas Paulo Torezin,Estádio Governador Plácido Castelo
+12117153,18,1721597400,Juventude,São Paulo,0,0,0,0,Wilton Pereira Sampaio,Arena BRB Mané Garrincha
+12117150,18,1721597400,Red Bull Bragantino,Athletico,1,0,1,0,Denis da Silva Ribeiro Serafim,Estádio Nabi Abi Chedid
+12117152,18,1721602800,Cuiabá,Fluminense,0,1,0,0,Anderson Daronco,Arena Pantanal
+12117155,19,1721858400,Cruzeiro,Juventude,2,0,1,0,Maguielson Lima Barbosa,Governador Magalhães Pinto
+12117160,19,1721860200,São Paulo,Botafogo,2,2,1,2,Felipe Fernandes de Lima,MorumBIS
+12117156,19,1721862000,Vitória,Flamengo,1,2,0,1,Raphael Claus,Estádio Manoel Barradas
+12117162,19,1721867400,Atlético Goianiense,Bahia,1,1,0,0,Luciano da Silva Miranda Filho,Estádio Antônio Accioly
+12117157,19,1721867400,Fluminense,Palmeiras,1,0,0,0,Wilton Pereira Sampaio,Estádio do Maracanã
+12117159,19,1721948400,Corinthians,Grêmio,2,2,1,1,Alex Gomes Stefano,Neo Química Arena
+12727203,19,1724884200,Criciúma,Red Bull Bragantino,1,0,1,0,Andre Luiz Skettino Policarpo Bento,Estádio Heriberto Hülse
+12785268,19,1726093800,Internacional,Fortaleza,2,1,1,1,Gustavo Ervino Bauermann,Estádio Beira-Rio
+12767385,19,1729807200,Vasco da Gama,Cuiabá,1,0,0,0,Savio Pereira Sampaio,Estádio São Januário
+13105331,19,1731792600,Athletico,Atlético Mineiro,1,0,1,0,Matheus Delgado Candançan,Arena da Baixada
+12117173,20,1722117600,Juventude,Criciúma,1,2,0,0,Joao Vitor Gobi,Estádio Alfredo Jaconi
+12117169,20,1722117600,Palmeiras,Vitória,0,2,0,0,Caio Max Augusto Vieira,Nubank Parque
+12117166,20,1722121200,Bahia,Internacional,1,1,1,0,Matheus Delgado Candançan,Arena Fonte Nova
+12117168,20,1722126600,Botafogo,Cruzeiro,0,3,0,2,Wilton Pereira Sampaio,Estádio Nilton Santos
+12117171,20,1722126600,Fortaleza,São Paulo,1,0,1,0,Davi de Oliveira Lacerda,Estádio Governador Plácido Castelo
+12117170,20,1722175200,Red Bull Bragantino,Fluminense,0,1,0,1,Lucas Paulo Torezin,Estádio Nabi Abi Chedid
+12117167,20,1722193200,Flamengo,Atlético Goianiense,2,0,1,0,Gustavo Ervino Bauermann,Estádio do Maracanã
+12117165,20,1722204000,Atlético Mineiro,Corinthians,2,1,1,1,Bruno Arleu de Araujo,Arena MRV
+12117172,20,1722204000,Cuiabá,Athletico,1,2,0,1,Jefferson Ferreira de Moraes,Arena Pantanal
+12117164,20,1722204000,Grêmio,Vasco da Gama,1,0,0,0,Paulo Cesar Zanovelli da Silva,Arena do Grêmio
+12117176,21,1722711600,Vitória,Cuiabá,1,0,0,0,,Estádio Manoel Barradas
+12117178,21,1722722400,Vasco da Gama,Red Bull Bragantino,2,2,0,1,Gustavo Ervino Bauermann,Estádio São Januário
+12117182,21,1722726000,Atlético Goianiense,Botafogo,1,4,1,1,Felipe Fernandes de Lima,Estádio Antônio Accioly
+12117183,21,1722726000,Criciúma,Atlético Mineiro,2,1,0,0,Jonathan Benkenstein Pinheiro,Estádio Heriberto Hülse
+12117180,21,1722731400,São Paulo,Flamengo,1,0,0,0,Rafael Rodrigo Klein,MorumBIS
+12117181,21,1722798000,Athletico,Grêmio,0,2,0,2,Matheus Delgado Candançan,Arena da Baixada
+12117179,21,1722798000,Corinthians,Juventude,1,1,0,1,Lucas Paulo Torezin,Neo Química Arena
+12117177,21,1722798000,Fluminense,Bahia,1,0,1,0,Davi de Oliveira Lacerda,Estádio do Maracanã
+12117174,21,1722801600,Internacional,Palmeiras,1,1,1,0,Wagner do Nascimento Magalhaes,Estádio Beira-Rio
+12117175,21,1722902400,Cruzeiro,Fortaleza,1,2,1,2,Alex Gomes Stefano,Governador Magalhães Pinto
+12117191,22,1723316400,Fortaleza,Criciúma,1,0,0,0,Kleber Ariel Goncalves da Silva,Estádio Governador Plácido Castelo
+12117192,22,1723327200,Cuiabá,Grêmio,1,3,0,1,Bruno Pereira Vasconcelos,Arena Pantanal
+12117189,22,1723336200,Corinthians,Red Bull Bragantino,1,1,0,1,Felipe Fernandes de Lima,Neo Química Arena
+12117185,22,1723336200,Cruzeiro,Atlético Mineiro,0,0,0,0,Raphael Claus,Governador Magalhães Pinto
+12117188,22,1723336200,Vasco da Gama,Fluminense,2,0,1,0,Anderson Daronco,Estádio São Januário
+12117193,22,1723384800,Juventude,Botafogo,3,2,2,0,Flavio Rodrigues De Souza,Estádio Alfredo Jaconi
+12117186,22,1723402800,Bahia,Vitória,2,0,1,0,Braulio Da Silva Machado,Arena Fonte Nova
+12117187,22,1723402800,Flamengo,Palmeiras,1,1,0,0,Wilton Pereira Sampaio,Estádio do Maracanã
+12117190,22,1723402800,São Paulo,Atlético Goianiense,1,0,1,0,Davi de Oliveira Lacerda,MorumBIS
+12117184,22,1723413600,Internacional,Athletico,2,2,1,1,Paulo Cesar Zanovelli da Silva,Estádio Beira-Rio
+12117195,23,1723921200,Atlético Mineiro,Cuiabá,1,1,1,1,Davi de Oliveira Lacerda,Arena MRV
+12117194,23,1723921200,Grêmio,Bahia,0,2,0,1,Matheus Delgado Candançan,Arena do Grêmio
+12117200,23,1723930200,Red Bull Bragantino,Fortaleza,1,2,1,1,Alex Gomes Stefano,Estádio Nabi Abi Chedid
+12117197,23,1723939200,Fluminense,Corinthians,0,0,0,0,Braulio Da Silva Machado,Estádio do Maracanã
+12117202,23,1724007600,Atlético Goianiense,Internacional,1,0,0,0,Flavio Rodrigues De Souza,Estádio Antônio Accioly
+12117203,23,1724007600,Criciúma,Vasco da Gama,2,2,1,2,Paulo Cesar Zanovelli da Silva,Estádio Heriberto Hülse
+12117199,23,1724007600,Palmeiras,São Paulo,2,1,0,0,Raphael Claus,Nubank Parque
+12117201,23,1724016600,Athletico,Juventude,1,2,1,1,Joao Vitor Gobi,Arena da Baixada
+12117198,23,1724016600,Botafogo,Flamengo,4,1,1,1,Bruno Arleu de Araujo,Estádio Nilton Santos
+12117196,23,1724108400,Vitória,Cruzeiro,2,2,2,0,Vinicius Melo de Lima,Estádio Manoel Barradas
+12117212,24,1724526000,Atlético Goianiense,Juventude,2,1,0,0,Bruno Pereira Vasconcelos,Estádio Antônio Accioly
+12117209,24,1724535000,Palmeiras,Cuiabá,5,0,4,0,Alex Gomes Stefano,Estádio Brinco de Ouro da Princesa
+12117205,24,1724544000,Atlético Mineiro,Fluminense,0,2,0,1,Flavio Rodrigues De Souza,Arena MRV
+12117206,24,1724612400,Bahia,Botafogo,0,0,0,0,Ramon Abatti Abel,Arena Fonte Nova
+12117213,24,1724612400,Criciúma,Grêmio,0,1,0,0,Lucas Paulo Torezin,Estádio Heriberto Hülse
+12117211,24,1724612400,Fortaleza,Corinthians,1,0,0,0,Felipe Fernandes de Lima,Estádio Governador Plácido Castelo
+12117210,24,1724621400,São Paulo,Vitória,2,1,2,0,Wilton Pereira Sampaio,MorumBIS
+12117204,24,1724623200,Internacional,Cruzeiro,1,0,0,0,Matheus Delgado Candançan,Estádio Beira-Rio
+12117207,24,1724626800,Flamengo,Red Bull Bragantino,2,1,1,0,Gustavo Ervino Bauermann,Estádio do Maracanã
+12117208,24,1724716800,Vasco da Gama,Athletico,2,1,0,1,Jonathan Benkenstein Pinheiro,Estádio São Januário
+12117222,25,1725139800,Cuiabá,Criciúma,2,1,0,1,Rodrigo Jose Pereira de Lima,Arena Pantanal
+12117218,25,1725148800,Botafogo,Fortaleza,2,0,0,0,Flavio Rodrigues De Souza,Estádio Nilton Santos
+12117215,25,1725199200,Cruzeiro,Atlético Goianiense,3,1,2,1,Gustavo Ervino Bauermann,Governador Magalhães Pinto
+12117214,25,1725199200,Grêmio,Atlético Mineiro,2,3,2,0,Raphael Claus,Arena do Grêmio
+12117219,25,1725217200,Corinthians,Flamengo,2,1,1,1,Ramon Abatti Abel,Neo Química Arena
+12117221,25,1725226200,Athletico,Palmeiras,0,2,0,1,Braulio Da Silva Machado,Arena da Baixada
+12117217,25,1725226200,Fluminense,São Paulo,2,0,1,0,Paulo Cesar Zanovelli da Silva,Estádio do Maracanã
+12117223,25,1725226200,Juventude,Internacional,1,3,0,2,Marcelo de Lima Henrique,Estádio Alfredo Jaconi
+12117220,25,1725226200,Red Bull Bragantino,Bahia,2,1,0,0,Davi de Oliveira Lacerda,Estádio Nabi Abi Chedid
+12117216,25,1725226200,Vitória,Vasco da Gama,0,1,0,0,Luiz Flávio de Oliveira,Estádio Manoel Barradas
+12117232,26,1726340400,Atlético Goianiense,Vitória,0,2,0,1,Edina Alves Batista,Estádio Antônio Accioly
+12117231,26,1726349400,Athletico,Fortaleza,1,1,1,1,Davi de Oliveira Lacerda,Arena da Baixada
+12117228,26,1726358400,Botafogo,Corinthians,2,1,1,0,Anderson Daronco,Estádio Nilton Santos
+12117233,26,1726426800,Juventude,Fluminense,2,1,0,1,Flavio Rodrigues De Souza,Estádio Alfredo Jaconi
+12117229,26,1726426800,Palmeiras,Criciúma,5,0,3,0,Alex Gomes Stefano,Nubank Parque
+12117230,26,1726426800,Red Bull Bragantino,Grêmio,2,2,1,1,Bruno Arleu de Araujo,Estádio Nabi Abi Chedid
+12117226,26,1726435800,Bahia,Atlético Mineiro,3,0,0,0,Rafael Rodrigo Klein,Arena Fonte Nova
+12117225,26,1726435800,Cruzeiro,São Paulo,0,1,0,0,Wilton Pereira Sampaio,Governador Magalhães Pinto
+12117227,26,1726435800,Flamengo,Vasco da Gama,1,1,0,0,Raphael Claus,Estádio do Maracanã
+12117224,26,1726527600,Internacional,Cuiabá,3,0,2,0,Braulio Da Silva Machado,Estádio Beira-Rio
+12117239,27,1726945200,Corinthians,Atlético Goianiense,3,0,1,0,Bruno Arleu de Araujo,Neo Química Arena
+12117236,27,1726945200,Vitória,Juventude,1,0,1,0,Braulio Da Silva Machado,Estádio Manoel Barradas
+12117237,27,1726954200,Fluminense,Botafogo,0,1,0,0,Wilton Pereira Sampaio,Estádio do Maracanã
+12117241,27,1726963200,Fortaleza,Bahia,4,1,2,1,Raphael Claus,Estádio Governador Plácido Castelo
+12117235,27,1727031600,Atlético Mineiro,Red Bull Bragantino,3,0,1,0,Lucas Paulo Torezin,Arena MRV
+12117238,27,1727031600,Vasco da Gama,Palmeiras,0,1,0,1,Rafael Rodrigo Klein,Estádio São Januário
+12117242,27,1727040600,Cuiabá,Cruzeiro,0,0,0,0,Flavio Rodrigues De Souza,Arena Pantanal
+12117234,27,1727040600,Grêmio,Flamengo,3,2,1,1,Matheus Delgado Candançan,Arena do Grêmio
+12117240,27,1727040600,São Paulo,Internacional,1,3,1,1,Ramon Abatti Abel,MorumBIS
+12117243,27,1727046000,Criciúma,Athletico,0,0,0,0,Anderson Daronco,Estádio Heriberto Hülse
+12117249,28,1727559000,Palmeiras,Atlético Mineiro,2,1,1,0,Bruno Arleu de Araujo,Estádio Brinco de Ouro da Princesa
+12117248,28,1727568000,Botafogo,Grêmio,0,0,0,0,Maguielson Lima Barbosa,Arena BRB Mané Garrincha
+12117253,28,1727618400,Juventude,Red Bull Bragantino,1,1,0,0,Alex Gomes Stefano,Estádio Alfredo Jaconi
+12117252,28,1727636400,Atlético Goianiense,Fluminense,1,0,0,0,Ramon Abatti Abel,Estádio Antônio Accioly
+12117251,28,1727636400,Fortaleza,Cuiabá,1,0,1,0,Denis da Silva Ribeiro Serafim,Estádio Governador Plácido Castelo
+12117250,28,1727636400,São Paulo,Corinthians,3,1,1,0,Rafael Rodrigo Klein,Arena BRB Mané Garrincha
+12117246,28,1727645400,Bahia,Criciúma,1,0,1,0,Edina Alves Batista,Arena Fonte Nova
+12117245,28,1727645400,Cruzeiro,Vasco da Gama,1,1,0,1,Matheus Delgado Candançan,Governador Magalhães Pinto
+12117244,28,1727645400,Internacional,Vitória,3,1,1,0,Wagner do Nascimento Magalhaes,Estádio Beira-Rio
+12117247,28,1727650800,Flamengo,Athletico,1,0,0,0,Davi de Oliveira Lacerda,Estádio do Maracanã
+12117263,29,1727992800,Criciúma,Atlético Goianiense,2,0,1,0,Joao Vitor Gobi,Estádio Heriberto Hülse
+12117257,29,1728001800,Fluminense,Cruzeiro,1,0,0,0,Gustavo Ervino Bauermann,Estádio do Maracanã
+12117254,29,1728088200,Grêmio,Fortaleza,3,1,1,1,Davi de Oliveira Lacerda,Arena do Grêmio
+12117261,29,1728156600,Athletico,Botafogo,0,1,0,1,Flavio Rodrigues De Souza,Arena da Baixada
+12117255,29,1728156600,Atlético Mineiro,Vitória,2,2,2,0,Matheus Delgado Candançan,Arena MRV
+12117260,29,1728156600,Red Bull Bragantino,Palmeiras,0,0,0,0,Braulio Da Silva Machado,Estádio Nabi Abi Chedid
+12117256,29,1728165600,Bahia,Flamengo,0,2,0,1,Rafael Rodrigo Klein,Arena Fonte Nova
+12117259,29,1728165600,Corinthians,Internacional,2,2,1,1,Lucas Paulo Torezin,Neo Química Arena
+12117262,29,1728165600,Cuiabá,São Paulo,2,0,2,0,Anderson Daronco,Arena Pantanal
+12117258,29,1728172800,Vasco da Gama,Juventude,1,1,1,1,Caio Max Augusto Vieira,Estádio São Januário
+12117271,30,1729125900,Fortaleza,Atlético Mineiro,1,1,1,0,Rafael Rodrigo Klein,Estádio Governador Plácido Castelo
+12117270,30,1729125900,São Paulo,Vasco da Gama,3,0,1,0,Davi de Oliveira Lacerda,Estádio Brinco de Ouro da Princesa
+12117269,30,1729206000,Corinthians,Athletico,5,2,2,2,Wilton Pereira Sampaio,Neo Química Arena
+12117267,30,1729206000,Flamengo,Fluminense,0,2,0,0,Raphael Claus,Estádio do Maracanã
+12117272,30,1729288800,Atlético Goianiense,Cuiabá,0,0,0,0,Braulio Da Silva Machado,Estádio Antônio Accioly
+12117268,30,1729292400,Botafogo,Criciúma,1,1,0,0,Matheus Delgado Candançan,Estádio do Maracanã
+12117265,30,1729297800,Cruzeiro,Bahia,1,1,0,0,Flavio Rodrigues De Souza,Governador Magalhães Pinto
+12117264,30,1729364400,Internacional,Grêmio,1,0,0,0,Bruno Arleu de Araujo,Estádio Beira-Rio
+12117266,30,1729364400,Vitória,Red Bull Bragantino,1,0,0,0,Denis da Silva Ribeiro Serafim,Estádio Manoel Barradas
+12117273,30,1729465200,Juventude,Palmeiras,3,5,1,2,Alex Gomes Stefano,Estádio Alfredo Jaconi
+12117277,31,1729971000,Flamengo,Juventude,4,2,1,1,Braulio Da Silva Machado,Estádio do Maracanã
+12117274,31,1729971000,Grêmio,Atlético Goianiense,3,1,1,1,Edina Alves Batista,Arena do Grêmio
+12117279,31,1729971000,Palmeiras,Fortaleza,2,2,1,1,Ramon Abatti Abel,Nubank Parque
+12117276,31,1729971000,Vitória,Fluminense,2,1,1,0,Flavio Rodrigues De Souza,Estádio Manoel Barradas
+12117281,31,1729978200,Athletico,Cruzeiro,3,0,1,0,Rodrigo Jose Pereira de Lima,Arena da Baixada
+12117275,31,1729980000,Atlético Mineiro,Internacional,1,3,1,2,Marcelo de Lima Henrique,Arena MRV
+12117280,31,1729980000,Red Bull Bragantino,Botafogo,0,1,0,0,Anderson Daronco,Estádio Nabi Abi Chedid
+12117283,31,1729987200,Criciúma,São Paulo,1,1,1,0,Rafael Rodrigo Klein,Estádio Heriberto Hülse
+12117282,31,1730152800,Cuiabá,Corinthians,0,1,0,1,Bruno Arleu de Araujo,Arena Pantanal
+12117278,31,1730160000,Vasco da Gama,Bahia,3,2,3,1,Raphael Claus,Estádio São Januário
+12117287,32,1730505600,Fluminense,Grêmio,2,2,1,1,Matheus Delgado Candançan,Estádio do Maracanã
+12117290,32,1730574000,Red Bull Bragantino,Cuiabá,0,0,0,0,Marcelo de Lima Henrique,Estádio Nabi Abi Chedid
+12117291,32,1730583000,Athletico,Vitória,1,2,1,1,Luiz Flávio de Oliveira,Arena da Baixada
+12117293,32,1730583000,Juventude,Fortaleza,0,3,0,2,Raphael Claus,Estádio Alfredo Jaconi
+12117289,32,1730761200,Corinthians,Palmeiras,2,0,1,0,Wilton Pereira Sampaio,Neo Química Arena
+12117286,32,1730853000,Bahia,São Paulo,0,3,0,1,Alex Gomes Stefano,Arena Fonte Nova
+12117288,32,1730853000,Botafogo,Vasco da Gama,3,0,2,0,Bruno Arleu de Araujo,Estádio Nilton Santos
+12117284,32,1730853000,Internacional,Criciúma,2,0,1,0,Felipe Fernandes de Lima,Estádio Beira-Rio
+12117292,32,1730937600,Atlético Goianiense,Atlético Mineiro,1,0,0,0,Jonathan Benkenstein Pinheiro,Estádio Antônio Accioly
+12117285,32,1730937600,Cruzeiro,Flamengo,0,1,0,0,Gustavo Ervino Bauermann,Arena Independência
+12117294,33,1731103200,Internacional,Fluminense,2,0,0,0,Luiz Flávio de Oliveira,Estádio Beira-Rio
+12117299,33,1731112200,Palmeiras,Grêmio,1,0,0,0,Marcelo de Lima Henrique,Nubank Parque
+12117298,33,1731180600,Botafogo,Cuiabá,0,0,0,0,Rodrigo Jose Pereira de Lima,Estádio Nilton Santos
+12117296,33,1731180600,Vitória,Corinthians,1,2,1,1,Bruno Arleu de Araujo,Estádio Manoel Barradas
+12117302,33,1731189600,Atlético Goianiense,Red Bull Bragantino,0,0,0,0,Anderson Daronco,Estádio Antônio Accioly
+12117295,33,1731189600,Cruzeiro,Criciúma,2,1,1,0,Wagner do Nascimento Magalhaes,Governador Magalhães Pinto
+12117301,33,1731189600,Fortaleza,Vasco da Gama,3,0,1,0,Lucas Paulo Torezin,Estádio Governador Plácido Castelo
+12117303,33,1731189600,Juventude,Bahia,2,1,0,1,Wilton Pereira Sampaio,Estádio Alfredo Jaconi
+12117300,33,1731196800,São Paulo,Athletico,2,1,0,0,Rafael Rodrigo Klein,MorumBIS
+12117297,33,1731538800,Flamengo,Atlético Mineiro,0,0,0,0,Davi de Oliveira Lacerda,Estádio do Maracanã
+12117309,34,1732111200,Corinthians,Cruzeiro,2,1,2,1,Jonathan Benkenstein Pinheiro,Neo Química Arena
+12117311,34,1732131000,Athletico,Atlético Goianiense,2,0,1,0,Alex Gomes Stefano,Arena da Baixada
+12117313,34,1732131000,Criciúma,Vitória,0,1,0,0,Rafael Rodrigo Klein,Estádio Heriberto Hülse
+12117310,34,1732131000,Red Bull Bragantino,São Paulo,1,1,1,1,Wilton Pereira Sampaio,Estádio Nabi Abi Chedid
+12117306,34,1732136400,Bahia,Palmeiras,1,2,1,1,Wagner do Nascimento Magalhaes,Arena Fonte Nova
+12117312,34,1732140000,Cuiabá,Flamengo,1,2,0,0,Edina Alves Batista,Arena Pantanal
+12117304,34,1732140000,Grêmio,Juventude,2,2,1,1,Bruno Arleu de Araujo,Arena do Grêmio
+12117305,34,1732149000,Atlético Mineiro,Botafogo,0,0,0,0,Luiz Flávio de Oliveira,Arena MRV
+12117308,34,1732230000,Vasco da Gama,Internacional,0,1,0,0,Rodrigo Jose Pereira de Lima,Estádio São Januário
+12117307,34,1732321800,Fluminense,Fortaleza,2,2,1,2,Raphael Claus,Estádio do Maracanã
+12117323,35,1732401000,Atlético Goianiense,Palmeiras,0,1,0,1,Jonathan Benkenstein Pinheiro,Estádio Antônio Accioly
+12117319,35,1732401000,Botafogo,Vitória,1,1,0,1,Ramon Abatti Abel,Estádio Nilton Santos
+12117324,35,1732401000,Juventude,Cuiabá,1,1,0,0,Matheus Delgado Candançan,Estádio Alfredo Jaconi
+12117321,35,1732408200,São Paulo,Atlético Mineiro,2,2,2,2,Alex Gomes Stefano,MorumBIS
+12117317,35,1732474800,Bahia,Athletico,1,1,0,0,Rodrigo Jose Pereira de Lima,Arena Fonte Nova
+12117320,35,1732474800,Corinthians,Vasco da Gama,3,1,3,0,Davi de Oliveira Lacerda,Neo Química Arena
+12117314,35,1732474800,Internacional,Red Bull Bragantino,4,1,2,1,Marcelo de Lima Henrique,Estádio Beira-Rio
+12117318,35,1732658400,Fluminense,Criciúma,0,0,0,0,Luiz Flávio de Oliveira,Estádio do Maracanã
+12117322,35,1732662000,Fortaleza,Flamengo,0,0,0,0,Anderson Daronco,Estádio Governador Plácido Castelo
+12117316,35,1732752000,Cruzeiro,Grêmio,1,1,1,1,Raphael Claus,Governador Magalhães Pinto
+12117326,36,1732667400,Atlético Mineiro,Juventude,2,3,0,1,Flavio Rodrigues De Souza,Arena MRV
+12117330,36,1732667400,Palmeiras,Botafogo,1,3,0,1,Wilton Pereira Sampaio,Nubank Parque
+12117334,36,1733005800,Criciúma,Corinthians,2,4,2,0,Anderson Daronco,Estádio Heriberto Hülse
+12117333,36,1733005800,Cuiabá,Bahia,1,2,1,1,David Lacerda,Arena Pantanal
+12117329,36,1733013000,Vasco da Gama,Atlético Goianiense,2,2,0,1,Lucas Paulo Torezin,Estádio São Januário
+12117328,36,1733079600,Flamengo,Internacional,3,2,3,0,Rodrigo Jose Pereira de Lima,Estádio do Maracanã
+12117325,36,1733079600,Grêmio,São Paulo,2,1,2,0,Ramon Abatti Abel,Arena do Grêmio
+12117332,36,1733088600,Athletico,Fluminense,1,1,1,0,Eduardo Senna,Arena da Baixada
+12117331,36,1733088600,Red Bull Bragantino,Cruzeiro,1,1,1,0,Victor Andre Rodriguez Ballesteros,Estádio Nabi Abi Chedid
+12117327,36,1733088600,Vitória,Fortaleza,2,0,2,0,Wilton Pereira Sampaio,Estádio Manoel Barradas
+12117340,37,1733266800,Corinthians,Bahia,3,0,2,0,Bruno Arleu de Araujo,Neo Química Arena
+12117339,37,1733349600,Vasco da Gama,Atlético Mineiro,2,0,0,0,Lucas Paulo Torezin,Estádio São Januário
+12117345,37,1733353200,Criciúma,Flamengo,0,3,0,1,Wilton Pereira Sampaio,Estádio Heriberto Hülse
+12117341,37,1733353200,São Paulo,Juventude,1,2,0,0,Savio Pereira Sampaio,MorumBIS
+12117337,37,1733353200,Vitória,Grêmio,1,1,0,1,Alex Gomes Stefano,Estádio Manoel Barradas
+12117344,37,1733358600,Atlético Goianiense,Fortaleza,3,1,1,1,Lucas Casagrande,Estádio Antônio Accioly
+12117336,37,1733358600,Cruzeiro,Palmeiras,1,2,0,0,Anderson Daronco,Governador Magalhães Pinto
+12117335,37,1733358600,Internacional,Botafogo,0,1,0,1,Ramon Abatti Abel,Estádio Beira-Rio
+12117343,37,1733439600,Athletico,Red Bull Bragantino,1,2,0,1,Rodrigo Jose Pereira de Lima,Arena da Baixada
+12117338,37,1733439600,Fluminense,Cuiabá,1,0,0,0,Rafael Rodrigo Klein,Estádio do Maracanã
+12117347,38,1733684400,Atlético Mineiro,Athletico,1,0,0,0,Rafael Rodrigo Klein,Arena MRV
+12117348,38,1733684400,Bahia,Atlético Goianiense,2,0,1,0,Gustavo Ervino Bauermann,Arena Fonte Nova
+12117350,38,1733684400,Botafogo,São Paulo,2,1,1,0,Anderson Daronco,Estádio Nilton Santos
+12117354,38,1733684400,Cuiabá,Vasco da Gama,1,2,1,2,Tiago Gomes da Silva,Arena Pantanal
+12117349,38,1733684400,Flamengo,Vitória,2,2,0,1,Lucas Casagrande,Estádio do Maracanã
+12117353,38,1733684400,Fortaleza,Internacional,3,0,2,0,Matheus Delgado Candançan,Estádio Governador Plácido Castelo
+12117346,38,1733684400,Grêmio,Corinthians,0,3,0,1,Paulo Cesar Zanovelli da Silva,Arena do Grêmio
+12117355,38,1733684400,Juventude,Cruzeiro,0,1,0,1,Edina Alves Batista,Estádio Alfredo Jaconi
+12117351,38,1733684400,Palmeiras,Fluminense,0,1,0,1,Ramon Abatti Abel,Nubank Parque
+12117352,38,1733684400,Red Bull Bragantino,Criciúma,5,1,2,1,Savio Pereira Sampaio,Estádio Nabi Abi Chedid
+11067277,1,1681585200,América Mineiro,Fluminense,0,3,0,0,Braulio Da Silva Machado,Arena Independência
+11067266,1,1681585200,Palmeiras,Cuiabá,2,1,1,1,Paulo Cesar Zanovelli da Silva,Nubank Parque
+11067273,1,1681594200,Athletico,Goiás,2,0,1,0,Rafael Rodrigo Klein,Arena da Baixada
+11067265,1,1681594200,Botafogo,São Paulo,2,1,1,1,Ramon Abatti Abel,Estádio Nilton Santos
+11067275,1,1681594200,Fortaleza,Internacional,1,1,0,0,Edina Alves Batista,Estádio Governador Plácido Castelo
+11067269,1,1681594200,Red Bull Bragantino,Bahia,2,1,0,1,Maguielson Lima Barbosa,Estádio Nabi Abi Chedid
+11067270,1,1681603200,Atlético Mineiro,Vasco da Gama,1,2,1,2,Raphael Claus,Governador Magalhães Pinto
+11067267,1,1681671600,Corinthians,Cruzeiro,2,1,0,0,Anderson Daronco,Neo Química Arena
+11067264,1,1681671600,Flamengo,Coritiba,3,0,1,0,Rodrigo Jose Pereira de Lima,Estádio do Maracanã
+11067271,1,1681680600,Grêmio,Santos,1,0,1,0,Wilton Pereira Sampaio,Estádio Alfredo Jaconi
+11067282,2,1682190000,Fluminense,Athletico,2,0,1,0,Paulo Cesar Zanovelli da Silva,Estádio do Maracanã
+11067311,2,1682199000,Cuiabá,Red Bull Bragantino,1,1,0,0,Caio Max Augusto Vieira,Arena Pantanal
+11067286,2,1682199000,São Paulo,América Mineiro,3,0,1,0,Wagner do Nascimento Magalhaes,MorumBIS
+11067298,2,1682208000,Cruzeiro,Grêmio,1,0,0,0,Flavio Rodrigues De Souza,Estadio Raimundo Sampaio (Arena Independencia)
+11067302,2,1682258400,Internacional,Flamengo,2,1,0,0,Ramon Abatti Abel,Estádio Beira-Rio
+11067291,2,1682276400,Santos,Atlético Mineiro,0,0,0,0,Braulio Da Silva Machado,Estádio Urbano Caldeira
+11067284,2,1682276400,Vasco da Gama,Palmeiras,2,2,2,1,Rafael Rodrigo Klein,Estádio São Januário
+11067306,2,1682285400,Coritiba,Fortaleza,0,3,0,0,Wilton Pereira Sampaio,Estádio Major Antônio Couto Pereira
+11067294,2,1682287200,Goiás,Corinthians,3,1,1,1,Bruno Arleu de Araujo,Estádio da Serrinha
+11067308,2,1682377200,Bahia,Botafogo,1,2,1,1,Raphael Claus,Arena Fonte Nova
+11067335,3,1682796600,Coritiba,São Paulo,1,1,1,0,Rafael Rodrigo Klein,Estádio Major Antônio Couto Pereira
+11067339,3,1682796600,Fortaleza,Fluminense,4,2,2,1,Raphael Claus,Estádio Governador Plácido Castelo
+11067321,3,1682803800,Palmeiras,Corinthians,2,1,2,0,Wilton Pereira Sampaio,Nubank Parque
+11067326,3,1682803800,Red Bull Bragantino,Cruzeiro,0,3,0,1,Braulio Da Silva Machado,Estádio Nabi Abi Chedid
+11067324,3,1682803800,Santos,América Mineiro,3,2,2,1,Anderson Daronco,Estádio Urbano Caldeira
+11067330,3,1682812800,Atlético Mineiro,Athletico,2,1,1,0,Ramon Abatti Abel,Governador Magalhães Pinto
+11067315,3,1682881200,Flamengo,Botafogo,2,3,0,2,Edina Alves Batista,Estádio do Maracanã
+11067341,3,1682890200,Cuiabá,Grêmio,1,2,1,1,Bruno Arleu de Araujo,Arena Pantanal
+11067333,3,1682890200,Internacional,Goiás,1,0,0,0,Rodrigo Jose Pereira de Lima,Estádio Beira-Rio
+11067317,3,1682982000,Vasco da Gama,Bahia,0,1,0,1,Flavio Rodrigues De Souza,Estádio São Januário
+11067359,4,1683399600,Cruzeiro,Santos,2,1,1,0,Bruno Arleu de Araujo,Governador Magalhães Pinto
+11067344,4,1683417600,Fluminense,Vasco da Gama,1,1,0,1,Wilton Pereira Sampaio,Estádio do Maracanã
+11067372,4,1683468000,América Mineiro,Cuiabá,1,2,1,0,Denis da Silva Ribeiro Serafim,Arena Independência
+11067366,4,1683486000,Athletico,Flamengo,2,1,1,1,Raphael Claus,Arena da Baixada
+11067369,4,1683486000,Bahia,Coritiba,3,1,1,0,Bruno Mota Correia,Arena Fonte Nova
+11067350,4,1683486000,São Paulo,Internacional,2,0,1,0,Braulio Da Silva Machado,MorumBIS
+11067348,4,1683495000,Botafogo,Atlético Mineiro,2,0,1,0,Flavio Rodrigues De Souza,Estádio Nilton Santos
+11067357,4,1683495000,Goiás,Palmeiras,0,5,0,1,Wagner do Nascimento Magalhaes,Estádio da Serrinha
+11067363,4,1683495000,Grêmio,Red Bull Bragantino,3,3,1,1,Paulo Cesar Zanovelli da Silva,Arena do Grêmio
+11067354,4,1683586800,Corinthians,Fortaleza,1,1,0,0,Ramon Abatti Abel,Neo Química Arena
+11067395,5,1683756000,Internacional,Athletico,0,2,0,0,Bruno Arleu de Araujo,Estádio Beira-Rio
+11067386,5,1683756000,Red Bull Bragantino,América Mineiro,2,2,2,1,Rafael Rodrigo Klein,Estádio Nabi Abi Chedid
+11067383,5,1683756000,Santos,Bahia,3,0,2,0,Wagner do Nascimento Magalhaes,Estádio Urbano Caldeira
+11067404,5,1683759600,Cuiabá,Atlético Mineiro,0,4,0,1,Wilton Pereira Sampaio,Arena Pantanal
+11067374,5,1683759600,Flamengo,Goiás,2,0,1,0,Savio Pereira Sampaio,Estádio do Maracanã
+11067389,5,1683765000,Cruzeiro,Fluminense,0,2,0,1,Flavio Rodrigues De Souza,Governador Magalhães Pinto
+11067380,5,1683765000,Palmeiras,Grêmio,4,1,1,1,Braulio Da Silva Machado,Nubank Parque
+11067397,5,1683842400,Coritiba,Vasco da Gama,1,1,1,0,Ramon Abatti Abel,Estádio Major Antônio Couto Pereira
+11067377,5,1683844200,Botafogo,Corinthians,3,0,1,0,Anderson Daronco,Estádio Nilton Santos
+11067400,5,1683846000,Fortaleza,São Paulo,0,0,0,0,Paulo Cesar Zanovelli da Silva,Estádio Governador Plácido Castelo
+11067435,6,1684004400,Bahia,Flamengo,2,3,1,3,Paulo Cesar Zanovelli da Silva,Arena Fonte Nova
+11067406,6,1684013400,Fluminense,Cuiabá,2,0,1,0,Edina Alves Batista,Estádio do Maracanã
+11067415,6,1684013400,Palmeiras,Red Bull Bragantino,1,1,0,0,Savio Pereira Sampaio,Nubank Parque
+11067426,6,1684022400,Atlético Mineiro,Internacional,2,0,1,0,Raphael Claus,Governador Magalhães Pinto
+11067419,6,1684090800,Corinthians,São Paulo,1,1,1,1,Bruno Arleu de Araujo,Neo Química Arena
+11067429,6,1684090800,Grêmio,Fortaleza,0,0,0,0,Bruno Mota Correia,Arena do Grêmio
+11067411,6,1684090800,Vasco da Gama,Santos,0,1,0,1,Rodrigo Jose Pereira de Lima,Estádio São Januário
+11067438,6,1684099800,América Mineiro,Cruzeiro,0,4,0,1,Wilton Pereira Sampaio,Arena Independência
+11067433,6,1684099800,Athletico,Coritiba,3,2,0,1,Flavio Rodrigues De Souza,Arena da Baixada
+11067423,6,1684099800,Goiás,Botafogo,2,1,1,1,Rafael Rodrigo Klein,Estádio da Serrinha
+11067468,7,1684609200,Bahia,Goiás,1,1,1,1,Denis da Silva Ribeiro Serafim,Arena Fonte Nova
+11067471,7,1684618200,América Mineiro,Fortaleza,2,1,2,1,Luiz Flávio de Oliveira,Arena Independência
+11067444,7,1684618200,Botafogo,Fluminense,1,0,0,0,Braulio Da Silva Machado,Estádio Nilton Santos
+11067465,7,1684618200,Coritiba,Atlético Mineiro,1,2,1,1,Rodrigo Jose Pereira de Lima,Estádio Major Antônio Couto Pereira
+11067453,7,1684618200,Red Bull Bragantino,Athletico,2,0,1,0,Felipe Fernandes de Lima,Estádio Nabi Abi Chedid
+11067447,7,1684618200,São Paulo,Vasco da Gama,4,2,2,1,Leandro Pedro Vuaden,MorumBIS
+11067450,7,1684627200,Santos,Palmeiras,0,0,0,0,Raphael Claus,Estádio Urbano Caldeira
+11067441,7,1684695600,Flamengo,Corinthians,1,0,0,0,Rafael Rodrigo Klein,Estádio do Maracanã
+11067460,7,1684704600,Grêmio,Internacional,3,1,2,0,Flavio Rodrigues De Souza,Arena do Grêmio
+11067457,7,1684796400,Cruzeiro,Cuiabá,0,1,0,1,Savio Pereira Sampaio,Estadio Municipal João Lamego Netto
+11067500,8,1685214000,Athletico,Grêmio,1,2,1,1,Savio Pereira Sampaio,Arena da Baixada
+11067504,8,1685214000,Fortaleza,Vasco da Gama,2,0,0,0,Edina Alves Batista,Estádio Governador Plácido Castelo
+11067508,8,1685223000,Cuiabá,Coritiba,1,1,1,0,Denis da Silva Ribeiro Serafim,Arena Pantanal
+11067474,8,1685223000,Flamengo,Cruzeiro,1,1,1,1,Luiz Flávio de Oliveira,Estádio do Maracanã
+11067482,8,1685232000,São Paulo,Goiás,2,1,0,1,Rafael Rodrigo Klein,MorumBIS
+11067485,8,1685300400,Corinthians,Fluminense,2,0,0,0,Leandro Pedro Vuaden,Neo Química Arena
+11067498,8,1685300400,Internacional,Bahia,2,0,0,0,Wagner do Nascimento Magalhaes,Estádio Beira-Rio
+11067492,8,1685309400,Atlético Mineiro,Palmeiras,1,1,1,0,Braulio Da Silva Machado,Governador Magalhães Pinto
+11067490,8,1685309400,Red Bull Bragantino,Santos,2,0,1,0,Anderson Daronco,Estádio Nabi Abi Chedid
+11067478,8,1685311200,Botafogo,América Mineiro,2,0,1,0,Raphael Claus,Estádio Nilton Santos
+11067530,9,1685818800,Fortaleza,Bahia,0,0,0,0,Joao Vitor Gobi,Estádio Governador Plácido Castelo
+11067532,9,1685827800,América Mineiro,Corinthians,2,0,0,0,Anderson Daronco,Arena Independência
+11067528,9,1685827800,Athletico,Botafogo,1,0,1,0,Vinicius Goncalves Dias Araujo,Arena da Baixada
+11067524,9,1685827800,Cruzeiro,Atlético Mineiro,0,1,0,1,Savio Pereira Sampaio,Parque do Sabiá
+11067520,9,1685836800,Santos,Internacional,1,1,1,1,Paulo Cesar Zanovelli da Silva,Estádio Urbano Caldeira
+11067511,9,1685905200,Fluminense,Red Bull Bragantino,2,1,2,0,Rodrigo Jose Pereira de Lima,Estádio do Maracanã
+11067526,9,1685905200,Grêmio,São Paulo,2,1,2,1,Wilton Pereira Sampaio,Arena do Grêmio
+11067522,9,1685914200,Goiás,Cuiabá,0,1,0,0,Marcelo de Lima Henrique,Estádio da Serrinha
+11067518,9,1685914200,Palmeiras,Coritiba,3,1,2,0,Felipe Fernandes de Lima,Nubank Parque
+11067514,9,1686006000,Vasco da Gama,Flamengo,1,4,0,4,Braulio Da Silva Machado,Estádio do Maracanã
+11067547,10,1686423600,Coritiba,Santos,0,0,0,0,Bruno Mota Correia,Estádio Major Antônio Couto Pereira
+11067543,10,1686432600,Atlético Mineiro,Red Bull Bragantino,1,1,1,1,Rafael Rodrigo Klein,Governador Magalhães Pinto
+11067549,10,1686432600,Bahia,Cruzeiro,2,2,1,2,Rodrigo Jose Pereira de Lima,Arena Fonte Nova
+11284196,10,1686432600,Corinthians,Cuiabá,1,1,0,0,Andre Luiz Skettino Policarpo Bento,Neo Química Arena
+11067535,10,1686441600,Botafogo,Fortaleza,2,0,1,0,Wilton Pereira Sampaio,Estádio Nilton Santos
+11067550,10,1686492000,América Mineiro,Athletico,2,2,0,1,Joao Vitor Gobi,Arena Independência
+11067545,10,1686510000,Internacional,Vasco da Gama,2,1,2,1,Edina Alves Batista,Estádio Beira-Rio
+11067537,10,1686510000,São Paulo,Palmeiras,0,2,0,1,Raphael Claus,MorumBIS
+11067534,10,1686519000,Flamengo,Grêmio,3,0,1,0,Savio Pereira Sampaio,Estádio do Maracanã
+11067541,10,1686519000,Goiás,Fluminense,2,2,1,1,Leandro Pedro Vuaden,Estádio da Serrinha
+11067304,11,1687384800,Cruzeiro,Fortaleza,0,1,0,0,Bruno Arleu de Araujo,Governador Magalhães Pinto
+11067280,11,1687384800,São Paulo,Athletico,2,1,1,1,Savio Pereira Sampaio,MorumBIS
+11067289,11,1687388400,Santos,Corinthians,0,2,0,2,Leandro Pedro Vuaden,Estádio Urbano Caldeira
+11067329,11,1687393800,Bahia,Palmeiras,1,0,0,0,Wilton Pereira Sampaio,Arena Fonte Nova
+11067268,11,1687393800,Fluminense,Atlético Mineiro,1,1,1,1,Ramon Abatti Abel,Estádio Raulino de Oliveira
+11067313,11,1687471200,Grêmio,América Mineiro,3,1,1,1,Edina Alves Batista,Arena do Grêmio
+11067320,11,1687474800,Coritiba,Internacional,0,1,0,0,Andre Luiz Skettino Policarpo Bento,Estádio Major Antônio Couto Pereira
+11067337,11,1687474800,Cuiabá,Botafogo,0,1,0,0,Flavio Rodrigues De Souza,Arena Pantanal
+11067272,11,1687474800,Vasco da Gama,Goiás,0,1,0,0,Jean Pierre Goncalves Lima,Estádio São Januário
+11067296,11,1687480200,Red Bull Bragantino,Flamengo,4,0,1,0,Anderson Daronco,Estádio Nabi Abi Chedid
+11067402,12,1687633200,Athletico,Corinthians,1,0,1,0,Wagner do Nascimento Magalhaes,Arena da Baixada
+11067346,12,1687642200,Fluminense,Bahia,2,1,0,1,Savio Pereira Sampaio,Estádio do Maracanã
+11067409,12,1687642200,Fortaleza,Atlético Mineiro,2,1,0,0,Leandro Pedro Vuaden,Estádio Governador Plácido Castelo
+11067387,12,1687651200,Cruzeiro,São Paulo,1,0,1,0,Ramon Abatti Abel,Governador Magalhães Pinto
+11067394,12,1687719600,Grêmio,Coritiba,5,1,1,1,Joao Vitor Gobi,Arena do Grêmio
+11067362,12,1687719600,Palmeiras,Botafogo,0,1,0,1,Anderson Daronco,Nubank Parque
+11067417,12,1687728600,América Mineiro,Internacional,1,2,1,0,Flavio Rodrigues De Souza,Arena Independência
+11067379,12,1687728600,Red Bull Bragantino,Goiás,2,0,2,0,Bruno Mota Correia,Estádio Nabi Abi Chedid
+11067370,12,1687728600,Santos,Flamengo,2,3,1,1,Wilton Pereira Sampaio,Estádio Urbano Caldeira
+11067353,12,1687824000,Vasco da Gama,Cuiabá,1,0,0,0,Rafael Rodrigo Klein,Estádio São Januário
+11067440,13,1688238000,São Paulo,Fluminense,1,0,0,0,Anderson Daronco,MorumBIS
+11067488,13,1688247000,Bahia,Grêmio,1,2,1,1,Marcelo de Lima Henrique,Arena Fonte Nova
+11067424,13,1688247000,Flamengo,Fortaleza,2,0,1,0,Savio Pereira Sampaio,Estádio do Maracanã
+11067472,13,1688256000,Internacional,Cruzeiro,0,0,0,0,Wagner do Nascimento Magalhaes,Estádio Beira-Rio
+11067448,13,1688306400,Corinthians,Red Bull Bragantino,0,1,0,1,Edina Alves Batista,Neo Química Arena
+11067480,13,1688324400,Athletico,Palmeiras,2,2,0,1,Jean Pierre Goncalves Lima,Arena da Baixada
+11067463,13,1688324400,Atlético Mineiro,América Mineiro,2,2,2,0,Wilton Pereira Sampaio,Governador Magalhães Pinto
+11067431,13,1688324400,Botafogo,Vasco da Gama,2,0,0,0,Raphael Claus,Estádio Nilton Santos
+11067497,13,1688333400,Cuiabá,Santos,3,0,0,0,Bruno Mota Correia,Arena Pantanal
+11067455,13,1688425200,Goiás,Coritiba,1,2,0,2,Denis da Silva Ribeiro Serafim,Estádio da Serrinha
+11067551,14,1688842800,Cuiabá,Bahia,1,1,1,0,Wagner do Nascimento Magalhaes,Arena Pantanal
+11067512,14,1688842800,Vasco da Gama,Cruzeiro,0,1,0,1,Savio Pereira Sampaio,Estádio São Januário
+11067533,14,1688851800,Atlético Mineiro,Corinthians,0,1,0,1,Rodrigo Jose Pereira de Lima,Governador Magalhães Pinto
+11067542,14,1688851800,Coritiba,América Mineiro,3,1,2,1,Rafael Rodrigo Klein,Estádio Major Antônio Couto Pereira
+11067519,14,1688860800,Palmeiras,Flamengo,1,1,1,0,Ramon Abatti Abel,Nubank Parque
+11067525,14,1688911200,Santos,Goiás,4,3,3,1,Bruno Arleu de Araujo,Estádio Urbano Caldeira
+11067505,14,1688929200,Fluminense,Internacional,2,0,2,0,Luiz Flávio de Oliveira,Estádio do Maracanã
+11067529,14,1688929200,Red Bull Bragantino,São Paulo,0,0,0,0,Raphael Claus,Estádio Nabi Abi Chedid
+11067546,14,1688938200,Fortaleza,Athletico,1,0,0,0,Andre Luiz Skettino Policarpo Bento,Estádio Governador Plácido Castelo
+11067538,14,1688938200,Grêmio,Botafogo,0,2,0,0,Flavio Rodrigues De Souza,Arena do Grêmio
+11067555,15,1689465600,Botafogo,Red Bull Bragantino,2,0,0,0,Anderson Daronco,Estádio Nilton Santos
+11067563,15,1689516000,Cruzeiro,Coritiba,0,0,0,0,Leandro Pedro Vuaden,Governador Magalhães Pinto
+11067553,15,1689534000,Fluminense,Flamengo,0,0,0,0,Savio Pereira Sampaio,Estádio do Maracanã
+11067569,15,1689534000,Fortaleza,Cuiabá,0,1,0,1,Yuri Elino Ferreira Da Cruz,Estádio Governador Plácido Castelo
+11067557,15,1689534000,São Paulo,Santos,4,1,2,0,Braulio Da Silva Machado,MorumBIS
+11067567,15,1689543000,Athletico,Bahia,2,0,2,0,Rafael Rodrigo Klein,Arena da Baixada
+11067565,15,1689543000,Internacional,Palmeiras,0,0,0,0,Rodrigo Jose Pereira de Lima,Estádio Beira-Rio
+11067561,15,1689634800,Goiás,Atlético Mineiro,0,0,0,0,Raphael Claus,Estádio da Serrinha
+11625619,15,1695081600,Corinthians,Grêmio,4,4,3,2,Wilton Pereira Sampaio,Neo Química Arena
+11630683,15,1695682800,América Mineiro,Vasco da Gama,0,1,0,0,Ramon Abatti Abel,Arena Independência
+11067573,16,1690052400,Flamengo,América Mineiro,1,1,0,0,Rodrigo Jose Pereira de Lima,Estádio do Maracanã
+11067577,16,1690052400,Palmeiras,Fortaleza,3,1,1,1,Rafael Rodrigo Klein,Nubank Parque
+11067589,16,1690061400,Bahia,Corinthians,0,0,0,0,Andre Luiz Skettino Policarpo Bento,Arena Fonte Nova
+11067591,16,1690061400,Cuiabá,São Paulo,2,1,0,0,Bruno Mota Correia,Arena Pantanal
+11067585,16,1690070400,Grêmio,Atlético Mineiro,1,0,1,0,Luiz Flávio de Oliveira,Arena do Grêmio
+11067583,16,1690138800,Cruzeiro,Goiás,0,1,0,1,Caio Max Augusto Vieira,Governador Magalhães Pinto
+11067581,16,1690138800,Red Bull Bragantino,Internacional,0,0,0,0,Maguielson Lima Barbosa,Estádio Nabi Abi Chedid
+11067579,16,1690138800,Santos,Botafogo,2,2,1,0,Ramon Abatti Abel,Estádio Urbano Caldeira
+11067575,16,1690147800,Vasco da Gama,Athletico,0,2,0,0,Paulo Cesar Zanovelli da Silva,Estádio São Januário
+11067587,16,1690236000,Coritiba,Fluminense,2,0,2,0,Flavio Rodrigues De Souza,Estádio Major Antônio Couto Pereira
+11067607,17,1690657200,Athletico,Cruzeiro,3,3,1,2,Yuri Elino Ferreira Da Cruz,Arena da Baixada
+11067593,17,1690657200,Fluminense,Santos,1,0,0,0,Rodrigo Jose Pereira de Lima,Estádio do Maracanã
+11067605,17,1690657200,Internacional,Cuiabá,1,2,1,1,Matheus Delgado Candançan,Estádio Beira-Rio
+11067599,17,1690666200,Corinthians,Vasco da Gama,3,1,1,0,Leandro Pedro Vuaden,Neo Química Arena
+11067609,17,1690666200,Fortaleza,Red Bull Bragantino,0,3,0,1,Andre Luiz Skettino Policarpo Bento,Estádio Governador Plácido Castelo
+11067603,17,1690675200,Atlético Mineiro,Flamengo,1,2,1,0,Flavio Rodrigues De Souza,Governador Magalhães Pinto
+11067597,17,1690725600,São Paulo,Bahia,0,0,0,0,Ramon Abatti Abel,MorumBIS
+11067611,17,1690743600,América Mineiro,Palmeiras,1,4,1,2,Braulio Da Silva Machado,Arena Independência
+11067595,17,1690743600,Botafogo,Coritiba,4,1,3,1,Joao Vitor Gobi,Estádio Nilton Santos
+11067601,17,1690752600,Goiás,Grêmio,1,1,0,0,Paulo Cesar Zanovelli da Silva,Estádio da Serrinha
+11067619,18,1691262000,Santos,Athletico,1,1,0,1,Andre Luiz Skettino Policarpo Bento,Estádio Urbano Caldeira
+11067621,18,1691271000,Goiás,Fortaleza,1,0,0,0,Leandro Pedro Vuaden,Estádio da Serrinha
+11067625,18,1691271000,Internacional,Corinthians,2,2,1,1,Wagner do Nascimento Magalhaes,Estádio Beira-Rio
+11471499,18,1691280000,Fluminense,Palmeiras,2,1,1,0,Ramon Abatti Abel,Estádio do Maracanã
+11067617,18,1691348400,São Paulo,Atlético Mineiro,0,2,0,1,Rodrigo Jose Pereira de Lima,MorumBIS
+11067615,18,1691348400,Vasco da Gama,Grêmio,1,0,0,0,Luiz Flávio de Oliveira,Estádio São Januário
+11067629,18,1691357400,Bahia,América Mineiro,3,1,1,0,Matheus Delgado Candançan,Arena Fonte Nova
+11067627,18,1691357400,Coritiba,Red Bull Bragantino,0,1,0,1,Yuri Elino Ferreira Da Cruz,Estádio Major Antônio Couto Pereira
+11067623,18,1691357400,Cruzeiro,Botafogo,0,0,0,0,Raphael Claus,Governador Magalhães Pinto
+11067631,18,1691362800,Cuiabá,Flamengo,3,0,0,0,Anderson Daronco,Arena Pantanal
+11067637,19,1691884800,Botafogo,Internacional,3,1,0,1,Flavio Rodrigues De Souza,Estádio Nilton Santos
+11067641,19,1691935200,Atlético Mineiro,Bahia,1,0,0,0,Savio Pereira Sampaio,Governador Magalhães Pinto
+11067635,19,1691953200,América Mineiro,Goiás,0,1,0,1,Luiz Flávio de Oliveira,Arena Independência
+11067639,19,1691953200,Corinthians,Coritiba,3,1,0,1,Ramon Abatti Abel,Neo Química Arena
+11067642,19,1691953200,Grêmio,Fluminense,2,1,2,1,Rodrigo Jose Pereira de Lima,Arena do Grêmio
+11067636,19,1691962200,Flamengo,São Paulo,1,1,0,1,Rafael Rodrigo Klein,Estádio do Maracanã
+11067633,19,1691962200,Fortaleza,Santos,4,0,0,0,Bruno Mota Correia,Estádio Governador Plácido Castelo
+11067638,19,1692050400,Palmeiras,Cruzeiro,1,0,0,0,Wagner do Nascimento Magalhaes,Nubank Parque
+11067640,19,1692057600,Red Bull Bragantino,Vasco da Gama,1,1,1,1,Anderson Daronco,Estádio Nabi Abi Chedid
+11472206,19,1692140400,Athletico,Cuiabá,2,0,1,0,Arthur Gomes Rabelo,Arena da Baixada
+11067650,20,1692471600,Internacional,Fortaleza,0,1,0,1,Yuri Elino Ferreira Da Cruz,Estádio Beira-Rio
+11067646,20,1692471600,São Paulo,Botafogo,0,0,0,0,Ramon Abatti Abel,MorumBIS
+11067653,20,1692480600,Cuiabá,Palmeiras,0,2,0,1,Andre Luiz Skettino Policarpo Bento,Arena Pantanal
+11067644,20,1692480600,Fluminense,América Mineiro,3,1,0,0,Flavio Rodrigues De Souza,Estádio do Maracanã
+11067649,20,1692489600,Cruzeiro,Corinthians,1,1,1,0,Rafael Rodrigo Klein,Governador Magalhães Pinto
+11067645,20,1692540000,Vasco da Gama,Atlético Mineiro,1,0,1,0,Braulio Da Silva Machado,Estádio São Januário
+11067652,20,1692558000,Bahia,Red Bull Bragantino,4,0,2,0,Arthur Gomes Rabelo,Arena Fonte Nova
+11067651,20,1692558000,Coritiba,Flamengo,2,3,1,2,Raphael Claus,Estádio Major Antônio Couto Pereira
+11067647,20,1692558000,Santos,Grêmio,2,1,0,0,Paulo Cesar Zanovelli da Silva,Estádio Urbano Caldeira
+11067648,20,1692658800,Goiás,Athletico,1,1,0,1,Marcelo de Lima Henrique,Estádio da Serrinha
+11067293,21,1693085400,Flamengo,Internacional,0,0,0,0,Edina Alves Batista,Estádio do Maracanã
+11067278,21,1693094400,Corinthians,Goiás,1,1,0,0,Paulo Cesar Zanovelli da Silva,Neo Química Arena
+11067281,21,1693144800,Red Bull Bragantino,Cuiabá,2,0,0,0,Bruno Mota Correia,Estádio Nabi Abi Chedid
+11067292,21,1693162800,América Mineiro,São Paulo,2,1,0,0,Rodrigo Jose Pereira de Lima,Arena Independência
+11067283,21,1693162800,Atlético Mineiro,Santos,2,0,1,0,Rafael Rodrigo Klein,Arena MRV
+11067274,21,1693162800,Botafogo,Bahia,3,0,1,0,Flavio Rodrigues De Souza,Estádio Nilton Santos
+11067288,21,1693171800,Athletico,Fluminense,2,2,1,0,Raphael Claus,Arena da Baixada
+11067290,21,1693171800,Fortaleza,Coritiba,3,1,2,0,Matheus Delgado Candançan,Estádio Governador Plácido Castelo
+11067276,21,1693171800,Palmeiras,Vasco da Gama,1,0,0,0,Wilton Pereira Sampaio,Nubank Parque
+11067285,21,1693173600,Grêmio,Cruzeiro,3,0,1,0,Marcelo de Lima Henrique,Arena do Grêmio
+11067312,22,1693681200,Athletico,Atlético Mineiro,1,1,0,1,Flavio Rodrigues De Souza,Arena da Baixada
+11067305,22,1693681200,Goiás,Internacional,0,0,0,0,Braulio Da Silva Machado,Estádio da Serrinha
+11067299,22,1693699200,Botafogo,Flamengo,1,2,1,1,Raphael Claus,Estádio Nilton Santos
+11067309,22,1693749600,Grêmio,Cuiabá,2,0,1,0,Yuri Elino Ferreira Da Cruz,Arena do Grêmio
+11067301,22,1693767600,Corinthians,Palmeiras,0,0,0,0,Anderson Daronco,Neo Química Arena
+11067297,22,1693767600,Fluminense,Fortaleza,1,0,0,0,Andre Luiz Skettino Policarpo Bento,Estádio Raulino de Oliveira
+11067316,22,1693776600,América Mineiro,Santos,2,0,1,0,Leandro Pedro Vuaden,Arena Independência
+11067314,22,1693776600,Bahia,Vasco da Gama,1,1,1,0,Ramon Abatti Abel,Arena Fonte Nova
+11067307,22,1693776600,Cruzeiro,Red Bull Bragantino,0,0,0,0,Wagner do Nascimento Magalhaes,Governador Magalhães Pinto
+11604482,22,1695852000,São Paulo,Coritiba,2,1,2,1,Savio Pereira Sampaio,MorumBIS
+11067318,23,1694651400,Flamengo,Athletico,0,3,0,1,Rafael Rodrigo Klein,Estádio Kleber Andrade
+11067332,23,1694651400,Internacional,São Paulo,2,1,0,1,Paulo Cesar Zanovelli da Silva,Estádio Beira-Rio
+11067338,23,1694728800,Fortaleza,Corinthians,2,1,1,1,Rodrigo Jose Pereira de Lima,Estádio Governador Plácido Castelo
+11067325,23,1694728800,Santos,Cruzeiro,0,3,0,1,Braulio Da Silva Machado,Estádio Urbano Caldeira
+11067334,23,1694732400,Coritiba,Bahia,2,4,1,3,Wagner do Nascimento Magalhaes,Estádio Major Antônio Couto Pereira
+11067328,23,1694737800,Red Bull Bragantino,Grêmio,2,0,2,0,Andre Luiz Skettino Policarpo Bento,Estádio Nabi Abi Chedid
+11067340,23,1694818800,Cuiabá,América Mineiro,2,2,2,2,Bruno Arleu de Araujo,Arena Pantanal
+11067323,23,1694824200,Palmeiras,Goiás,1,0,0,0,Savio Pereira Sampaio,Nubank Parque
+11067322,23,1694890800,Vasco da Gama,Fluminense,4,2,1,0,Raphael Claus,Estádio Nilton Santos
+11067331,23,1694908800,Atlético Mineiro,Botafogo,1,0,0,0,Ramon Abatti Abel,Governador Magalhães Pinto
+11067361,24,1695078000,Bahia,Santos,1,2,0,0,Ramon Abatti Abel,Arena Fonte Nova
+11541538,24,1695169800,América Mineiro,Red Bull Bragantino,0,2,0,1,Marcelo de Lima Henrique,Arena Independência
+11067351,24,1695247200,Goiás,Flamengo,0,0,0,0,Raphael Claus,Estádio da Serrinha
+11067342,24,1695256200,Fluminense,Cruzeiro,1,0,0,0,Matheus Delgado Candançan,Estádio do Maracanã
+11067347,24,1695256200,São Paulo,Fortaleza,1,2,0,1,Yuri Elino Ferreira Da Cruz,MorumBIS
+11541537,24,1695333600,Vasco da Gama,Coritiba,5,1,2,0,Flavio Rodrigues De Souza,Estádio São Januário
+11067358,24,1695335400,Athletico,Internacional,2,1,1,1,Wagner do Nascimento Magalhaes,Arena da Baixada
+11067356,24,1695342600,Grêmio,Palmeiras,1,0,1,0,Bruno Arleu de Araujo,Arena do Grêmio
+11067349,24,1695423600,Corinthians,Botafogo,1,0,0,0,Paulo Cesar Zanovelli da Silva,Neo Química Arena
+11067355,24,1695513600,Atlético Mineiro,Cuiabá,1,0,1,0,Rodrigo Jose Pereira de Lima,Arena MRV
+11067365,25,1696100400,Flamengo,Bahia,1,0,0,0,Savio Pereira Sampaio,Estádio do Maracanã
+11067385,25,1696100400,Fortaleza,Grêmio,1,1,1,0,Raphael Claus,Estádio Governador Plácido Castelo
+11067388,25,1696109400,Cuiabá,Fluminense,3,0,0,0,Paulo Cesar Zanovelli da Silva,Arena Pantanal
+11067371,25,1696109400,São Paulo,Corinthians,2,1,2,1,Flavio Rodrigues De Souza,MorumBIS
+11067381,25,1696118400,Internacional,Atlético Mineiro,0,2,0,0,Ramon Abatti Abel,Estádio Beira-Rio
+11067382,25,1696186800,Coritiba,Athletico,2,0,2,0,Bruno Arleu de Araujo,Estádio Major Antônio Couto Pereira
+11067378,25,1696186800,Cruzeiro,América Mineiro,1,1,1,1,Leandro Pedro Vuaden,Governador Magalhães Pinto
+11608565,25,1696186800,Santos,Vasco da Gama,4,1,3,1,Anderson Daronco,Estádio Urbano Caldeira
+11067375,25,1696195800,Red Bull Bragantino,Palmeiras,2,1,0,1,Wagner do Nascimento Magalhaes,Estádio Nabi Abi Chedid
+11067367,25,1696287600,Botafogo,Goiás,1,1,0,1,Braulio Da Silva Machado,Estádio Nilton Santos
+11067398,26,1696705200,Goiás,Bahia,4,6,3,3,Raphael Claus,Estádio da Serrinha
+11067391,26,1696714200,Vasco da Gama,São Paulo,0,0,0,0,Braulio Da Silva Machado,Estádio São Januário
+11067396,26,1696723200,Corinthians,Flamengo,1,1,0,0,Anderson Daronco,Neo Química Arena
+11067390,26,1696791600,Fluminense,Botafogo,0,2,0,2,Leandro Pedro Vuaden,Estádio do Maracanã
+11067403,26,1696791600,Internacional,Grêmio,3,2,1,0,Paulo Cesar Zanovelli da Silva,Estádio Beira-Rio
+11067393,26,1696791600,Palmeiras,Santos,1,2,1,1,Flavio Rodrigues De Souza,Nubank Parque
+11067405,26,1696800600,Athletico,Red Bull Bragantino,1,1,1,1,Yuri Elino Ferreira Da Cruz,Arena da Baixada
+11067401,26,1696800600,Atlético Mineiro,Coritiba,1,2,0,0,Marcelo de Lima Henrique,Governador Magalhães Pinto
+11067408,26,1696800600,Fortaleza,América Mineiro,3,2,1,2,Bruno Arleu de Araujo,Estádio Governador Plácido Castelo
+11067410,26,1697328000,Cuiabá,Cruzeiro,0,0,0,0,Rodrigo Jose Pereira de Lima,Arena Pantanal
+11067425,27,1697666400,Grêmio,Athletico,1,2,1,1,Luiz Flávio de Oliveira,Arena do Grêmio
+11067432,27,1697670000,América Mineiro,Botafogo,1,2,1,1,Anderson Daronco,Arena Independência
+11067427,27,1697670000,Coritiba,Cuiabá,0,3,0,1,Denis da Silva Ribeiro Serafim,Estádio Major Antônio Couto Pereira
+11067430,27,1697675400,Bahia,Internacional,1,0,1,0,Marcelo de Lima Henrique,Arena Fonte Nova
+11067420,27,1697675400,Goiás,São Paulo,2,0,2,0,Rodrigo Jose Pereira de Lima,Estádio da Serrinha
+11067413,27,1697675400,Vasco da Gama,Fortaleza,1,0,0,0,Leandro Pedro Vuaden,Estádio São Januário
+11067422,27,1697752800,Cruzeiro,Flamengo,0,2,0,2,Rafael Rodrigo Klein,Governador Magalhães Pinto
+11067416,27,1697752800,Palmeiras,Atlético Mineiro,0,2,0,1,Bruno Arleu de Araujo,Nubank Parque
+11067418,27,1697756400,Santos,Red Bull Bragantino,1,3,0,2,Raphael Claus,Estádio Urbano Caldeira
+11067412,27,1697761800,Fluminense,Corinthians,3,3,1,3,Paulo Cesar Zanovelli da Silva,Estádio do Maracanã
+11067454,28,1697923800,Bahia,Fortaleza,2,0,1,0,Rodrigo Jose Pereira de Lima,Arena Fonte Nova
+11067456,28,1697923800,Cuiabá,Goiás,1,1,0,1,Anderson Daronco,Arena Pantanal
+11652579,28,1697923800,São Paulo,Grêmio,3,0,1,0,Andre Luiz Skettino Policarpo Bento,MorumBIS
+11067436,28,1697932800,Botafogo,Athletico,1,1,1,1,Matheus Delgado Candançan,Estádio Nilton Santos
+11067446,28,1698001200,Atlético Mineiro,Cruzeiro,0,1,0,0,Ramon Abatti Abel,Governador Magalhães Pinto
+11067434,28,1698001200,Flamengo,Vasco da Gama,1,0,0,0,Raphael Claus,Estádio do Maracanã
+11067449,28,1698001200,Internacional,Santos,7,1,4,0,Paulo Cesar Zanovelli da Silva,Estádio Beira-Rio
+11067442,28,1698010200,Corinthians,América Mineiro,1,1,0,1,Yuri Elino Ferreira Da Cruz,Neo Química Arena
+11067451,28,1698010200,Coritiba,Palmeiras,0,2,0,2,Rafael Rodrigo Klein,Estádio Major Antônio Couto Pereira
+11067443,28,1698010200,Red Bull Bragantino,Fluminense,1,0,1,0,Wilton Pereira Sampaio,Estádio Nabi Abi Chedid
+11067479,29,1698271200,Athletico,América Mineiro,3,2,3,1,Anderson Daronco,Arena da Baixada
+11067459,29,1698271200,Fluminense,Goiás,5,3,2,2,Leandro Pedro Vuaden,Estádio Raulino de Oliveira
+11067470,29,1698271200,Red Bull Bragantino,Atlético Mineiro,1,2,0,1,Marcelo de Lima Henrique,Estádio Nabi Abi Chedid
+11067473,29,1698274800,Cruzeiro,Bahia,3,0,1,0,Flavio Rodrigues De Souza,Governador Magalhães Pinto
+11067464,29,1698274800,Palmeiras,São Paulo,5,0,3,0,Raphael Claus,Nubank Parque
+11067483,29,1698280200,Cuiabá,Corinthians,0,1,0,0,Andre Luiz Skettino Policarpo Bento,Arena Pantanal
+11067475,29,1698280200,Grêmio,Flamengo,3,2,0,1,Rodrigo Jose Pereira de Lima,Arena do Grêmio
+11067462,29,1698357600,Vasco da Gama,Internacional,1,2,0,1,Luiz Flávio de Oliveira,Estádio São Januário
+11067466,29,1698366600,Santos,Coritiba,2,1,1,1,Wagner do Nascimento Magalhaes,Estádio Urbano Caldeira
+11813181,29,1700776800,Fortaleza,Botafogo,2,2,2,1,Flavio Rodrigues De Souza,Estádio Governador Plácido Castelo
+11067509,30,1698530400,América Mineiro,Grêmio,3,4,2,2,Matheus Delgado Candançan,Arena Independência
+11067491,30,1698530400,Palmeiras,Bahia,1,0,1,0,Rodrigo Jose Pereira de Lima,Nubank Parque
+11067499,30,1698537600,Atlético Mineiro,Fluminense,2,0,0,0,Raphael Claus,Arena MRV
+11067503,30,1698606000,Athletico,São Paulo,1,1,1,1,Rafael Rodrigo Klein,Arena da Baixada
+11067496,30,1698606000,Goiás,Vasco da Gama,1,1,0,0,Flavio Rodrigues De Souza,Estádio da Serrinha
+11761783,30,1698615000,Corinthians,Santos,1,1,0,0,Anderson Daronco,Neo Química Arena
+11067501,30,1698615000,Internacional,Coritiba,3,4,1,2,Andre Luiz Skettino Policarpo Bento,Estádio Beira-Rio
+11067489,30,1698620400,Botafogo,Cuiabá,0,1,0,0,Wilton Pereira Sampaio,Estádio Nilton Santos
+11779980,30,1700343000,Fortaleza,Cruzeiro,0,1,0,0,Savio Pereira Sampaio,Estádio Governador Plácido Castelo
+11779979,30,1700785800,Flamengo,Red Bull Bragantino,1,0,0,0,Braulio Da Silva Machado,Estádio do Maracanã
+11067343,31,1698789600,Bahia,Fluminense,1,0,1,0,Edina Alves Batista,Arena Fonte Nova
+11067303,31,1698876000,Corinthians,Athletico,1,0,0,0,Leandro Pedro Vuaden,Neo Química Arena
+11067327,31,1698876000,Internacional,América Mineiro,1,1,1,0,Flavio Rodrigues De Souza,Estádio Beira-Rio
+11067336,31,1698879600,Coritiba,Grêmio,1,2,0,1,Marcelo de Lima Henrique,Estádio Major Antônio Couto Pereira
+11067279,31,1698879600,Flamengo,Santos,1,2,1,1,Rafael Rodrigo Klein,Estádio do Maracanã
+11067319,31,1698885000,Atlético Mineiro,Fortaleza,3,1,1,1,Matheus Delgado Candançan,Governador Magalhães Pinto
+11067287,31,1698885000,Botafogo,Palmeiras,3,4,3,0,Braulio Da Silva Machado,Estádio Nilton Santos
+11067352,31,1698955200,Cuiabá,Vasco da Gama,0,2,0,0,Ramon Abatti Abel,Arena Pantanal
+11067310,31,1698958800,Goiás,Red Bull Bragantino,0,2,0,1,Rodrigo Jose Pereira de Lima,Estádio da Serrinha
+11067295,31,1698966000,São Paulo,Cruzeiro,1,0,0,0,Wilton Pereira Sampaio,MorumBIS
+11067384,32,1699137000,América Mineiro,Atlético Mineiro,1,1,0,0,Rodrigo Jose Pereira de Lima,Arena Independência
+11067360,32,1699137000,Grêmio,Bahia,1,0,0,0,Braulio Da Silva Machado,Arena do Grêmio
+11067407,32,1699144200,Palmeiras,Athletico,1,0,1,0,Wilton Pereira Sampaio,Nubank Parque
+11067428,32,1699210800,Cruzeiro,Internacional,1,2,0,1,Matheus Delgado Candançan,Governador Magalhães Pinto
+11067376,32,1699210800,Fortaleza,Flamengo,0,2,0,1,Anderson Daronco,Estádio Governador Plácido Castelo
+11067421,32,1699210800,Red Bull Bragantino,Corinthians,1,0,1,0,Raphael Claus,Estádio Nabi Abi Chedid
+11067368,32,1699219800,Coritiba,Goiás,0,1,0,0,Rafael Rodrigo Klein,Estádio Major Antônio Couto Pereira
+11067399,32,1699308000,Vasco da Gama,Botafogo,1,0,1,0,Leandro Pedro Vuaden,Estádio São Januário
+11067414,32,1699315200,Santos,Cuiabá,0,0,0,0,Savio Pereira Sampaio,Estádio Urbano Caldeira
+11067392,32,1700699400,Fluminense,São Paulo,1,0,0,0,Andre Luiz Skettino Policarpo Bento,Estádio do Maracanã
+11067510,33,1699480800,América Mineiro,Coritiba,0,3,0,2,Marcelo de Lima Henrique,Arena Independência
+11067484,33,1699480800,Internacional,Fluminense,0,0,0,0,Caio Max Augusto Vieira,Estádio Beira-Rio
+11067493,33,1699484400,Athletico,Fortaleza,1,1,0,0,Raphael Claus,Arena da Baixada
+11067452,33,1699484400,São Paulo,Red Bull Bragantino,1,0,0,0,Flavio Rodrigues De Souza,MorumBIS
+11067437,33,1699489800,Flamengo,Palmeiras,3,0,2,0,Rodrigo Jose Pereira de Lima,Estádio do Maracanã
+11067461,33,1699567200,Corinthians,Atlético Mineiro,1,1,1,0,Braulio Da Silva Machado,Neo Química Arena
+11067469,33,1699567200,Goiás,Santos,0,1,0,0,Paulo Cesar Zanovelli da Silva,Estádio da Serrinha
+11067502,33,1699570800,Bahia,Cuiabá,0,3,0,1,Felipe Fernandes de Lima,Arena Fonte Nova
+11067445,33,1699570800,Botafogo,Grêmio,3,4,2,1,Ramon Abatti Abel,Estádio São Januário
+11779982,33,1700690400,Cruzeiro,Vasco da Gama,2,2,2,1,Leandro Pedro Vuaden,Governador Magalhães Pinto
+11067548,34,1699729200,Coritiba,Cruzeiro,1,0,0,0,Braulio Da Silva Machado,Estádio Major Antônio Couto Pereira
+11067517,34,1699738200,Flamengo,Fluminense,1,1,1,0,Wilton Pereira Sampaio,Estádio do Maracanã
+11067527,34,1699747200,Palmeiras,Internacional,3,0,1,0,Paulo Cesar Zanovelli da Silva,Nubank Parque
+11067544,34,1699815600,Grêmio,Corinthians,0,1,0,1,Rodrigo Jose Pereira de Lima,Arena do Grêmio
+11067536,34,1699815600,Red Bull Bragantino,Botafogo,2,2,1,2,Anderson Daronco,Estádio Nabi Abi Chedid
+11067540,34,1699824600,Atlético Mineiro,Goiás,2,1,1,0,Marcelo de Lima Henrique,Arena MRV
+11067552,34,1699824600,Bahia,Athletico,1,1,0,0,Rafael Rodrigo Klein,Arena Fonte Nova
+11067554,34,1699824600,Cuiabá,Fortaleza,2,1,1,0,Caio Max Augusto Vieira,Arena Pantanal
+11067531,34,1699824600,Santos,São Paulo,0,0,0,0,Raphael Claus,Estádio Urbano Caldeira
+11067523,34,1699824600,Vasco da Gama,América Mineiro,2,1,1,1,Savio Pereira Sampaio,Estádio São Januário
+11067562,35,1700870400,Corinthians,Bahia,1,5,0,3,Marcelo de Lima Henrique,Neo Química Arena
+11067570,35,1700951400,Athletico,Vasco da Gama,0,0,0,0,Anderson Daronco,Arena da Baixada
+11067556,35,1700956800,Fluminense,Coritiba,2,1,1,0,Matheus Delgado Candançan,Estádio do Maracanã
+11067566,35,1701025200,Atlético Mineiro,Grêmio,3,0,1,0,Braulio Da Silva Machado,Arena MRV
+11067558,35,1701025200,Botafogo,Santos,1,1,1,0,Wilton Pereira Sampaio,Estádio Nilton Santos
+11067574,35,1701034200,América Mineiro,Flamengo,0,3,0,1,Rodrigo Jose Pereira de Lima,Parque do Sabiá
+11067572,35,1701034200,Fortaleza,Palmeiras,2,2,1,0,Andre Luiz Skettino Policarpo Bento,Estádio Governador Plácido Castelo
+11067568,35,1701034200,Internacional,Red Bull Bragantino,1,0,1,0,Felipe Fernandes de Lima,Estádio Beira-Rio
+11067560,35,1701034200,São Paulo,Cuiabá,0,0,0,0,Paulo Cesar Zanovelli da Silva,MorumBIS
+11067564,35,1701129600,Goiás,Cruzeiro,0,1,0,0,Ramon Abatti Abel,Estádio da Serrinha
+11067578,36,1701217800,Vasco da Gama,Corinthians,2,4,2,2,Savio Pereira Sampaio,Estádio São Januário
+11067582,36,1701295200,Santos,Fluminense,0,3,0,2,Anderson Daronco,Estádio Urbano Caldeira
+11067576,36,1701297000,Flamengo,Atlético Mineiro,0,3,0,1,Ramon Abatti Abel,Estádio do Maracanã
+11067592,36,1701298800,Bahia,São Paulo,0,1,0,0,Braulio Da Silva Machado,Arena Fonte Nova
+11067594,36,1701298800,Cuiabá,Internacional,0,2,0,0,Dyorgines Jose Padovani de Andrade,Arena Pantanal
+11067590,36,1701304200,Coritiba,Botafogo,1,1,0,0,Rodrigo Jose Pereira de Lima,Estádio Major Antônio Couto Pereira
+11067580,36,1701304200,Palmeiras,América Mineiro,4,0,2,0,Wilton Pereira Sampaio,Nubank Parque
+11067588,36,1701381600,Grêmio,Goiás,2,1,0,1,Marcelo de Lima Henrique,Arena do Grêmio
+11067586,36,1701385200,Cruzeiro,Athletico,1,1,0,0,Leandro Pedro Vuaden,Governador Magalhães Pinto
+11067584,36,1701387000,Red Bull Bragantino,Fortaleza,1,2,1,2,Denis da Silva Ribeiro Serafim,Estádio Nabi Abi Chedid
+11067602,37,1701550800,Corinthians,Internacional,1,2,0,1,Caio Max Augusto Vieira,Neo Química Arena
+11067606,37,1701561600,Atlético Mineiro,São Paulo,2,1,0,0,Savio Pereira Sampaio,Arena MRV
+11067596,37,1701630000,Flamengo,Cuiabá,2,1,2,0,Rodrigo Jose Pereira de Lima,Estádio do Maracanã
+11067600,37,1701630000,Palmeiras,Fluminense,1,0,1,0,Braulio Da Silva Machado,Nubank Parque
+11067614,37,1701639000,América Mineiro,Bahia,3,2,2,1,Marcelo de Lima Henrique,Arena Independência
+11067610,37,1701639000,Athletico,Santos,3,0,1,0,Rafael Rodrigo Klein,Arena da Baixada
+11067598,37,1701639000,Botafogo,Cruzeiro,0,0,0,0,Wilton Pereira Sampaio,Estádio Nilton Santos
+11067612,37,1701639000,Fortaleza,Goiás,1,0,1,0,Anderson Daronco,Estádio Governador Plácido Castelo
+11067608,37,1701639000,Grêmio,Vasco da Gama,1,0,0,0,Ramon Abatti Abel,Arena do Grêmio
+11067604,37,1701639000,Red Bull Bragantino,Coritiba,1,0,0,0,Dyorgines Jose Padovani de Andrade,Estádio Nabi Abi Chedid
+11067624,38,1701900000,Goiás,América Mineiro,1,0,1,0,Davi de Oliveira Lacerda,Estádio da Serrinha
+11067632,38,1701909000,Bahia,Atlético Mineiro,4,1,2,1,Ramon Abatti Abel,Arena Fonte Nova
+11067630,38,1701909000,Coritiba,Corinthians,0,2,0,2,Jonathan Benkenstein Pinheiro,Estádio Major Antônio Couto Pereira
+11067626,38,1701909000,Cruzeiro,Palmeiras,1,1,0,1,Anderson Daronco,Governador Magalhães Pinto
+11067634,38,1701909000,Cuiabá,Athletico,3,0,2,0,Paulo Belence Alves Dos Prazeres Filho,Arena Pantanal
+11067616,38,1701909000,Fluminense,Grêmio,2,3,1,2,Raphael Claus,Estádio do Maracanã
+11067628,38,1701909000,Internacional,Botafogo,3,1,1,0,Flavio Rodrigues De Souza,Estádio Beira-Rio
+11067622,38,1701909000,Santos,Fortaleza,1,2,0,1,Leandro Pedro Vuaden,Estádio Urbano Caldeira
+11067620,38,1701909000,São Paulo,Flamengo,1,0,1,0,Caio Max Augusto Vieira,MorumBIS
+11067618,38,1701909000,Vasco da Gama,Red Bull Bragantino,2,1,1,0,Wilton Pereira Sampaio,Estádio São Januário
+10113678,1,1649532600,Fluminense,Santos,0,0,0,0,Anderson Daronco,Estádio do Maracanã
+10114121,1,1649541600,Atlético Goianiense,Flamengo,1,1,0,0,Braulio Da Silva Machado,Estádio Antônio Accioly
+10113769,1,1649548800,Palmeiras,Ceará,2,3,1,2,Caio Max Augusto Vieira,Nubank Parque
+10113772,1,1649599200,Coritiba,Goiás,3,0,1,0,Raphael Claus,Estádio Major Antônio Couto Pereira
+10113936,1,1649617200,Atlético Mineiro,Internacional,2,0,1,0,Bruno Arleu de Araujo,Governador Magalhães Pinto
+10114016,1,1649617200,Botafogo,Corinthians,1,3,0,3,Wilton Pereira Sampaio,Estádio Nilton Santos
+10113771,1,1649624400,Fortaleza,Cuiabá,0,1,0,1,Felipe Fernandes de Lima,Estádio Governador Plácido Castelo
+10114108,1,1649628000,Avaí,América Mineiro,1,0,0,0,Luiz Flávio de Oliveira,Estádio da Ressacada
+10113978,1,1649628000,São Paulo,Athletico,4,0,1,0,Wagner do Nascimento Magalhaes,MorumBIS
+10113910,1,1649718000,Juventude,Red Bull Bragantino,2,2,1,1,Rodolpho Toski Marques,Estádio Alfredo Jaconi
+10114032,2,1650137400,Goiás,Palmeiras,1,1,0,0,Braulio Da Silva Machado,Estádio da Serrinha
+10114079,2,1650146400,América Mineiro,Juventude,4,1,2,0,Ramon Abatti Abel,Arena Independência
+10113957,2,1650146400,Corinthians,Avaí,3,0,2,0,Bruno Arleu de Araujo,Neo Química Arena
+10113748,2,1650153600,Cuiabá,Fluminense,0,1,0,0,Savio Pereira Sampaio,Arena Pantanal
+10113993,2,1650204000,Santos,Coritiba,2,1,2,1,Wagner do Nascimento Magalhaes,Estádio Urbano Caldeira
+10114134,2,1650222000,Flamengo,São Paulo,3,1,1,1,Anderson Daronco,Estádio do Maracanã
+10114170,2,1650229200,Athletico,Atlético Mineiro,0,1,0,0,Wilton Pereira Sampaio,Arena da Baixada
+10113684,2,1650229200,Internacional,Fortaleza,2,1,1,1,Flavio Rodrigues De Souza,Estádio Beira-Rio
+10113679,2,1650229200,Red Bull Bragantino,Atlético Goianiense,4,0,3,0,Paulo Roberto Alves Junior,Estádio Nabi Abi Chedid
+10113921,2,1650232800,Ceará,Botafogo,1,3,1,1,Raphael Claus,Estádio Governador Plácido Castelo
+10114152,3,1650742200,Athletico,Flamengo,1,0,1,0,Raphael Claus,Arena da Baixada
+10114132,3,1650742200,Red Bull Bragantino,São Paulo,1,1,1,0,Bruno Arleu de Araujo,Estádio Nabi Abi Chedid
+10113770,3,1650751200,Fluminense,Internacional,0,1,0,0,Braulio Da Silva Machado,Estádio do Maracanã
+10114033,3,1650751200,Palmeiras,Corinthians,3,0,2,0,Anderson Daronco,Nubank Parque
+10113946,3,1650758400,Atlético Mineiro,Coritiba,2,2,2,0,Savio Pereira Sampaio,Governador Magalhães Pinto
+10113675,3,1650826800,Santos,América Mineiro,3,0,1,0,Wilton Pereira Sampaio,Estádio Urbano Caldeira
+10114149,3,1650834000,Juventude,Cuiabá,0,1,0,0,Paulo Roberto Alves Junior,Estádio Alfredo Jaconi
+10113676,3,1650835800,Atlético Goianiense,Botafogo,1,1,0,0,Luiz Flávio de Oliveira,Estádio Antônio Accioly
+10113949,3,1650927600,Avaí,Goiás,3,2,1,0,Antonio Dib Moraes de Sousa,Estádio da Ressacada
+10114163,3,1654126200,Fortaleza,Ceará,0,1,0,1,Braulio Da Silva Machado,Estádio Governador Plácido Castelo
+10114005,4,1650493800,Flamengo,Palmeiras,0,0,0,0,Wilton Pereira Sampaio,Estádio do Maracanã
+10113677,4,1651347000,América Mineiro,Athletico,1,0,0,0,Jefferson Ferreira de Moraes,Arena Independência
+10113886,4,1651347000,Ceará,Red Bull Bragantino,0,1,0,1,Ramon Abatti Abel,Estádio Governador Plácido Castelo
+10114055,4,1651354200,Goiás,Atlético Mineiro,2,2,0,1,Bruno Arleu de Araujo,Estádio da Serrinha
+10114051,4,1651356000,Cuiabá,Atlético Goianiense,1,1,0,1,Douglas Marques das Flores,Arena Pantanal
+10113958,4,1651413600,Botafogo,Juventude,1,1,0,0,Braulio Da Silva Machado,Estádio Nilton Santos
+10113743,4,1651431600,Corinthians,Fortaleza,1,0,0,0,Savio Pereira Sampaio,Neo Química Arena
+10113672,4,1651431600,Coritiba,Fluminense,3,2,0,2,Raphael Claus,Estádio Major Antônio Couto Pereira
+10114146,4,1651442400,Internacional,Avaí,0,0,0,0,Wilton Pereira Sampaio,Estádio Beira-Rio
+10113749,4,1651532400,São Paulo,Santos,2,1,1,1,Leandro Pedro Vuaden,MorumBIS
+10114076,5,1651951800,Atlético Mineiro,América Mineiro,1,2,0,1,Wilton Pereira Sampaio,Governador Magalhães Pinto
+10114013,5,1651966200,Athletico,Ceará,1,0,0,0,Leandro Pedro Vuaden,Arena da Baixada
+10113939,5,1652018400,Flamengo,Botafogo,0,1,0,0,Anderson Daronco,Estádio do Maracanã
+10113768,5,1652036400,Atlético Goianiense,Goiás,0,1,0,1,Wagner do Nascimento Magalhaes,Estádio Antônio Accioly
+10114059,5,1652036400,Palmeiras,Fluminense,1,1,0,0,Savio Pereira Sampaio,Nubank Parque
+10113673,5,1652043600,Red Bull Bragantino,Corinthians,0,1,0,0,Raphael Claus,Estádio Nabi Abi Chedid
+10113742,5,1652043600,Santos,Cuiabá,4,1,2,1,Braulio Da Silva Machado,Estádio Urbano Caldeira
+10114015,5,1652047200,Fortaleza,São Paulo,1,1,0,0,Ramon Abatti Abel,Estádio Governador Plácido Castelo
+10113674,5,1652047200,Juventude,Internacional,1,1,0,0,Bruno Arleu de Araujo,Estádio Alfredo Jaconi
+10114164,5,1652137200,Avaí,Coritiba,2,1,0,0,Jefferson Ferreira de Moraes,Estádio da Ressacada
+10114087,6,1652556600,Ceará,Flamengo,2,2,1,2,Luiz Flávio de Oliveira,Estádio Governador Plácido Castelo
+10114177,6,1652556600,Palmeiras,Red Bull Bragantino,2,0,1,0,Flavio Rodrigues De Souza,Nubank Parque
+10114081,6,1652565600,Atlético Mineiro,Atlético Goianiense,2,0,1,0,Anderson Daronco,Governador Magalhães Pinto
+10114045,6,1652565600,Internacional,Corinthians,2,2,2,1,Braulio Da Silva Machado,Estádio Beira-Rio
+10113887,6,1652572800,Fluminense,Athletico,2,1,1,0,Ramon Abatti Abel,Estádio Raulino de Oliveira
+10113964,6,1652641200,São Paulo,Cuiabá,2,1,0,1,Alexandre Vargas Tavares de Jesus,MorumBIS
+10114029,6,1652646600,Coritiba,América Mineiro,1,0,1,0,Bruno Arleu de Araujo,Estádio Major Antônio Couto Pereira
+10114003,6,1652648400,Avaí,Juventude,1,2,1,1,Douglas Marques das Flores,Estádio da Ressacada
+10113889,6,1652648400,Botafogo,Fortaleza,3,1,1,1,Jefferson Ferreira de Moraes,Estádio Nilton Santos
+10113885,6,1652652000,Goiás,Santos,1,0,1,0,Marcelo de Lima Henrique,Estádio da Serrinha
+10114053,7,1652311800,Red Bull Bragantino,Atlético Mineiro,1,1,1,0,Braulio Da Silva Machado,Estádio Nabi Abi Chedid
+10114105,7,1653161400,Atlético Goianiense,Coritiba,2,0,1,0,Luiz Flávio de Oliveira,Estádio Antônio Accioly
+10113916,7,1653161400,Flamengo,Goiás,1,0,1,0,Braulio Da Silva Machado,Estádio do Maracanã
+10114172,7,1653168600,Santos,Ceará,0,0,0,0,Savio Pereira Sampaio,Estádio Urbano Caldeira
+10114094,7,1653170400,Juventude,Palmeiras,0,3,0,2,Marcelo de Lima Henrique,Estádio Alfredo Jaconi
+10114140,7,1653177600,América Mineiro,Botafogo,1,1,1,0,Raphael Claus,Arena Independência
+10113912,7,1653177600,Cuiabá,Internacional,1,1,0,0,Ramon Abatti Abel,Arena Pantanal
+10114136,7,1653246000,Corinthians,São Paulo,1,1,0,1,Wilton Pereira Sampaio,Neo Química Arena
+10113873,7,1653246000,Fortaleza,Fluminense,0,1,0,1,Anderson Daronco,Estádio Governador Plácido Castelo
+10113881,7,1653256800,Athletico,Avaí,2,1,2,0,Flavio Rodrigues De Souza,Arena da Baixada
+10114102,8,1653766200,Goiás,Red Bull Bragantino,1,1,0,1,Ramon Abatti Abel,Estádio da Serrinha
+10114021,8,1653775200,São Paulo,Ceará,2,2,2,1,Bruno Arleu de Araujo,MorumBIS
+10113994,8,1653780600,Fortaleza,Juventude,1,1,0,0,Andre Luiz de Freitas Castro,Estádio Governador Plácido Castelo
+10113997,8,1653850800,Coritiba,Botafogo,1,0,1,0,Braulio Da Silva Machado,Estádio Major Antônio Couto Pereira
+10113977,8,1653850800,Santos,Palmeiras,0,1,0,0,Luiz Flávio de Oliveira,Estádio Urbano Caldeira
+10114071,8,1653858000,Corinthians,América Mineiro,1,1,0,0,Anderson Daronco,Neo Química Arena
+10113941,8,1653858000,Cuiabá,Athletico,0,1,0,0,Wagner do Nascimento Magalhaes,Arena Pantanal
+10113925,8,1653858000,Fluminense,Flamengo,1,2,1,1,Raphael Claus,Estádio do Maracanã
+10114049,8,1653861600,Atlético Mineiro,Avaí,2,1,0,1,Jefferson Ferreira de Moraes,Governador Magalhães Pinto
+10113926,8,1653951600,Internacional,Atlético Goianiense,1,1,1,0,Marcelo de Lima Henrique,Estádio Beira-Rio
+10113883,9,1654371000,América Mineiro,Cuiabá,2,1,1,1,Raphael Claus,Arena Independência
+10113988,9,1654380000,Athletico,Santos,2,2,1,1,Braulio Da Silva Machado,Arena da Baixada
+10114158,9,1654380000,Avaí,São Paulo,1,1,0,1,Anderson Daronco,Estádio da Ressacada
+10114017,9,1654380000,Ceará,Coritiba,1,1,1,0,Flavio Rodrigues De Souza,Estádio Governador Plácido Castelo
+10114096,9,1654385400,Atlético Goianiense,Corinthians,0,1,0,1,Bruno Arleu de Araujo,Estádio Antônio Accioly
+10113991,9,1654437600,Juventude,Fluminense,1,0,1,0,Jefferson Ferreira de Moraes,Estádio Alfredo Jaconi
+10113872,9,1654455600,Flamengo,Fortaleza,1,2,1,1,Leandro Pedro Vuaden,Estádio do Maracanã
+10113951,9,1654455600,Palmeiras,Atlético Mineiro,0,0,0,0,Wilton Pereira Sampaio,Nubank Parque
+10113933,9,1654466400,Red Bull Bragantino,Internacional,0,2,0,0,Wagner do Nascimento Magalhaes,Estádio Nabi Abi Chedid
+10114070,9,1654556400,Botafogo,Goiás,1,2,1,0,Paulo Schleich Vollkopf,Estádio Nilton Santos
+10114077,10,1654648200,Cuiabá,Corinthians,1,0,1,0,Marcelo de Lima Henrique,Arena Pantanal
+10113975,10,1654725600,América Mineiro,Ceará,0,2,0,1,Douglas Marques das Flores,Arena Independência
+10113874,10,1654725600,Juventude,Athletico,1,3,1,1,Luiz Flávio de Oliveira,Estádio Alfredo Jaconi
+10114039,10,1654731000,Atlético Goianiense,Avaí,2,1,1,1,Paulo Roberto Alves Junior,Estádio Antônio Accioly
+10113878,10,1654731000,Red Bull Bragantino,Flamengo,1,0,1,0,Wilton Pereira Sampaio,Estádio Nabi Abi Chedid
+10114036,10,1654734600,Fluminense,Atlético Mineiro,5,3,3,2,Leandro Pedro Vuaden,Estádio do Maracanã
+10114131,10,1654734600,Santos,Internacional,1,1,0,0,Ramon Abatti Abel,Estádio Urbano Caldeira
+10114061,10,1654812000,Palmeiras,Botafogo,4,0,3,0,Anderson Daronco,Nubank Parque
+10114012,10,1654815600,Coritiba,São Paulo,1,1,0,1,Wagner do Nascimento Magalhaes,Estádio Major Antônio Couto Pereira
+10114123,10,1654815600,Fortaleza,Goiás,1,1,1,0,Bruno Arleu de Araujo,Estádio Governador Plácido Castelo
+10114173,11,1654975800,Corinthians,Juventude,2,0,1,0,Ramon Abatti Abel,Neo Química Arena
+10114072,11,1654984800,Atlético Mineiro,Santos,1,1,1,0,Marcelo de Lima Henrique,Governador Magalhães Pinto
+10114002,11,1654984800,Cuiabá,Red Bull Bragantino,1,1,1,1,Paulo Roberto Alves Junior,Arena Pantanal
+10114026,11,1654984800,Fluminense,Atlético Goianiense,0,2,0,2,Luiz Flávio de Oliveira,Estádio do Maracanã
+10114125,11,1654992000,Internacional,Flamengo,3,1,2,0,Braulio Da Silva Machado,Estádio Beira-Rio
+10113871,11,1655060400,Goiás,Ceará,1,1,0,1,Wagner do Nascimento Magalhaes,Estádio da Serrinha
+10114137,11,1655060400,São Paulo,América Mineiro,1,0,1,0,Savio Pereira Sampaio,MorumBIS
+10114138,11,1655067600,Coritiba,Palmeiras,0,2,0,1,Leandro Pedro Vuaden,Estádio Major Antônio Couto Pereira
+10114168,11,1655071200,Fortaleza,Athletico,0,0,0,0,Andre Luiz de Freitas Castro,Estádio Governador Plácido Castelo
+10113877,11,1655157600,Botafogo,Avaí,0,1,0,1,Flavio Rodrigues De Souza,Estádio Nilton Santos
+10113923,12,1655253000,Juventude,Santos,1,2,1,0,Rodolpho Toski Marques,Estádio Alfredo Jaconi
+10114018,12,1655330400,Ceará,Atlético Mineiro,0,0,0,0,Luiz Flávio de Oliveira,Estádio Governador Plácido Castelo
+10114044,12,1655330400,Red Bull Bragantino,Coritiba,4,2,3,0,Marcelo de Lima Henrique,Estádio Nabi Abi Chedid
+10113915,12,1655335800,Flamengo,Cuiabá,2,0,1,0,Savio Pereira Sampaio,Estádio do Maracanã
+10114068,12,1655335800,Goiás,Internacional,1,2,1,1,Caio Max Augusto Vieira,Estádio da Serrinha
+10113876,12,1655339400,América Mineiro,Fluminense,0,0,0,0,Anderson Daronco,Arena Independência
+10113924,12,1655339400,Athletico,Corinthians,1,1,0,1,Leandro Pedro Vuaden,Arena da Baixada
+10114046,12,1655406000,Botafogo,São Paulo,1,0,0,0,Wilton Pereira Sampaio,Estádio Nilton Santos
+10113875,12,1655413200,Palmeiras,Atlético Goianiense,4,2,4,1,Ramon Abatti Abel,Nubank Parque
+10113976,12,1655416800,Avaí,Fortaleza,3,2,2,1,Raphael Claus,Estádio da Ressacada
+10113965,13,1655589600,Cuiabá,Ceará,0,0,0,0,Flavio Rodrigues De Souza,Arena Pantanal
+10113870,13,1655596800,Santos,Red Bull Bragantino,2,2,2,1,Douglas Marques das Flores,Estádio Urbano Caldeira
+10113987,13,1655665200,Atlético Mineiro,Flamengo,2,0,1,0,Raphael Claus,Governador Magalhães Pinto
+10113985,13,1655665200,Corinthians,Goiás,1,0,1,0,Braulio Da Silva Machado,Neo Química Arena
+10114167,13,1655665200,Coritiba,Athletico,0,1,0,0,Luiz Flávio de Oliveira,Estádio Major Antônio Couto Pereira
+10113658,13,1655672400,Atlético Goianiense,Juventude,3,1,0,1,Marcelo de Lima Henrique,Estádio Antônio Accioly
+10113879,13,1655672400,Fortaleza,América Mineiro,1,0,1,0,Leandro Pedro Vuaden,Estádio Governador Plácido Castelo
+10114095,13,1655672400,Internacional,Botafogo,2,3,2,1,Savio Pereira Sampaio,Estádio Beira-Rio
+10114093,13,1655676000,Fluminense,Avaí,2,0,1,0,Rodolpho Toski Marques,Estádio do Maracanã
+10113937,13,1655766000,São Paulo,Palmeiras,1,2,1,0,Anderson Daronco,MorumBIS
+10113785,14,1656117000,Internacional,Coritiba,3,0,2,0,Jefferson Ferreira de Moraes,Estádio Beira-Rio
+10113734,14,1656185400,Athletico,Red Bull Bragantino,4,2,3,0,Caio Max Augusto Vieira,Arena da Baixada
+10114078,14,1656194400,Corinthians,Santos,0,0,0,0,Flavio Rodrigues De Souza,Neo Química Arena
+10113902,14,1656194400,Flamengo,América Mineiro,3,0,1,0,Ramon Abatti Abel,Estádio do Maracanã
+10114058,14,1656201600,Atlético Mineiro,Fortaleza,3,2,0,2,Jean Pierre Goncalves Lima,Governador Magalhães Pinto
+10113904,14,1656270000,Avaí,Palmeiras,2,2,1,0,Wagner do Nascimento Magalhaes,Estádio da Ressacada
+10114038,14,1656270000,Botafogo,Fluminense,0,1,0,0,Anderson Daronco,Estádio Nilton Santos
+10114110,14,1656277200,Ceará,Atlético Goianiense,1,1,0,1,Douglas Marques das Flores,Estádio Governador Plácido Castelo
+10113943,14,1656277200,Goiás,Cuiabá,1,0,0,0,Rodolpho Toski Marques,Estádio da Serrinha
+10113731,14,1656277200,São Paulo,Juventude,0,0,0,0,Andre Luiz de Freitas Castro,MorumBIS
+10113786,15,1656790200,Fluminense,Corinthians,4,0,2,0,Wilton Pereira Sampaio,Estádio do Maracanã
+10114066,15,1656790200,Juventude,Atlético Mineiro,1,2,0,1,Flavio Rodrigues De Souza,Estádio Alfredo Jaconi
+10113782,15,1656799200,Ceará,Internacional,1,1,1,1,Rodolpho Toski Marques,Estádio Governador Plácido Castelo
+10114057,15,1656799200,Santos,Flamengo,1,2,0,1,Anderson Daronco,Estádio Urbano Caldeira
+10114178,15,1656806400,Palmeiras,Athletico,0,2,0,1,Braulio Da Silva Machado,Nubank Parque
+10113961,15,1656856800,Avaí,Cuiabá,1,2,1,0,Jean Pierre Goncalves Lima,Estádio da Ressacada
+10114143,15,1656874800,Atlético Goianiense,São Paulo,1,2,1,1,Wagner do Nascimento Magalhaes,Estádio Antônio Accioly
+10114007,15,1656882000,América Mineiro,Goiás,1,0,0,0,Caio Max Augusto Vieira,Arena Independência
+10113906,15,1656882000,Coritiba,Fortaleza,2,1,1,0,Felipe Fernandes de Lima,Estádio Major Antônio Couto Pereira
+10113982,15,1656975600,Red Bull Bragantino,Botafogo,0,1,0,0,Ramon Abatti Abel,Estádio Nabi Abi Chedid
+10113972,16,1657395000,Red Bull Bragantino,Avaí,4,0,0,0,Marcelo de Lima Henrique,Estádio Nabi Abi Chedid
+10113918,16,1657404000,Fluminense,Ceará,2,1,1,0,Luiz Flávio de Oliveira,Estádio do Maracanã
+10113935,16,1657409400,Goiás,Athletico,2,1,2,0,Raphael Claus,Estádio da Serrinha
+10113962,16,1657461600,Coritiba,Juventude,2,2,0,2,Bruno Arleu de Araujo,Estádio Major Antônio Couto Pereira
+10114092,16,1657479600,Corinthians,Flamengo,1,0,0,0,Ramon Abatti Abel,Neo Química Arena
+10113729,16,1657486800,Atlético Mineiro,São Paulo,0,0,0,0,Anderson Daronco,Governador Magalhães Pinto
+10114100,16,1657486800,Fortaleza,Palmeiras,0,0,0,0,Wilton Pereira Sampaio,Estádio Governador Plácido Castelo
+10113963,16,1657486800,Santos,Atlético Goianiense,1,0,0,0,Braulio Da Silva Machado,Estádio Urbano Caldeira
+10114086,16,1657490400,Cuiabá,Botafogo,2,0,1,0,Jefferson Ferreira de Moraes,Arena Pantanal
+10114151,16,1657580400,Internacional,América Mineiro,1,0,0,0,Flavio Rodrigues De Souza,Estádio Beira-Rio
+10114020,17,1657999800,Athletico,Internacional,0,0,0,0,Ramon Abatti Abel,Arena da Baixada
+10114139,17,1658008800,Avaí,Santos,1,0,1,0,Paulo Roberto Alves Junior,Estádio da Ressacada
+10113905,17,1658008800,Flamengo,Coritiba,2,0,2,0,Flavio Rodrigues De Souza,Estádio do Maracanã
+10114091,17,1658016000,Ceará,Corinthians,3,1,2,1,Leandro Pedro Vuaden,Estádio Governador Plácido Castelo
+10114155,17,1658066400,Juventude,Goiás,0,0,0,0,Vinicius Goncalves Dias Araujo,Estádio Alfredo Jaconi
+10113705,17,1658084400,São Paulo,Fluminense,2,2,2,1,Wilton Pereira Sampaio,MorumBIS
+10114175,17,1658091600,Atlético Goianiense,Fortaleza,0,1,0,0,Jean Pierre Goncalves Lima,Estádio Antônio Accioly
+10113911,17,1658091600,Botafogo,Atlético Mineiro,0,1,0,0,Raphael Claus,Estádio Nilton Santos
+10113784,17,1658095200,América Mineiro,Red Bull Bragantino,0,3,0,3,Wagner do Nascimento Magalhaes,Arena Independência
+10114052,17,1658185200,Palmeiras,Cuiabá,1,0,0,0,Anderson Daronco,Nubank Parque
+10113724,18,1658277000,Ceará,Avaí,1,0,1,0,Caio Max Augusto Vieira,Estádio Governador Plácido Castelo
+10113945,18,1658354400,Goiás,Fluminense,2,3,1,1,Paulo Roberto Alves Junior,Estádio da Serrinha
+10113783,18,1658354400,Red Bull Bragantino,Fortaleza,2,1,1,0,Diego Pombo Lopez,Estádio Nabi Abi Chedid
+10114008,18,1658356200,Athletico,Atlético Goianiense,4,1,2,0,Bruno Arleu de Araujo,Arena da Baixada
+10114041,18,1658359800,Flamengo,Juventude,4,0,3,0,Paulo Cesar Zanovelli da Silva,Estádio do Maracanã
+10113901,18,1658359800,Internacional,São Paulo,3,3,3,2,Marcelo de Lima Henrique,Estádio Beira-Rio
+10114174,18,1658363400,Corinthians,Coritiba,3,1,1,0,Wagner do Nascimento Magalhaes,Neo Química Arena
+10114001,18,1658363400,Santos,Botafogo,2,0,1,0,Ramon Abatti Abel,Estádio Urbano Caldeira
+10114022,18,1658440800,Cuiabá,Atlético Mineiro,1,1,0,0,Jean Pierre Goncalves Lima,Arena Pantanal
+10113922,18,1658444400,América Mineiro,Palmeiras,0,1,0,0,Braulio Da Silva Machado,Arena Independência
+10113984,19,1658613600,São Paulo,Goiás,3,3,2,2,Caio Max Augusto Vieira,MorumBIS
+10113778,19,1658620800,Botafogo,Athletico,2,0,1,0,Anderson Daronco,Estádio Nilton Santos
+10113695,19,1658671200,Avaí,Flamengo,1,2,0,0,Raphael Claus,Estádio da Ressacada
+10113971,19,1658689200,Fluminense,Red Bull Bragantino,2,1,0,0,Andre Luiz de Freitas Castro,Estádio Raulino de Oliveira
+10114098,19,1658689200,Juventude,Ceará,1,0,0,0,Felipe Fernandes de Lima,Estádio Alfredo Jaconi
+10114118,19,1658689200,Palmeiras,Internacional,2,1,1,0,Bruno Arleu de Araujo,Nubank Parque
+10113903,19,1658696400,Atlético Goianiense,América Mineiro,0,1,0,1,Jean Pierre Goncalves Lima,Estádio Antônio Accioly
+10114156,19,1658696400,Atlético Mineiro,Corinthians,1,2,1,0,Ramon Abatti Abel,Governador Magalhães Pinto
+10114117,19,1658700000,Fortaleza,Santos,0,0,0,0,Wilton Pereira Sampaio,Estádio Governador Plácido Castelo
+10114099,19,1658790000,Coritiba,Cuiabá,1,0,1,0,Braulio Da Silva Machado,Estádio Major Antônio Couto Pereira
+10113779,20,1659209400,Ceará,Palmeiras,1,2,0,2,Anderson Daronco,Estádio Governador Plácido Castelo
+10114006,20,1659209400,Goiás,Coritiba,1,0,0,0,Wagner do Nascimento Magalhaes,Estádio da Serrinha
+10114060,20,1659218400,Corinthians,Botafogo,1,0,1,0,Jean Pierre Goncalves Lima,Neo Química Arena
+10114027,20,1659223800,Flamengo,Atlético Goianiense,4,1,4,0,Caio Max Augusto Vieira,Estádio do Maracanã
+10113907,20,1659294000,Athletico,São Paulo,1,0,0,0,Marcelo de Lima Henrique,Arena da Baixada
+10113930,20,1659294000,Internacional,Atlético Mineiro,3,0,3,0,Flavio Rodrigues De Souza,Estádio Beira-Rio
+10113781,20,1659301200,América Mineiro,Avaí,3,1,1,1,Vinicius Goncalves Dias Araujo,Arena Independência
+10114161,20,1659301200,Cuiabá,Fortaleza,0,1,0,1,Paulo Cesar Zanovelli da Silva,Arena Pantanal
+10114122,20,1659304800,Red Bull Bragantino,Juventude,1,0,1,0,Bruno Arleu de Araujo,Estádio Nabi Abi Chedid
+10113952,20,1659394800,Santos,Fluminense,2,2,1,0,Braulio Da Silva Machado,Estádio Urbano Caldeira
+10114154,21,1659814200,Botafogo,Ceará,1,1,1,0,Raphael Claus,Estádio Nilton Santos
+10113900,21,1659814200,Juventude,América Mineiro,0,1,0,1,Edina Alves Batista,Estádio Alfredo Jaconi
+10114085,21,1659823200,Atlético Goianiense,Red Bull Bragantino,2,1,0,0,Marielson Alves Silva,Estádio Antônio Accioly
+10114009,21,1659823200,Avaí,Corinthians,1,1,1,0,Wilton Pereira Sampaio,Estádio da Ressacada
+10113780,21,1659828600,São Paulo,Flamengo,0,2,0,1,Ramon Abatti Abel,MorumBIS
+10113979,21,1659898800,Fluminense,Cuiabá,1,0,1,0,Flavio Rodrigues De Souza,Estádio do Maracanã
+10113929,21,1659898800,Palmeiras,Goiás,3,0,2,0,Jean Pierre Goncalves Lima,Nubank Parque
+10113703,21,1659906000,Fortaleza,Internacional,3,0,1,0,Wagner do Nascimento Magalhaes,Estádio Governador Plácido Castelo
+10113693,21,1659909600,Atlético Mineiro,Athletico,2,3,1,0,Braulio Da Silva Machado,Governador Magalhães Pinto
+10114135,21,1659999600,Coritiba,Santos,1,2,0,0,Paulo Cesar Zanovelli da Silva,Estádio Major Antônio Couto Pereira
+10113895,22,1660419000,Goiás,Avaí,1,1,0,1,Flavio Rodrigues De Souza,Estádio da Serrinha
+10113914,22,1660428000,Corinthians,Palmeiras,0,1,0,0,Raphael Claus,Neo Química Arena
+10113690,22,1660433400,Cuiabá,Juventude,1,0,1,0,Marielson Alves Silva,Arena Pantanal
+10113777,22,1660435200,Botafogo,Atlético Goianiense,0,0,0,0,Edina Alves Batista,Estádio Nilton Santos
+10114109,22,1660485600,Coritiba,Atlético Mineiro,0,1,0,0,Marcelo de Lima Henrique,Estádio Major Antônio Couto Pereira
+10114166,22,1660503600,Ceará,Fortaleza,0,1,0,1,Jean Pierre Goncalves Lima,Estádio Governador Plácido Castelo
+10113898,22,1660503600,Flamengo,Athletico,5,0,0,0,Wilton Pereira Sampaio,Estádio do Maracanã
+10113688,22,1660503600,São Paulo,Red Bull Bragantino,3,0,1,0,Paulo Cesar Zanovelli da Silva,MorumBIS
+10113948,22,1660510800,América Mineiro,Santos,1,0,1,0,Paulo Roberto Alves Junior,Arena Independência
+10114074,22,1660514400,Internacional,Fluminense,3,0,1,0,Ramon Abatti Abel,Estádio Beira-Rio
+10114030,23,1661023800,Atlético Mineiro,Goiás,0,1,0,0,Vinicius Goncalves Dias Araujo,Governador Magalhães Pinto
+10114037,23,1661032800,Fluminense,Coritiba,5,2,2,0,Paulo Cesar Zanovelli da Silva,Estádio do Maracanã
+10114028,23,1661090400,Juventude,Botafogo,2,2,1,0,Raphael Claus,Estádio Alfredo Jaconi
+10114106,23,1661108400,Palmeiras,Flamengo,1,1,0,1,Ramon Abatti Abel,Nubank Parque
+10113891,23,1661115600,Athletico,América Mineiro,1,1,1,0,Savio Pereira Sampaio,Arena da Baixada
+10114111,23,1661115600,Atlético Goianiense,Cuiabá,1,1,1,0,Anderson Daronco,Estádio Antônio Accioly
+10113773,23,1661115600,Fortaleza,Corinthians,1,0,0,0,Leandro Pedro Vuaden,Estádio Governador Plácido Castelo
+10114128,23,1661115600,Red Bull Bragantino,Ceará,1,1,0,0,Bruno Arleu de Araujo,Estádio Nabi Abi Chedid
+10114040,23,1661119200,Santos,São Paulo,1,0,1,0,Wilton Pereira Sampaio,Estádio Urbano Caldeira
+10114065,23,1661209200,Avaí,Internacional,0,1,0,0,Edina Alves Batista,Estádio da Ressacada
+10113995,24,1661628600,Coritiba,Avaí,1,0,0,0,Savio Pereira Sampaio,Estádio Major Antônio Couto Pereira
+10114126,24,1661628600,Goiás,Atlético Goianiense,2,1,1,0,Marcelo de Lima Henrique,Estádio da Serrinha
+10113999,24,1661637600,Fluminense,Palmeiras,1,1,1,1,Braulio Da Silva Machado,Estádio do Maracanã
+10113942,24,1661644800,Ceará,Athletico,0,0,0,0,Vinicius Goncalves Dias Araujo,Estádio Governador Plácido Castelo
+10113687,24,1661713200,América Mineiro,Atlético Mineiro,1,1,1,1,Ramon Abatti Abel,Arena Independência
+10114063,24,1661713200,São Paulo,Fortaleza,0,1,0,1,Paulo Cesar Zanovelli da Silva,MorumBIS
+10114169,24,1661720400,Botafogo,Flamengo,0,1,0,0,Flavio Rodrigues De Souza,Estádio Nilton Santos
+10114019,24,1661720400,Cuiabá,Santos,0,0,0,0,Jean Pierre Goncalves Lima,Arena Pantanal
+10114048,24,1661814000,Internacional,Juventude,4,0,2,0,Bruno Arleu de Araujo,Estádio Beira-Rio
+10616802,24,1661819400,Corinthians,Red Bull Bragantino,1,0,1,0,Wilton Pereira Sampaio,Neo Química Arena
+10113960,25,1662233400,Juventude,Avaí,1,1,0,0,Diego Pombo Lopez,Estádio Alfredo Jaconi
+10114080,25,1662242400,Athletico,Fluminense,1,0,1,0,Flavio Rodrigues De Souza,Arena da Baixada
+10113917,25,1662242400,Red Bull Bragantino,Palmeiras,2,2,2,1,Raphael Claus,Estádio Nabi Abi Chedid
+10113776,25,1662247800,América Mineiro,Coritiba,2,0,1,0,Dyorgines Jose Padovani de Andrade,Arena Independência
+10113685,25,1662300000,Flamengo,Ceará,1,1,0,1,Paulo Cesar Zanovelli da Silva,Estádio do Maracanã
+10113968,25,1662318000,Corinthians,Internacional,2,2,2,1,Braulio Da Silva Machado,Neo Química Arena
+10114148,25,1662318000,Fortaleza,Botafogo,1,3,0,2,Ramon Abatti Abel,Estádio Governador Plácido Castelo
+10114097,25,1662325200,Atlético Goianiense,Atlético Mineiro,0,2,0,1,Luiz Flávio de Oliveira,Estádio Antônio Accioly
+10113896,25,1662328800,Cuiabá,São Paulo,1,1,1,0,Wagner do Nascimento Magalhaes,Arena Pantanal
+10113775,25,1662418800,Santos,Goiás,1,2,0,1,Anderson Daronco,Estádio Urbano Caldeira
+10113956,26,1662580800,Atlético Mineiro,Red Bull Bragantino,1,1,1,1,Jean Pierre Goncalves Lima,Governador Magalhães Pinto
+10113686,26,1662838200,Ceará,Santos,2,1,2,0,Braulio Da Silva Machado,Estádio Governador Plácido Castelo
+10113892,26,1662838200,Internacional,Cuiabá,1,0,0,0,Maguielson Lima Barbosa,Estádio Beira-Rio
+10113774,26,1662847200,Fluminense,Fortaleza,2,1,1,0,Paulo Roberto Alves Junior,Estádio do Maracanã
+10114160,26,1662854400,Palmeiras,Juventude,2,1,0,0,Jefferson Ferreira de Moraes,Nubank Parque
+10113969,26,1662904800,Avaí,Athletico,1,1,1,0,Paulo Cesar Zanovelli da Silva,Estádio da Ressacada
+10114056,26,1662904800,Botafogo,América Mineiro,0,0,0,0,Jose Mendonca da Silva Junior,Estádio Nilton Santos
+10114114,26,1662922800,Coritiba,Atlético Goianiense,2,0,1,0,Vinicius Goncalves Dias Araujo,Estádio Major Antônio Couto Pereira
+10114084,26,1662922800,São Paulo,Corinthians,1,1,1,1,Marcelo de Lima Henrique,MorumBIS
+10113899,26,1662933600,Goiás,Flamengo,1,1,0,0,Ramon Abatti Abel,Estádio da Serrinha
+10113897,27,1663443000,Avaí,Atlético Mineiro,1,0,0,0,Andre Luiz de Freitas Castro,Estádio da Ressacada
+10114088,27,1663452000,Botafogo,Coritiba,2,0,0,0,Paulo Cesar Zanovelli da Silva,Estádio Nilton Santos
+10114090,27,1663509600,Red Bull Bragantino,Goiás,1,1,1,0,Jose Mendonca da Silva Junior,Estádio Nabi Abi Chedid
+10114147,27,1663527600,Ceará,São Paulo,0,2,0,1,Maguielson Lima Barbosa,Estádio Governador Plácido Castelo
+10114047,27,1663527600,Flamengo,Fluminense,1,2,0,1,Raphael Claus,Estádio do Maracanã
+10113940,27,1663534800,América Mineiro,Corinthians,1,0,0,0,Bruno Arleu de Araujo,Arena Independência
+10114034,27,1663534800,Juventude,Fortaleza,1,1,0,1,Dyorgines Jose Padovani de Andrade,Estádio Alfredo Jaconi
+10114023,27,1663536600,Palmeiras,Santos,1,0,0,0,Wilton Pereira Sampaio,Nubank Parque
+10114144,27,1663538400,Athletico,Cuiabá,2,2,2,1,Anderson Daronco,Arena da Baixada
+10114176,27,1663628400,Atlético Goianiense,Internacional,1,2,0,2,Edina Alves Batista,Estádio Antônio Accioly
+10114014,28,1664146800,São Paulo,Avaí,4,0,3,0,Bruno Arleu de Araujo,MorumBIS
+10113913,28,1664323200,Santos,Athletico,2,0,1,0,Braulio Da Silva Machado,Estádio Urbano Caldeira
+10114112,28,1664402400,Corinthians,Atlético Goianiense,2,1,1,1,Leandro Pedro Vuaden,Neo Química Arena
+10114103,28,1664402400,Coritiba,Ceará,1,0,1,0,Raphael Claus,Estádio Major Antônio Couto Pereira
+10113894,28,1664402400,Fluminense,Juventude,4,0,2,0,Edina Alves Batista,Estádio do Maracanã
+10114130,28,1664402400,Fortaleza,Flamengo,3,2,1,2,Flavio Rodrigues De Souza,Estádio Governador Plácido Castelo
+10114031,28,1664409600,Cuiabá,América Mineiro,2,1,1,0,Dyorgines Jose Padovani de Andrade,Arena Pantanal
+10114171,28,1664412300,Atlético Mineiro,Palmeiras,0,1,0,0,Marcelo de Lima Henrique,Governador Magalhães Pinto
+10113928,28,1664412300,Goiás,Botafogo,0,1,0,0,Luiz Flávio de Oliveira,Estádio da Serrinha
+10114069,28,1664412300,Internacional,Red Bull Bragantino,0,0,0,0,Wagner do Nascimento Magalhaes,Estádio Beira-Rio
+10113882,29,1664647200,Atlético Mineiro,Fluminense,2,0,1,0,Luiz Flávio de Oliveira,Governador Magalhães Pinto
+10113890,29,1664647200,Ceará,América Mineiro,1,2,0,1,Edina Alves Batista,Estádio Governador Plácido Castelo
+10113998,29,1664647200,Internacional,Santos,1,0,1,0,Ramon Abatti Abel,Estádio Beira-Rio
+10113955,29,1664661600,Athletico,Juventude,2,0,1,0,Maguielson Lima Barbosa,Arena da Baixada
+10113981,29,1664661600,Avaí,Atlético Goianiense,1,2,0,1,Flavio Rodrigues De Souza,Estádio da Ressacada
+10113927,29,1664661600,Flamengo,Red Bull Bragantino,4,1,1,0,Anderson Daronco,Estádio do Maracanã
+10114083,29,1664661600,Goiás,Fortaleza,0,1,0,1,Raphael Claus,Estádio da Serrinha
+10113893,29,1664668800,Corinthians,Cuiabá,2,0,2,0,Caio Max Augusto Vieira,Neo Química Arena
+10114062,29,1664838000,Botafogo,Palmeiras,1,3,1,2,Wilton Pereira Sampaio,Estádio Nilton Santos
+10716616,29,1666306800,São Paulo,Coritiba,3,1,1,0,Braulio Da Silva Machado,MorumBIS
+10113934,30,1664929800,Juventude,Corinthians,2,2,0,1,Wagner do Nascimento Magalhaes,Estádio Alfredo Jaconi
+10113884,30,1665007200,Atlético Goianiense,Fluminense,3,2,1,2,Anderson Daronco,Estádio Antônio Accioly
+10114042,30,1665007200,Ceará,Goiás,1,1,0,0,Vinicius Goncalves Dias Araujo,Estádio Governador Plácido Castelo
+10114101,30,1665007200,Red Bull Bragantino,Cuiabá,2,1,1,1,Jefferson Ferreira de Moraes,Estádio Nabi Abi Chedid
+10114025,30,1665009000,Athletico,Fortaleza,1,1,0,1,Rafael Rodrigo Klein,Arena da Baixada
+10114089,30,1665016200,Flamengo,Internacional,0,0,0,0,Flavio Rodrigues De Souza,Estádio do Maracanã
+10113888,30,1665016200,Santos,Atlético Mineiro,1,2,0,0,Bruno Arleu de Araujo,Estádio Urbano Caldeira
+10114159,30,1665093600,Palmeiras,Coritiba,4,0,2,0,Braulio Da Silva Machado,Nubank Parque
+10114075,30,1665097200,América Mineiro,São Paulo,1,2,1,1,Ramon Abatti Abel,Arena Independência
+10113992,30,1665097200,Avaí,Botafogo,1,2,1,0,Paulo Cesar Zanovelli da Silva,Estádio da Ressacada
+10114073,31,1665266400,Cuiabá,Flamengo,1,2,0,0,Raphael Claus,Arena Pantanal
+10113973,31,1665273600,Corinthians,Athletico,2,1,2,0,Anderson Daronco,Neo Química Arena
+10114116,31,1665324000,Internacional,Goiás,4,2,2,2,Edina Alves Batista,Estádio Beira-Rio
+10114104,31,1665342000,Fortaleza,Avaí,2,0,0,0,Luiz Flávio de Oliveira,Estádio Governador Plácido Castelo
+10113989,31,1665342000,São Paulo,Botafogo,0,1,0,0,Jean Pierre Goncalves Lima,MorumBIS
+10113880,31,1665349200,Atlético Mineiro,Ceará,0,0,0,0,Flavio Rodrigues De Souza,Governador Magalhães Pinto
+10114124,31,1665349200,Coritiba,Red Bull Bragantino,2,1,1,1,Ramon Abatti Abel,Estádio Major Antônio Couto Pereira
+10114133,31,1665349200,Fluminense,América Mineiro,0,2,0,2,Leandro Pedro Vuaden,Estádio do Maracanã
+10113668,31,1665437400,Atlético Goianiense,Palmeiras,1,1,0,0,Bruno Arleu de Araujo,Estádio Antônio Accioly
+10664824,31,1665442800,Santos,Juventude,4,1,1,0,Jose Mendonca da Silva Junior,Estádio Urbano Caldeira
+10113669,32,1665876600,América Mineiro,Fortaleza,1,2,0,1,Vinicius Goncalves Dias Araujo,Arena Independência
+10113909,32,1665876600,Flamengo,Atlético Mineiro,1,0,1,0,Ramon Abatti Abel,Estádio do Maracanã
+10113671,32,1665946800,Ceará,Cuiabá,1,1,0,0,Caio Max Augusto Vieira,Estádio Governador Plácido Castelo
+10113670,32,1665946800,Palmeiras,São Paulo,0,0,0,0,Flavio Rodrigues De Souza,Nubank Parque
+10113920,32,1665954000,Botafogo,Internacional,0,1,0,0,Braulio Da Silva Machado,Estádio Nilton Santos
+10113741,32,1665954000,Juventude,Atlético Goianiense,1,1,0,0,Felipe Fernandes de Lima,Estádio Alfredo Jaconi
+10113959,32,1665957600,Athletico,Coritiba,1,0,0,0,Jean Pierre Goncalves Lima,Arena da Baixada
+10113740,32,1665957600,Avaí,Fluminense,0,3,0,2,Anderson Daronco,Estádio da Ressacada
+10113986,32,1666047600,Red Bull Bragantino,Santos,0,2,0,0,Paulo Cesar Zanovelli da Silva,Estádio Nabi Abi Chedid
+10840093,32,1667082600,Goiás,Corinthians,0,0,0,0,Paulo Cesar Zanovelli da Silva,Estádio da Serrinha
+10113665,33,1666467000,Red Bull Bragantino,Athletico,4,2,3,0,Caio Max Augusto Vieira,Estádio Nabi Abi Chedid
+10114120,33,1666476000,América Mineiro,Flamengo,1,2,1,2,Jean Pierre Goncalves Lima,Arena Independência
+10114157,33,1666476000,Santos,Corinthians,0,1,0,0,Flavio Rodrigues De Souza,Estádio Urbano Caldeira
+10114024,33,1666483200,Palmeiras,Avaí,3,0,1,0,Bruno Arleu de Araujo,Nubank Parque
+10114035,33,1666551600,Fluminense,Botafogo,2,2,0,1,Ramon Abatti Abel,Estádio do Maracanã
+10113666,33,1666551600,Juventude,São Paulo,1,2,1,1,Paulo Roberto Alves Junior,Estádio Alfredo Jaconi
+10113737,33,1666558800,Atlético Goianiense,Ceará,1,0,1,0,Luiz Flávio de Oliveira,Estádio Antônio Accioly
+10113996,33,1666558800,Coritiba,Internacional,1,1,1,0,Wagner do Nascimento Magalhaes,Estádio Major Antônio Couto Pereira
+10113667,33,1666558800,Cuiabá,Goiás,1,2,0,2,Dyorgines Jose Padovani de Andrade,Arena Pantanal
+10113950,33,1666652400,Fortaleza,Atlético Mineiro,0,0,0,0,Raphael Claus,Estádio Governador Plácido Castelo
+10113730,34,1666745100,Athletico,Palmeiras,1,3,1,0,Braulio Da Silva Machado,Arena da Baixada
+10114141,34,1666745100,Flamengo,Santos,3,2,1,0,Andre Luiz de Freitas Castro,Estádio do Maracanã
+10114011,34,1666823400,Botafogo,Red Bull Bragantino,2,1,1,0,Dyorgines Jose Padovani de Andrade,Estádio Nilton Santos
+10113736,34,1666831500,Corinthians,Fluminense,0,2,0,1,Leandro Pedro Vuaden,Neo Química Arena
+10113662,34,1666831500,Goiás,América Mineiro,2,2,0,0,Wagner do Nascimento Magalhaes,Estádio da Serrinha
+10114150,34,1666831500,Internacional,Ceará,2,1,0,1,Ramon Abatti Abel,Estádio Beira-Rio
+10114043,34,1666908000,Fortaleza,Coritiba,3,1,1,0,Flavio Rodrigues De Souza,Estádio Governador Plácido Castelo
+10113974,34,1666908000,São Paulo,Atlético Goianiense,2,1,1,0,Bruno Arleu de Araujo,MorumBIS
+10113738,34,1666909800,Atlético Mineiro,Juventude,1,0,1,0,Savio Pereira Sampaio,Governador Magalhães Pinto
+10114067,34,1666911600,Cuiabá,Avaí,1,0,0,0,Luiz Flávio de Oliveira,Arena Pantanal
+10114165,35,1667257200,Ceará,Fluminense,0,1,0,0,Raphael Claus,Estádio Governador Plácido Castelo
+10114010,35,1667340000,Botafogo,Cuiabá,0,2,0,1,Jean Pierre Goncalves Lima,Estádio Nilton Santos
+10113732,35,1667349000,São Paulo,Atlético Mineiro,2,2,2,1,Braulio Da Silva Machado,MorumBIS
+10113663,35,1667415600,América Mineiro,Internacional,1,0,0,0,Bruno Arleu de Araujo,Arena Independência
+10114162,35,1667415600,Athletico,Goiás,3,2,3,1,Leandro Pedro Vuaden,Arena da Baixada
+10113938,35,1667426400,Atlético Goianiense,Santos,2,3,2,1,Anderson Daronco,Estádio Antônio Accioly
+10113735,35,1667426400,Avaí,Red Bull Bragantino,1,2,0,0,Wagner do Nascimento Magalhaes,Estádio da Ressacada
+10113733,35,1667426400,Juventude,Coritiba,0,1,0,0,Marcelo de Lima Henrique,Estádio Alfredo Jaconi
+10114054,35,1667435400,Flamengo,Corinthians,1,2,0,1,Ramon Abatti Abel,Estádio do Maracanã
+10114050,35,1667435400,Palmeiras,Fortaleza,4,0,2,0,Wilton Pereira Sampaio,Nubank Parque
+10113664,36,1667676600,Fluminense,São Paulo,3,1,0,1,Anderson Daronco,Estádio do Maracanã
+10113704,36,1667676600,Santos,Avaí,1,1,1,0,Caio Max Augusto Vieira,Estádio Urbano Caldeira
+10113723,36,1667685600,Goiás,Juventude,1,0,0,0,Edina Alves Batista,Estádio da Serrinha
+10113659,36,1667685600,Red Bull Bragantino,América Mineiro,1,4,1,3,Marcelo de Lima Henrique,Estádio Nabi Abi Chedid
+10113908,36,1667691000,Corinthians,Ceará,1,0,0,0,Bruno Arleu de Araujo,Neo Química Arena
+10114107,36,1667692800,Internacional,Athletico,2,0,0,0,Flavio Rodrigues De Souza,Estádio Beira-Rio
+10114119,36,1667761200,Coritiba,Flamengo,1,0,0,0,Raphael Claus,Estádio Major Antônio Couto Pereira
+10113919,36,1667761200,Fortaleza,Atlético Goianiense,1,1,0,1,Luiz Flávio de Oliveira,Estádio Governador Plácido Castelo
+10114064,36,1667770200,Cuiabá,Palmeiras,1,1,1,0,Braulio Da Silva Machado,Arena Pantanal
+10113944,36,1667862000,Atlético Mineiro,Botafogo,0,2,0,0,Leandro Pedro Vuaden,Governador Magalhães Pinto
+10113983,37,1667953800,São Paulo,Internacional,0,1,0,1,Wagner do Nascimento Magalhaes,MorumBIS
+10114153,37,1668031200,Avaí,Ceará,2,0,0,0,Luiz Flávio de Oliveira,Estádio da Ressacada
+10113656,37,1668031200,Coritiba,Corinthians,2,2,2,1,Marcelo de Lima Henrique,Estádio Major Antônio Couto Pereira
+10113954,37,1668031200,Fluminense,Goiás,3,0,0,0,Paulo Cesar Zanovelli da Silva,Estádio do Maracanã
+10113661,37,1668036600,Fortaleza,Red Bull Bragantino,6,0,4,0,Ramon Abatti Abel,Estádio Governador Plácido Castelo
+10113967,37,1668040200,Atlético Goianiense,Athletico,1,1,0,0,Jean Pierre Goncalves Lima,Estádio Antônio Accioly
+10114082,37,1668040200,Juventude,Flamengo,2,2,2,1,Rodrigo Jose Pereira de Lima,Estádio Alfredo Jaconi
+10113660,37,1668040200,Palmeiras,América Mineiro,2,1,1,1,Savio Pereira Sampaio,Nubank Parque
+10113728,37,1668121200,Atlético Mineiro,Cuiabá,3,0,2,0,Bruno Arleu de Araujo,Governador Magalhães Pinto
+10113953,37,1668121200,Botafogo,Santos,3,0,1,0,Braulio Da Silva Machado,Estádio Nilton Santos
+10113691,38,1668279600,Flamengo,Avaí,1,2,1,1,Edina Alves Batista,Estádio do Maracanã
+10113947,38,1668366000,América Mineiro,Atlético Goianiense,1,1,1,1,Leandro Pedro Vuaden,Arena Independência
+10114145,38,1668366000,Athletico,Botafogo,3,0,0,0,Anderson Daronco,Arena da Baixada
+10113970,38,1668366000,Ceará,Juventude,4,1,2,0,Paulo Schleich Vollkopf,Estádio Governador Plácido Castelo
+10113990,38,1668366000,Corinthians,Atlético Mineiro,0,1,0,1,Braulio Da Silva Machado,Neo Química Arena
+10114004,38,1668366000,Cuiabá,Coritiba,2,1,2,0,Flavio Rodrigues De Souza,Arena Pantanal
+10113694,38,1668366000,Goiás,São Paulo,0,4,0,1,Marcelo de Lima Henrique,Estádio da Serrinha
+10114142,38,1668366000,Internacional,Palmeiras,3,0,2,0,Bruno Arleu de Araujo,Estádio Beira-Rio
+10113657,38,1668366000,Red Bull Bragantino,Fluminense,0,1,0,1,Jean Pierre Goncalves Lima,Estádio Nabi Abi Chedid
+10113692,38,1668366000,Santos,Fortaleza,0,2,0,0,Wagner do Nascimento Magalhaes,Estádio Urbano Caldeira
+15235409,21,1785457800,Coritiba,Cruzeiro,0,1,0,0,Wagner do Nascimento Magalhaes,Estádio Major Antônio Couto Pereira
