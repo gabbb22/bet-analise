@@ -1,18 +1,23 @@
 """
-Coleta dados de jogos do Brasileirao Serie A a partir da API interna do Sofascore.
+Coleta dados de jogos de futebol a partir da API interna do Sofascore.
 
 Gera 4 arquivos CSV em data/:
-  partidas.csv     -> um registro por jogo (placar, arbitro, data, mando)
+  partidas.csv     -> um registro por jogo (placar, arbitro, data, mando, campeonato)
   time_jogo.csv    -> estatisticas de time por jogo E por periodo (ALL / 1ST / 2ND)
   jogador_jogo.csv -> estatisticas de jogador por jogo (chutes, faltas, rating, minutos)
   eventos.csv      -> incidentes (gols, cartoes, substituicoes) com o minuto
 
 Coleta incremental: jogos que ja estao no CSV nao sao baixados de novo.
 
+Rodadas sao descobertas via /rounds em vez de assumidas 1..38 -- funciona tanto
+para liga de pontos corridos quanto para mata-mata (Copa do Brasil pula numeros
+de rodada: 1, 2, 3, 5 "Round of 16", 27 "Quarterfinals"...).
+
 Uso:
-    python scraper.py                # temporada atual, todas as rodadas ja jogadas
+    python scraper.py                              # Brasileirao, temporada atual
     python scraper.py --temporada 2025
     python scraper.py --rodadas 20 21 22
+    python scraper.py --campeonato copa-do-brasil --temporada 2025
 """
 
 import argparse
@@ -25,13 +30,58 @@ import time
 from curl_cffi import requests as cffi_requests
 from curl_cffi import CurlError
 
-TORNEIO_ID = 325  # Brasileirao Serie A no Sofascore
+# torneio_id confirmado direto na API (/unique-tournament/{id}) antes de entrar aqui
+COMPETICOES = {
+    "brasileirao": (325, "Brasileirão"),
+    "copa-do-brasil": (373, "Copa do Brasil"),
+    "premier-league": (17, "Premier League"),
+    "libertadores": (384, "Libertadores"),
+    "sul-americana": (480, "Sul-Americana"),
+    "liga-argentina": (155, "Liga Profesional Argentina"),
+    "liga-mx-apertura": (11621, "Liga MX Apertura"),
+    "liga-mx-clausura": (11620, "Liga MX Clausura"),
+    "mls": (242, "MLS"),
+}
+
 # Dois dominios servem a mesma API. Se um bloquear, o script cai no outro.
 BASES = [
     "https://api.sofascore.com/api/v1",
     "https://www.sofascore.com/api/v1",
 ]
 DIR_DADOS = "data"
+LOCK_PATH = os.path.join(DIR_DADOS, ".coleta.lock")
+
+
+def adquirir_lock(timeout=600):
+    """Impede duas execucoes do scraper (ex: coleta manual + coletar.bat via
+    Agendador de Tarefas) escreverem em data/ ao mesmo tempo -- escrita
+    concorrente sem lock corrompeu partidas.csv em 03/08/2026 (uma linha de
+    um jogo ficou intercalada no meio da escrita de outro). gravar() nao
+    reabre o arquivo inteiro, entao duas escritas simultaneas podem
+    entrelacar bytes de chamadas write() diferentes.
+    """
+    os.makedirs(DIR_DADOS, exist_ok=True)
+    inicio = time.time()
+    while True:
+        try:
+            fd = os.open(LOCK_PATH, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            os.write(fd, str(os.getpid()).encode())
+            os.close(fd)
+            return
+        except FileExistsError:
+            if time.time() - inicio > timeout:
+                sys.exit(f"Nao consegui pegar o lock de coleta em {timeout}s -- outra coleta "
+                          f"parece estar rodando ({LOCK_PATH}). Espere terminar ou apague o "
+                          "arquivo de lock se tiver certeza que travou de um crash anterior.")
+            print("  ! outra coleta em andamento, esperando o lock liberar...", file=sys.stderr)
+            time.sleep(5)
+
+
+def liberar_lock():
+    try:
+        os.remove(LOCK_PATH)
+    except FileNotFoundError:
+        pass
 
 HEADERS = {
     "User-Agent": (
@@ -91,20 +141,104 @@ def buscar(caminho, tentativas=3):
     return None
 
 
-def temporada_atual():
-    dados = buscar(f"/unique-tournament/{TORNEIO_ID}/seasons")
+def temporada_atual(torneio_id):
+    dados = buscar(f"/unique-tournament/{torneio_id}/seasons")
     if not dados or not dados.get("seasons"):
         raise SystemExit("Nao consegui listar as temporadas.")
     s = dados["seasons"][0]
     return s["id"], s["year"]
 
 
-def temporada_por_ano(ano):
-    dados = buscar(f"/unique-tournament/{TORNEIO_ID}/seasons")
+def temporada_por_ano(torneio_id, ano):
+    """Casa pelo campo 'name' primeiro (ex: "Liga MX, Apertura 2025"), que traz
+    o ano cheio mesmo quando 'year' vem em formato dividido ("25/26") -- esse
+    formato faz `str(ano) in str(year)` falhar silenciosamente (nem 2025 nem
+    2026 sao substring de "25/26"). Cai pra 'year' como fallback pras ligas
+    que ja usam ano cheio ali (Brasileirao, Copa do Brasil).
+    """
+    dados = buscar(f"/unique-tournament/{torneio_id}/seasons")
     for s in dados.get("seasons", []):
-        if str(ano) in str(s.get("year", "")):
+        if str(ano) in str(s.get("name", "")) or str(ano) in str(s.get("year", "")):
             return s["id"], s["year"]
     raise SystemExit(f"Temporada {ano} nao encontrada.")
+
+
+def eventos_temporada(torneio_id, temporada_id):
+    """Itera os eventos de uma temporada via paginacao.
+
+    /events/round/{n} so funciona pra liga de pontos corridos -- em mata-mato
+    (Copa do Brasil) devolve 404 mesmo pra rodadas que existem, porque jogos
+    remarcados quebram a suposicao de que 1 rodada = 1 leva de jogos na mesma
+    semana. Paginacao (/events/last/{pagina}) cobre os dois formatos.
+    """
+    pagina = 0
+    while True:
+        dados = buscar(f"/unique-tournament/{torneio_id}/season/{temporada_id}/events/last/{pagina}")
+        if not dados or not dados.get("events"):
+            return
+        yield from dados["events"]
+        if not dados.get("hasNextPage"):
+            return
+        pagina += 1
+
+
+def eventos_futuros(torneio_id, temporada_id, n_paginas=2):
+    """Itera eventos AGENDADOS (ainda nao jogados) de uma temporada, via
+    /events/next/{pagina} -- espelha eventos_temporada() (que so pega
+    passados, /events/last). Usado pra achar desfalques antes do apito,
+    nao pra coleta historica (ver desfalques() e buscar_evento_futuro()
+    abaixo, 10/08/2026)."""
+    for pagina in range(n_paginas):
+        dados = buscar(f"/unique-tournament/{torneio_id}/season/{temporada_id}/events/next/{pagina}")
+        if not dados or not dados.get("events"):
+            return
+        yield from dados["events"]
+        if not dados.get("hasNextPage"):
+            return
+
+
+def buscar_evento_futuro(campeonato, mandante, visitante):
+    """Acha o jogo AGENDADO cujo mandante/visitante batem com os nomes
+    passados. Diferente do matching em odds_api.py (que precisa de fuzzy
+    porque a Odds-API usa nome tipo 'Gremio FB Porto Alegrense RS'), aqui
+    o nome ja vem no MESMO formato que partidas.csv usa (mesma fonte,
+    Sofascore) -- match exato (case-insensitive) basta.
+    Retorna o dict do evento ou None se nao achar."""
+    torneio_id, _ = COMPETICOES[campeonato]
+    temporada_id, _ = temporada_atual(torneio_id)
+    m, v = mandante.lower(), visitante.lower()
+    for e in eventos_futuros(torneio_id, temporada_id):
+        if e["homeTeam"]["name"].lower() == m and e["awayTeam"]["name"].lower() == v:
+            return e
+    return None
+
+
+def desfalques(jogo_id):
+    """{'confirmado': bool, 'mandante': [...], 'visitante': [...]} --
+    jogadores ausentes (lesao, suspensao, etc) pro proximo jogo, via
+    'missingPlayers' do endpoint /lineups -- mesmo endpoint que ja usamos
+    pra coleta pos-jogo, mas esse campo nunca tinha sido lido antes de
+    10/08/2026. Testado ao vivo contra jogo real 5 dias no futuro
+    (Fluminense x Palmeiras): retornou jogador ausente com motivo
+    estruturado ("Cruciate Ligament Injury") mesmo tao longe do apito.
+    'confirmado' = True quando a escalacao ja fechou (Sofascore geralmente
+    confirma ~1h antes do apito); False = ainda projecao baseada em
+    lesao/suspensao conhecida, pode mudar ate la. jogador_id aqui e o
+    MESMO usado em jogador_jogo.csv -- sem necessidade de match de nome."""
+    lineups = buscar(f"/event/{jogo_id}/lineups")
+    if not lineups:
+        return None
+    r = {"confirmado": bool(lineups.get("confirmed")), "mandante": [], "visitante": []}
+    for lado, chave in (("mandante", "home"), ("visitante", "away")):
+        for m in (lineups.get(chave) or {}).get("missingPlayers", []):
+            jog = m.get("player", {})
+            r[lado].append({
+                "jogador": jog.get("name", ""),
+                "jogador_id": jog.get("id", ""),
+                "posicao": jog.get("position", ""),
+                "motivo": m.get("description", ""),
+            })
+    return r
 
 
 def ids_ja_coletados():
@@ -116,12 +250,21 @@ def ids_ja_coletados():
 
 
 def gravar(nome, linhas):
-    """Append em CSV, criando cabecalho na primeira vez."""
+    """Append em CSV, criando cabecalho na primeira vez.
+
+    Usa o cabecalho ja existente no arquivo (nao a ordem de chaves do dict)
+    para decidir a ordem das colunas -- csv.DictReader mapeia por posicao,
+    entao ordem trocada corrompe silenciosamente as linhas antigas.
+    """
     if not linhas:
         return
     caminho = os.path.join(DIR_DADOS, nome)
     novo = not os.path.exists(caminho)
-    campos = list(linhas[0].keys())
+    if novo:
+        campos = list(linhas[0].keys())
+    else:
+        with open(caminho, newline="", encoding="utf-8") as f:
+            campos = next(csv.reader(f))
     with open(caminho, "a", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=campos)
         if novo:
@@ -130,7 +273,7 @@ def gravar(nome, linhas):
             w.writerow(linha)
 
 
-def coletar_jogo(evento, rodada):
+def coletar_jogo(evento, rodada, campeonato):
     """Baixa os 4 blocos de um jogo e devolve as linhas de cada tabela."""
     jogo_id = evento["id"]
     mandante = evento["homeTeam"]["name"]
@@ -146,6 +289,7 @@ def coletar_jogo(evento, rodada):
 
     partida = {
         "jogo_id": jogo_id,
+        "campeonato": campeonato,
         "rodada": rodada,
         "data_utc": ev.get("startTimestamp", ""),
         "mandante": mandante,
@@ -159,18 +303,27 @@ def coletar_jogo(evento, rodada):
     }
 
     # --- estatisticas de time, por periodo ---
+    # Sofascore repete algumas estatisticas (ex: "Total shots") em mais de um
+    # grupo com o mesmo valor -- so mantem a primeira ocorrencia por (periodo,
+    # estatistica), senao duplica linha e infla a amostra em analises depois.
     linhas_time = []
+    vistos = set()
     stats = buscar(f"/event/{jogo_id}/statistics")
     if stats:
         for bloco in stats.get("statistics", []):
             periodo = bloco.get("period", "ALL")  # ALL, 1ST, 2ND
             for grupo in bloco.get("groups", []):
                 for item in grupo.get("statisticsItems", []):
+                    nome = item.get("name", "")
+                    chave = (periodo, nome)
+                    if chave in vistos:
+                        continue
+                    vistos.add(chave)
                     linhas_time.append({
                         "jogo_id": jogo_id,
                         "periodo": periodo,
                         "grupo": grupo.get("groupName", ""),
-                        "estatistica": item.get("name", ""),
+                        "estatistica": nome,
                         "mandante": item.get("home", ""),
                         "visitante": item.get("away", ""),
                     })
@@ -239,44 +392,42 @@ def coletar_jogo(evento, rodada):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument(
+        "--campeonato", default="brasileirao", choices=sorted(COMPETICOES),
+        help="qual competicao coletar (padrao: brasileirao)",
+    )
     ap.add_argument("--temporada", type=int, help="ano, ex: 2025. padrao: temporada atual")
-    ap.add_argument("--rodadas", type=int, nargs="*", help="rodadas especificas")
-    ap.add_argument("--max-rodadas", type=int, default=38)
+    ap.add_argument("--rodadas", type=int, nargs="*", help="filtra so estas rodadas (numero cru da API)")
     args = ap.parse_args()
 
     os.makedirs(DIR_DADOS, exist_ok=True)
+    adquirir_lock()
+    try:
+        torneio_id, nome_campeonato = COMPETICOES[args.campeonato]
 
-    if args.temporada:
-        temporada_id, ano = temporada_por_ano(args.temporada)
-    else:
-        temporada_id, ano = temporada_atual()
-    print(f"Temporada {ano} (id {temporada_id})")
+        if args.temporada:
+            temporada_id, ano = temporada_por_ano(torneio_id, args.temporada)
+        else:
+            temporada_id, ano = temporada_atual(torneio_id)
+        print(f"{nome_campeonato} {ano} (torneio {torneio_id}, temporada {temporada_id})")
 
-    ja_tenho = ids_ja_coletados()
-    print(f"{len(ja_tenho)} jogos ja coletados, pulando esses.")
+        ja_tenho = ids_ja_coletados()
+        print(f"{len(ja_tenho)} jogos ja coletados, pulando esses.")
 
-    rodadas = args.rodadas or range(1, args.max_rodadas + 1)
-    novos = 0
+        filtro_rodadas = set(args.rodadas) if args.rodadas else None
+        novos = 0
 
-    for rodada in rodadas:
-        dados = buscar(
-            f"/unique-tournament/{TORNEIO_ID}/season/{temporada_id}/events/round/{rodada}"
-        )
-        if not dados:
-            continue
-        eventos = dados.get("events", [])
-        pendentes = [
-            e for e in eventos
-            if str(e["id"]) not in ja_tenho
-            and e.get("status", {}).get("type") == "finished"
-        ]
-        if not pendentes:
-            continue
+        for evento in eventos_temporada(torneio_id, temporada_id):
+            if str(evento["id"]) in ja_tenho:
+                continue
+            if evento.get("status", {}).get("type") != "finished":
+                continue
+            rodada = (evento.get("roundInfo") or {}).get("round", "")
+            if filtro_rodadas is not None and rodada not in filtro_rodadas:
+                continue
 
-        print(f"\nRodada {rodada}: {len(pendentes)} jogo(s) novo(s)")
-        for evento in pendentes:
             try:
-                partida, lt, lj, le = coletar_jogo(evento, rodada)
+                partida, lt, lj, le = coletar_jogo(evento, rodada, nome_campeonato)
             except Exception as e:
                 print(f"  ! falhou no jogo {evento['id']}: {e}", file=sys.stderr)
                 continue
@@ -287,7 +438,9 @@ def main():
             ja_tenho.add(str(partida["jogo_id"]))
             novos += 1
 
-    print(f"\nPronto. {novos} jogo(s) novo(s) gravado(s) em {DIR_DADOS}/")
+        print(f"\nPronto. {novos} jogo(s) novo(s) gravado(s) em {DIR_DADOS}/")
+    finally:
+        liberar_lock()
 
 
 if __name__ == "__main__":

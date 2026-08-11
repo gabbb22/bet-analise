@@ -27,6 +27,7 @@ import pandas as pd
 from odds_api import (buscar_evento, odds_evento, escanteios_time, escanteios_1t_combinado,
                        cartoes_combinado, cartoes_time_estimado, defesas_goleiro,
                        _jogador_time_lookup, _normalizar)
+from scraper import buscar_evento_futuro, desfalques
 from varredura import avaliar_2way, p0_populacao
 
 P = pd.read_csv("data/partidas.csv")
@@ -73,6 +74,25 @@ def main():
                   f"'{args.visitante}' na liga {args.liga}. Confira o nome ou use odds_api.eventos() "
                   "pra listar manualmente.")
     print(f"Jogo encontrado: {evento['home']} x {evento['away']} ({evento['date']}, id={evento['id']})\n")
+
+    print("========== DESFALQUES / AUSENCIAS (Sofascore, ver CONTEXTO.md 10/08/2026) ==========")
+    ev_sofa = buscar_evento_futuro(args.liga, args.mandante, args.visitante)
+    if ev_sofa is None:
+        print("  jogo nao encontrado no Sofascore (nome pode ter grafia diferente do usado ali)")
+    else:
+        d = desfalques(ev_sofa["id"])
+        if d is None:
+            print("  sem dado de escalacao disponivel ainda")
+        else:
+            status = "CONFIRMADA" if d["confirmado"] else "projecao com base em lesao/suspensao conhecida, AINDA NAO CONFIRMADA"
+            print(f"  (escalacao: {status})")
+            for lado, nome_time in [("mandante", args.mandante), ("visitante", args.visitante)]:
+                if d[lado]:
+                    print(f"  {nome_time}:")
+                    for j in d[lado]:
+                        print(f"    - {j['jogador']} ({j['posicao']}) -- {j['motivo']}")
+                else:
+                    print(f"  {nome_time}: sem desfalque listado")
 
     mercados = odds_evento(evento["id"])
 

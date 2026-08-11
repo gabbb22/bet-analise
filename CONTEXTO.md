@@ -1353,6 +1353,55 @@ esconder incerteza" do resto do projeto. Adicionado `--time` em `chutes`/
 dois casos reais (Vitinho, Pedro Henrique) — lista corretamente os
 candidatos e resolve certo com `--time`.
 
+## Desfalques/ausências automáticos em varredura_auto.py (10/08/2026)
+
+Pesquisando fonte de dado pra automatizar o critério 5 (motivo nomeável
+pra divergência — desfalque, suspensão, etc.), achado: o endpoint que **já
+usamos** (`api.sofascore.com/event/{id}/lineups`, mesmo que gera
+`jogador_jogo.csv`) devolve um campo `missingPlayers` por time, com nome,
+posição e motivo em texto (`"Cruciate Ligament Injury"`, `"Appendicitis"`,
+etc.) — e devolve isso mesmo pra jogos **dias antes do apito**, não só
+depois. Testado ao vivo antes de implementar: Fluminense x Palmeiras (5
+dias no futuro) já listava 3 desfalques do Fluminense e 4 do Palmeiras,
+com motivo estruturado. **Zero custo, zero integração nova** — é o mesmo
+provedor, mesmo `jogador_id` já usado em `jogador_jogo.csv`, só nunca
+tínhamos lido esse campo específico.
+
+**Implementado:**
+
+- `scraper.py`: `eventos_futuros()` (espelha `eventos_temporada()`, mas
+  via `/events/next/{pagina}` — jogos agendados, não resultados),
+  `buscar_evento_futuro()` (acha o jogo por nome de time — match exato,
+  não precisa de fuzzy como `odds_api.buscar_evento()`, porque aqui o
+  nome já vem no mesmo formato que `partidas.csv` usa, mesma fonte),
+  `desfalques()` (extrai `missingPlayers` de `/lineups`, dos dois lados).
+- `varredura_auto.py`: nova seção "DESFALQUES / AUSÊNCIAS" impressa antes
+  dos mercados de odds, pros dois times do jogo. Mostra se a escalação já
+  está **confirmada** (Sofascore geralmente fecha ~1h antes do apito) ou
+  ainda é **projeção** baseada em lesão/suspensão conhecida (pode mudar
+  até lá) — usar com essa ressalva, não como verdade final enquanto não
+  confirmada.
+- **Testado contra 2 jogos reais** (Fluminense x Palmeiras — com
+  desfalques; River Plate x Argentinos Juniors — sem nenhum, caso limpo
+  também testado) — funciona nas duas ligas, formato de saída claro nos
+  dois casos.
+
+**Não fechado ainda**: essa informação aparece só como leitura pro
+Gabriel, não entra em nenhum cálculo de probabilidade automaticamente —
+continua sendo o critério 5 do checklist, julgamento humano, só que agora
+com o dado na tela em vez de precisar procurar notícia manualmente.
+
+**Achado colateral publicando `scraper.py` (nunca tinha sido commitado):
+a coleta diária automática (`coleta.yml`) só cobria Brasileirão.**
+`python scraper.py` sem `--campeonato` cai no default (`brasileirao`), e o
+workflow nunca passava esse argumento — Liga Argentina e Liga MX (ligas
+com aposta real e integração de odds) nunca foram cobertas pela coleta
+automática, só por rodada manual local (é por isso que essas ligas tinham
+dado local mesmo assim — alguém rodou na mão). **Corrigido**: `coleta.yml`
+agora roda o scraper em loop pras 3 ligas ativas (brasileirao,
+liga-argentina, liga-mx-apertura) todo dia, `timeout-minutes` subiu de 50
+pra 90 pra dar folga.
+
 ## Como usar o Claude Code neste projeto
 
 Comece qualquer sessão pedindo que ele leia este arquivo. Ele contém as

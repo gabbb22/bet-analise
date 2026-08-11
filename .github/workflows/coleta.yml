@@ -12,7 +12,7 @@ permissions:
 jobs:
   coletar:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 90
 
     steps:
       - uses: actions/checkout@v4
@@ -25,8 +25,17 @@ jobs:
       - name: Instalar dependencias
         run: pip install -r requirements.txt
 
-      - name: Rodar scraper
-        run: python scraper.py
+      - name: Rodar scraper (ligas ativas)
+        # Antes so rodava "python scraper.py" sem --campeonato, que cai no
+        # default (so brasileirao) -- Liga Argentina e Liga MX (ligas com
+        # aposta real e integracao de odds) nunca foram cobertas pela coleta
+        # automatica diaria, so por rodada manual local. Achado e corrigido
+        # em 10/08/2026, ver CONTEXTO.md.
+        run: |
+          for liga in brasileirao liga-argentina liga-mx-apertura; do
+            echo "=== $liga ==="
+            python scraper.py --campeonato "$liga"
+          done
 
       - name: Commitar dados novos
         run: |
