@@ -528,7 +528,23 @@ Em ordem de prioridade:
    sinal de verdade depois de dezenas de bilhetes — resultado de poucos
    jogos é ruído, não veredito (ver Gestão de banca).
 
-4. **Scanner de bilhetes** — ver critérios abaixo.
+4. **Scanner de bilhetes** — ver critérios abaixo. **Avaliado em
+   10/08/2026, não implementado por decisão consciente**: `varredura_auto.py`
+   cobre só metade disso (1 jogo por vez, digitado manualmente, e nem
+   integra o critério 1 — momento/confronto direto de `analise.py` não é
+   chamado ali ainda, só os mercados de odds). Um scanner de verdade
+   varreria automaticamente todos os jogos futuros das 3 ligas cobertas
+   pela Odds-API e listaria os que passam os critérios objetivos (1-4).
+   **Motivo pra não construir isso agora sem o Gabriel**: o critério 5
+   (motivo nomeável pra divergência) exige julgamento humano por natureza —
+   desfalque, time poupando, notícia do dia — nenhum scanner automatiza
+   isso, então o resultado seria sempre uma pré-lista pra revisão, não uma
+   recomendação pronta. Isso é razoável, mas as decisões de design (rodar
+   com que frequência, cobrir quantos jogos à frente, o que fazer quando um
+   candidato aparece — só imprimir ou registrar automaticamente em
+   `log_apostas.csv` como pendente) tocam direto a pergunta de "o que vira
+   candidato a bilhete real", que é adjacente à decisão de stake real —
+   fica de fora do trabalho automático de hoje, mesmo escopo.
 
 ---
 
