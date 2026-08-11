@@ -63,7 +63,7 @@ def serie_combinada(estatistica, periodo, time, lado):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("liga", choices=["brasileirao", "liga-argentina", "liga-mx-apertura"])
+    ap.add_argument("liga", choices=["brasileirao", "liga-argentina", "liga-mx-apertura", "libertadores"])
     ap.add_argument("mandante")
     ap.add_argument("visitante")
     args = ap.parse_args()

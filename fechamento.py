@@ -36,6 +36,7 @@ CAMPEONATO_TO_LIGA = {
     "Brasileirão": "brasileirao",
     "Liga Profesional Argentina": "liga-argentina",
     "Liga MX Apertura": "liga-mx-apertura",
+    "Libertadores": "libertadores",  # so fase eliminatoria, ver LIGAS_SUPORTADAS em odds_api.py
 }
 
 JANELA_HORAS = 2  # so tenta captura pra jogos com apito em ate N horas

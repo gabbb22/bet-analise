@@ -57,6 +57,14 @@ LIGAS_SUPORTADAS = {
     "liga-argentina": "argentina-primera-lpf-clausura",
     "liga-mx-apertura": "mexico-liga-mx-apertura",
     # copa-do-brasil: NAO existe (so a versao feminina) -- nao incluir aqui
+    # Libertadores: achado em 11/08/2026 via GET /leagues?sport=football --
+    # so cobre a fase eliminatoria (mata-mato), nao a fase de grupos (nao
+    # tem entrada separada pra grupos na lista de ligas devolvida pela API,
+    # supor que nao esta coberta ate confirmar o contrario mais perto do
+    # inicio da proxima fase de grupos). Testado contra os 8 jogos reais do
+    # mata-mato de 11-14/08/2026 -- todos batem 1:1 com o que o Sofascore
+    # lista como agendado.
+    "libertadores": "international-clubs-conmebol-libertadores-knockout-stage",
 }
 
 _DIR = os.path.dirname(__file__)
