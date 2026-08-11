@@ -1039,8 +1039,19 @@ mercado "escanteio 1T combinado". Esse mercado 2-vias (Asian handicap) não
 tem o aviso `[EXATO ALTO]` do devig 3-vias porque não existe bucket
 "exato" explícito nele — mas na prática o risco de empate na fronteira
 existe do mesmo jeito quando a linha cai perto da moda da distribuição.
-Não corrigido ainda — candidato a próximo ajuste em `varredura.py` se esse
-padrão se repetir.
+
+**Corrigido em 10/08/2026** em `avaliar_2way()` (`varredura.py`): como não
+há preço de mercado pra "exato" nesse formato, o aviso agora usa a
+frequência **empírica** de `v==linha` na própria série histórica, com o
+mesmo `LIMIAR_EXATO_ALTO` (20%) já validado no mercado 3-vias. Testado
+contra os dois casos reais que motivaram a correção: Independiente
+Rivadavia (mandante) tinha 27,8% de frequência em v==4 — dispararia o
+aviso; Platense (visitante) tinha 18,0% — fica abaixo do limiar. **Leitura
+honesta**: a correção pega um dos dois casos conhecidos, não os dois —
+optamos por manter o limiar já validado em vez de recalibrar em cima de 2
+pontos de dado (isso seria overfitting no mesmo erro que o projeto evita
+em outros achados). Fica como um primeiro filtro, não uma solução
+completa.
 
 ---
 
