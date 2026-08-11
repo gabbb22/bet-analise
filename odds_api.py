@@ -114,11 +114,41 @@ def eventos(liga, bookmaker="Bet365", forcar=False):
     return _CACHE_EVENTOS[chave]
 
 
+# Palavras genericas de nome de clube que nao distinguem time nenhum --
+# sem filtrar isso, o fallback por token de _bate() casava times errados
+# que so compartilhavam uma dessas palavras (achado real em 10/08/2026:
+# "Club Atletico Union de Santa Fe" batia com "CA Talleres de Cordoba" so
+# por causa do "de", e "Club Atletico Platense" batia com "Racing Club
+# Avellaneda" so por causa do "club" -- ambos geravam 2 candidatos e
+# buscar_evento desistia por ambiguidade mesmo com o time certo na lista).
+_STOPWORDS_CLUBE = {
+    "ca", "cr", "cf", "ec", "sc", "fc", "ac", "afc", "se", "afbc",
+    "club", "clube", "atletico", "deportivo", "real", "de", "da", "do", "del",
+}
+
+# Nomes que a gente usa e nao tem nenhuma palavra em comum com o nome que a
+# Odds-API usa pro mesmo time -- token/substring nao resolve, precisa de
+# apelido manual. Adicionar aqui conforme for aparecendo (ver aviso de
+# "nao encontrado" no fechamento.py).
+NOME_ALIAS = {
+    "Athletico": "Paranaense",  # Athletico-PR -- API usa "CA Paranaense PR"
+}
+
+
 def _bate(nome_aprox, nome_api):
     a, b = _normalizar(nome_aprox), _normalizar(nome_api)
     if a in b or b in a:
         return True
-    return bool(set(a.split()) & set(b.split()))
+    tokens_a = set(a.split()) - _STOPWORDS_CLUBE
+    tokens_b = set(b.split()) - _STOPWORDS_CLUBE
+    if not tokens_a or not tokens_b:
+        return False
+    # exige que TODAS as palavras distintivas do lado mais curto apareçam
+    # no outro lado, nao so uma -- uma palavra sozinha (ex: "central") pode
+    # ser comum a varios clubes diferentes (Central Cordoba, Rosario
+    # Central, Barracas Central sao 3 times distintos)
+    menor, maior = sorted([tokens_a, tokens_b], key=len)
+    return menor.issubset(maior)
 
 
 def buscar_evento(liga, mandante_aprox, visitante_aprox, bookmaker="Bet365"):
@@ -129,6 +159,8 @@ def buscar_evento(liga, mandante_aprox, visitante_aprox, bookmaker="Bet365"):
     Usa a lista de eventos() cacheada -- nao gasta requisicao nova por jogo
     dentro do mesmo lote/liga."""
     jogos = eventos(liga, bookmaker=bookmaker)
+    mandante_aprox = NOME_ALIAS.get(mandante_aprox, mandante_aprox)
+    visitante_aprox = NOME_ALIAS.get(visitante_aprox, visitante_aprox)
     candidatos = [j for j in jogos if _bate(mandante_aprox, j["home"]) and _bate(visitante_aprox, j["away"])]
     if len(candidatos) == 1:
         return candidatos[0]
