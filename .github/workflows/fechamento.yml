@@ -1,0 +1,44 @@
+name: fechamento
+
+on:
+  schedule:
+    # a cada 30min -- ver CONTEXTO.md, secao de CLV (10/08/2026), pra nao
+    # estourar os 2000min/mes gratis do Actions em repo privado
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fechamento:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Capturar odd de fechamento
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python fechamento.py
+
+      - name: Commitar log atualizado
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/log_apostas.csv
+          if git diff --staged --quiet; then
+            echo "Nenhum fechamento novo capturado."
+          else
+            git commit -m "fechamento: captura odd de fechamento $(date -u +'%Y-%m-%d %H:%M')"
+            git push
+          fi

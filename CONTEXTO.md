@@ -1,0 +1,1228 @@
+# Projeto bet-analise — contexto e decisões
+
+Documento de continuidade. Se você (Claude ou Gabriel) está abrindo este projeto
+sem ter participado das sessões anteriores, leia isto antes de escrever qualquer código.
+
+Última atualização: 02/08/2026
+
+---
+
+## O que é
+
+Sistema pessoal de análise estatística para apostas esportivas. Coleta dados de
+jogos da API interna do Sofascore, guarda em CSV versionado no GitHub, e produz
+probabilidades e odds justas para comparar com as linhas das casas.
+
+Objetivo declarado do Gabriel: **ser abastecido com todos os dados úteis para
+tomar as próprias decisões.** Ele decide as apostas; o sistema mostra o que os
+números sustentam — e principalmente onde não sustentam nada.
+
+Repositório: `https://github.com/gabbb22/bet-analise`
+
+---
+
+## Estado atual
+
+**Funcionando:**
+- Coleta do Brasileirão Série A, temporadas 2022 a 2026
+- 1.725 partidas, 318 mil linhas de dados
+- 1 único jogo sem árbitro registrado
+- Coleta incremental (só baixa jogo novo), roda via `coletar.bat`
+- **`scraper.py` agora coleta múltiplas competições** (31/07/2026). Torneio é
+  parametrizado via `--campeonato` (`brasileirao`, `copa-do-brasil`,
+  `libertadores`, `sul-americana`, `liga-argentina`, `liga-mx-apertura`,
+  `liga-mx-clausura`, `premier-league` — IDs no dict `COMPETICOES` no topo do
+  arquivo). Busca de jogos usa paginação (`/events/last/{pagina}`), não mais
+  `/events/round/{n}` — esse endpoint devolve 404 em mata-mata mesmo pra
+  rodada que existe.
+  **Base final (01/08/2026): 4.452 jogos de futebol** — Brasileirão 1.725,
+  Liga Profesional Argentina 537, Sul-Americana 284, Libertadores 279, Copa
+  do Brasil 248, Liga MX Apertura 700, Liga MX Clausura 679. Validado: zero
+  duplicata de jogo_id, zero órfão referencial entre
+  partidas/time_jogo/jogador_jogo/eventos.
+- **Liga MX vem dividida em dois torneios separados no Sofascore** (Apertura
+  id 11621, Clausura id 11620) — não é uma temporada só como as outras ligas.
+  Além disso a maioria das temporadas (exceto a mais nova de cada) usa
+  formato de ano `"25/26"` em vez de `"2026"` — o mesmo problema já
+  registrado pra liga europeia. **Corrigido em 01/08/2026**:
+  `temporada_por_ano()` agora casa pelo campo `name` da temporada primeiro
+  (ex: `"Liga MX, Apertura 2025"`, que sempre traz o ano cheio), caindo pro
+  campo `year` só como fallback. Antes só dava pra coletar a temporada mais
+  recente (via `temporada_atual()`, que não depende desse match). Com o fix,
+  backfillamos Apertura 2022-2025 e Clausura 2022-2024 (7 temporadas, ~1.193
+  jogos novos) — mesma profundidade que o Brasileirão. León mandante saiu de
+  n=9 pra **n=73**, Pachuca visitante de n=11 pra **n=80**. Liga MX agora
+  passa no critério de amostra mínima (40) igual às outras ligas.
+- **Achado: mercado de "Total de Chutes 1º Tempo" do MANDANTE na Liga MX
+  parece precificado sistematicamente baixo pela bet365** (testado em
+  02/08/2026, 3 jogos com tabela de odds completa — León, Querétaro, Atlas).
+  Comparando a média real (do time e da liga) contra a média que a odd
+  implica (ponto onde `fair_mais` cruza 50% na escada de linhas):
+
+  | Time (mandante) | Média implícita pela odd | Média real do time | Gap |
+  |---|---|---|---|
+  | Club León | 5,50 | 7,18 | +1,68 |
+  | Querétaro FC | 4,93 | 5,69 | +0,76 |
+  | Atlas FC | 5,10 | 6,42 | +1,31 |
+
+  Gap médio +1,25 chute, desvio-padrão entre os 3 apenas 0,46 — direção
+  consistente nos três, não é um caso isolado do León. **Testado também pro
+  lado visitante (Pachuca, Tigres, Monterrey) e o padrão NÃO se repete**
+  (gaps +0,63 / -0,42 / +0,50, sinal misto) — é especificamente a linha do
+  mandante que parece mal calibrada, não o mercado inteiro. Hipótese: a
+  bet365 usa um modelo mais genérico pra essa liga (menos prioridade que
+  Brasileirão) que subestima especificamente o efeito de mando de campo
+  nesse mercado. **n=3 jogos ainda é pouco pra tratar como regra fixa** — mas
+  é motivo pra sempre checar esse mercado específico (chutes 1T do
+  mandante) com prioridade extra em jogo futuro de Liga MX.
+- **Altitude — fator de contexto obrigatório pra Liga MX (Gabriel,
+  02/08/2026), mecanismo causal conhecido no futebol: visitante não
+  aclimatado rende menos, principalmente no 2º tempo.** Altitude aproximada
+  das sedes (fonte: conhecimento geral, não verificado por API — conferir se
+  for decisivo pro bilhete):
+
+  | Cidade / time mandante | Altitude aprox. |
+  |---|---|
+  | Toluca (CD Toluca) | ~2.680 m |
+  | Cidade do México (América, Cruz Azul, Pumas) | ~2.240 m |
+  | Pachuca (CF Pachuca) | ~2.426 m |
+  | Puebla (Club Puebla) | ~2.135 m |
+  | Querétaro (Querétaro FC) | ~1.820 m |
+  | León (Club León) | ~1.815 m |
+  | San Luis Potosí (Atlético San Luis) | ~1.860 m |
+  | Guadalajara (Atlas, Chivas) | ~1.566 m |
+  | Ciudad Juárez (FC Juárez) | ~1.137 m |
+  | Monterrey (Monterrey, Tigres) | ~540 m |
+  | Mazatlán / Tijuana | próximo do nível do mar |
+
+  Regra prática: se o mandante joga acima de ~1.800m e o visitante vem de
+  baixa altitude, considerar isso "motivo nomeável" (critério 5) a favor de
+  achados que apontam queda de produção ofensiva do visitante, especialmente
+  no 2º tempo. Ainda não testado formalmente contra dado — é heurística
+  causal, não achado medido.
+- **Peso por temporada em bases que juntam vários anos (Gabriel, 02/08/2026)
+  — mesmo esquema já usado pro árbitro.** Quando a amostra de um recorte só
+  fecha juntando temporadas diferentes (caso da Liga MX, que precisa somar
+  Apertura+Clausura de vários anos pra bater n≥40), ponderar por
+  recência em vez de tratar tudo igual: peso 1,0 pra temporada mais recente,
+  0,7 / 0,5 / 0,35 / 0,25 pras anteriores (decaindo na ordem, mesma
+  progressão do critério de árbitro já documentado acima). Aplicar como
+  média ponderada na taxa empírica (`emp`) e no cálculo de erro padrão
+  (usar tamanho de amostra efetivo sob os pesos, não a contagem bruta).
+  Ainda não implementado nos scripts de varredura — aplicar na próxima
+  análise de Liga MX e documentar o resultado aqui.
+- **`scraper_basquete.py` — pipeline separado pra basquete** (01/08/2026).
+  Schema totalmente diferente do futebol (sem escanteio/cartão/1T-2T) —
+  arquivos próprios em `data_basquete/`: `partidas_bq.csv` (placar por
+  quarto), `time_jogo_bq.csv` (arremessos/rebotes/assistências por período
+  ALL/1Q/2Q/3Q/4Q), `jogador_jogo_bq.csv` (box score completo). Sofascore
+  **não rastreia árbitro pra basquete** — sem o mercado de cartão/falta
+  discricionária que justificaria isso no futebol. Coletado: WNBA 2026
+  completa (id 486), 211 jogos, 15 times, validado sem duplicata/órfão.
+  Metodologia de análise construída em 02/08/2026 — ver seção "Basquete
+  (WNBA) — metodologia" mais abaixo. `python analise_basquete.py`.
+- **Comando `python analise.py momento "Time"`**: puxa os últimos N jogos
+  de um time (qualquer campeonato, qualquer mando) e classifica cada linha
+  de escanteio/cartão/falta/chute em 5 níveis por frequência — sinal claro
+  (5/5), sinal forte (4/5), alerta (3/5), ruído (2/5), sinal fraco (1/5),
+  ver critério completo em "Critérios de recomendação combinados". Frequência
+  bruta, nunca passou pelo teste fora da amostra — mas desde 02/08/2026 é
+  **sinal primário** do funil de decisão, não mais critério de apoio. Ver
+  seção "Momento do time" abaixo.
+- **Comando `python analise.py confronto "Time A" "Time B"`** (02/08/2026):
+  mesma lógica e mesma classificação de 5 níveis do `momento`, mas nos
+  últimos N confrontos diretos entre os dois times específicos (qualquer
+  campeonato, independente de mando) em vez do histórico geral de cada
+  time. Também sinal primário. Ver "Momento do time" abaixo.
+- **Comando `python analise.py saldo`** (02/08/2026, calibração adicionada
+  no mesmo dia): lê `data/log_apostas.csv` e mostra taxa de acerto e saldo
+  em unidades de stake — geral, por campeonato, por categoria de risco e por
+  jogo — mais **calibração** (Brier score e taxa real observada por faixa de
+  probabilidade estimada, pra pegar excesso de confiança sistemático) e a
+  lista de bilhetes pendentes. Ver "O que falta construir", item 3.
+
+**Arquivos:**
+
+| Arquivo | Um registro por |
+|---|---|
+| `data/partidas.csv` | jogo — placar, placar 1º tempo, árbitro, estádio, **campeonato** |
+| `data/time_jogo.csv` | estatística de time **por período** (`ALL`, `1ST`, `2ND`) |
+| `data/jogador_jogo.csv` | jogador em cada jogo — chutes, faltas, desarmes, minutos, rating |
+| `data/eventos.csv` | incidente — gol, cartão, substituição, com o minuto |
+| `data/log_apostas.csv` | bilhete dado — jogo, mercado, linha, odd, categoria, resultado, retorno (ver "O que falta construir", item 3) |
+
+Coluna `campeonato` em `partidas.csv` foi adicionada em 31/07/2026 (backfill
+"Brasileirão" nas 1.725 linhas antigas). Antes disso a base era 100%
+Brasileirão e a coluna não existia.
+
+**Não funciona e por quê:**
+- GitHub Actions está **desligado de propósito**. O Cloudflare do Sofascore
+  bloqueia o IP dos servidores do GitHub (403 nos dois domínios). A coleta roda
+  na máquina do Gabriel via `coletar.bat` + Agendador de Tarefas.
+- `requests` puro leva 403. **Só funciona com `curl_cffi` + `impersonate="chrome"`**,
+  que replica a assinatura TLS do navegador. Não trocar essa dependência.
+
+---
+
+## Parâmetros medidos da liga
+
+Baseline por temporada (média por jogo):
+
+| Ano | Cartões amarelos | Escanteios totais |
+|---|---|---|
+| 2022 | 4,90 | 11,03 |
+| 2023 | 5,29 | 10,57 |
+| 2024 | 5,18 | 10,16 |
+| 2025 | 4,89 | 9,92 |
+| 2026 | 4,62 | 10,03 |
+
+- Vantagem de mando em escanteios: **1,282x** (estável entre anos)
+- Fração dos escanteios no 1º tempo: **0,47**
+- Jogo entre grandes: 5,30 amarelos · jogo comum: 4,89
+
+**O baseline muda ano a ano.** Nunca comparar média bruta de temporadas
+diferentes — sempre indexar contra a média da liga daquele ano.
+
+---
+
+## O que foi testado
+
+Metodologia usada em tudo: treina nas rodadas 1–25, testa nas 13 finais,
+compara log-verossimilhança contra um preditor ingênuo. Repetido em 4 temporadas.
+
+### REPROVADO — escanteio total do jogo
+
+| | |
+|---|---|
+| Persistência entre metades da temporada | +0,41 |
+| Razão sinal/ruído | 0,20 |
+| Ganho sobre o ingênuo | +0,0028 (só com k garimpado) |
+| Temporadas em que ganhou | 3/4 |
+
+O modelo de força ofensiva/defensiva estilo Dixon-Coles **não bate simplesmente
+usar a média da liga.** Depois de calibrado, o encolhimento ótimo é k=45 — ou
+seja, a previsão vira 79% média da liga. A amplitude de previsão entre o
+confronto mais fraco e o mais forte de todo o campeonato é de **1,04 escanteio**.
+
+Não é falha de implementação. É propriedade do escanteio: diferença pequena
+entre times, variância enorme por jogo (desvio 3,43 sobre média 10,37, quase
+Poisson pura).
+
+**Não refazer isso.** Se for tentar de novo, tentar recortes com melhor razão
+sinal/ruído: escanteio de time específico (não o total, onde os efeitos se
+cancelam) ou 1º tempo isolado.
+
+### APROVADO — props de jogador
+
+Filtro: só atuações com 60+ minutos. Ingênuo = média da posição.
+
+| Métrica | Ganho | Temporadas | Persistência |
+|---|---|---|---|
+| `chutes_total` | **+0,061** | 4/4 | +0,87 |
+| `desarmes` | **+0,055** | 4/4 | +0,79 |
+| `faltas_cometidas` | **+0,041** | 4/4 | +0,77 |
+| `chutes_no_gol` | +0,021 | 4/4 | +0,77 |
+
+**Vinte vezes o sinal do escanteio, e estável em toda faixa de k testada (2 a 20)** —
+não depende de garimpo de parâmetro. Encolhimento ótimo entre k=5 e k=10.
+
+Persistência sobrevive ao controle por posição: meias mantêm +0,82 em chutes.
+Entre atacantes de 2026, razão sinal/ruído de 0,48 — mais que o dobro do escanteio.
+
+**Desarmes é o achado subestimado.** Segundo melhor sinal, e mercado com muito
+menos atenção das casas que chutes.
+
+**Ressalva importante:** o "ingênuo" era a média da posição. A casa é bem mais
+esperta que isso — ela sabe quem é o jogador. Esses ganhos medem "modelo contra
+quem não olha o nome do atleta", não "modelo contra a Bet365". A vantagem real
+sobre o mercado só é medível com dados de odds.
+
+### PARCIAL — árbitro e cartões
+
+Primeira análise (média bruta de 4 anos) sugeria abismo de 2,1 cartões entre
+extremos. **Estava errada.** Depois de indexar pela média da liga do ano, pesar
+temporadas recentes (1,0 / 0,7 / 0,5 / 0,35 / 0,25) e encolher para a média:
+
+- Diferença entre extremos cai para **1,18 cartão**
+- As faixas de confiança dos extremos **se tocam** — nenhum par de árbitros é
+  claramente distinguível
+- Na linha de 4,5 cartões: 57% (mais cartonista) contra 35% (menos)
+
+Dois erros que a média bruta escondia:
+- **Bráulio Machado** parecia o mais cartonista, mas apitou 3 jogos em 2025 e
+  3 em 2026. O número vinha de 2022–2023. Não usar.
+- **Anderson Daronco** parecia o menos cartonista (3,41 em 2022), mas subiu todo
+  ano: 3,96 → 4,10 → 4,30 → **4,91 em 2026**, acima da média da liga. O padrão
+  deixou de existir.
+
+**Conclusão:** árbitro é ajuste no modelo, não aposta por si só. Quando a
+escalação sair, deslocar a previsão e verificar se a casa deslocou também.
+
+O viés de escalação (CBF manda árbitro experiente para jogo grande) existe mas
+é pequeno: +0,41 cartão. O efeito individual sobrevive ao controle.
+
+---
+
+## Decisões de método (não reabrir sem motivo)
+
+**Força de time usa só a temporada corrente.** Elenco e técnico mudam demais no
+Brasil, e times promovidos não têm histórico de Série A. Isso foi levantado pelo
+Gabriel e está correto.
+
+**Árbitro e baseline da liga usam todas as temporadas.** Árbitro não troca de
+time; a âncora da liga é propriedade da competição. Mas sempre indexado e com
+peso decrescente — árbitro muda de critério e a liga muda em volta dele.
+
+**Cada critério só vale para o mercado onde tem mecanismo causal — não
+espalhar por hábito.** Levantado pelo Gabriel ao ver árbitro sendo cogitado
+pra escanteio, onde não faz sentido nenhum.
+
+| Mercado | Árbitro importa? | Por quê |
+|---|---|---|
+| Cartões | **Sim, direto** | Cartão é decisão do árbitro; rigor varia por indivíduo (testado, ver seção acima) |
+| Faltas cometidas (prop jogador) | Sim, secundário | O que conta como falta é julgamento do árbitro — árbitro rigoroso infla a contagem de todo mundo |
+| Escanteios | **Não** | Evento objetivo do jogo (bola cruza a linha tocada por defensor) — sem decisão arbitral envolvida |
+| Chutes total / no gol | Não | Ação ofensiva pura |
+| Desarmes | Não | O desarme em si acontece independente do árbitro (falta *no lance* é outro evento) |
+| Gols / resultado | Indireto e fraco (pênalti é exceção) | Não testado no projeto ainda |
+
+Pra escanteio, chutes e desarmes, quem importa é mando de campo (1,282x
+medido) e dado do time/jogador específico — não árbitro. Regra geral: antes
+de aplicar qualquer critério a um mercado novo, perguntar qual é o mecanismo
+causal que liga os dois. Se não tem resposta, o critério não entra.
+
+**Toda variável nova passa por teste fora da amostra.** Qualquer variável sempre
+melhora o ajuste no passado — isso é matemática, não mérito. Só entra se
+melhorar em dado que o modelo não viu.
+
+**Posição na tabela e projeção de campeonato: rejeitadas.** Duplicam o que a
+força do time já captura. Exceção legítima: contexto de fim de campeonato
+(time rebaixado, já classificado, poupando) nas últimas 5–6 rodadas.
+
+**"Momento do time" / fase: não implementar por classificação subjetiva.** Alto
+risco de rotular olhando o resultado. Se testar, definir mecanicamente (pontos
+nos últimos 5 jogos) e submeter ao teste fora da amostra.
+
+Implementado como ferramenta descritiva em 31/07/2026 (`python analise.py
+momento "Time"`, ver "Estado atual"): últimos 5 jogos do time, qualquer
+campeonato e qualquer mando, mostrando quais linhas de escanteio/cartão/
+falta/chute bateram com consistência. Frequência bruta de 5 jogos — **nunca
+passou pelo teste fora da amostra formal** (definir "momento" mecanicamente
+e comparar contra o ingênuo em dado que o modelo não viu, do jeito que
+escanteio e props de jogador foram testados). Isso continua verdade.
+
+**Mudança de prioridade — decisão do Gabriel, 02/08/2026, depois do primeiro
+dia de operação real:** `momento()` e o novo `confronto_direto()` (últimos 5
+confrontos diretos entre os dois times específicos do jogo, qualquer
+campeonato — implementado no mesmo dia, `python analise.py confronto "Time
+A" "Time B"`) viraram os **sinais primários** do funil, não mais "critério 4
+de apoio". Ponto de partida da análise agora é: os dois times batem a mesma
+linha com consistência (4/5 ou 5/5) no momento geral e/ou no confronto
+direto especificamente? A base histórica com devig entra depois, pra
+confirmar o tamanho da vantagem e fixar odd justa/tier de risco — não é mais
+o filtro inicial.
+
+**Isso é uma troca deliberada, não uma correção.** O motivo dado foi: dados
+recentes/situacionais importam mais que média histórica ampla, e o confronto
+direto pode ter padrão que só existe entre aquela dupla específica (estilos
+que se anulam/potencializam). Registrado aqui pra ficar explícito: nenhum
+teste fora da amostra validou que 4/5 ou 5/5 em 5 jogos prevê o 6º melhor do
+que o ingênuo — a decisão de dar mais peso a isso é julgamento, não medição.
+Se o saldo do log de apostas (`python analise.py saldo`) mostrar esse peso
+maior piorando o resultado depois de amostra razoável, é sinal pra reabrir
+essa conversa.
+
+**Contexto do jogo é obrigatório antes de qualquer análise — regra do
+Gabriel, 31/07/2026.** Toda base histórica embute suposições (mando joga em
+casa própria, competição é a mesma, não é clássico) que podem não valer pro
+jogo específico sendo analisado. Antes de comparar dado contra odd, checar:
+
+- **Estádio real do jogo bate com o estádio predominante da base de mando?**
+  Achado real: Vasco manda 90% das vezes em São Januário, mas Vasco x
+  Fluminense (Copa do Brasil) foi no Maracanã — que é 95% a casa do
+  Fluminense. Usar a base de "Vasco mandante" ali teria sido usar a vantagem
+  de mando do adversário. Checar `partidas.csv["estadio"]` sempre.
+- **A competição do jogo bate com a competição da base usada?** Base
+  Brasileirão aplicada a Copa do Brasil/Libertadores/Sul-Americana é proxy,
+  não dado direto — motivação, congestionamento de calendário (rodízio de
+  elenco) e intensidade mudam.
+- **É clássico/rivalidade?** Empurra intensidade e cartão pra cima de um jeito
+  que a base histórica não mede. Registrar como incerteza, não como número.
+- **Escalação, desfalques e árbitro confirmados** — sempre buscar antes de
+  fechar qualquer bilhete, muda quem entra nas contas de prop de jogador e
+  costuma contradizer a expectativa "time base".
+
+**Gap grande demais (4+ desvios-padrão) é bandeira vermelha de comparação
+errada, não sinal forte.** Achado real: escanteio do Atlético Mineiro
+mandante (base 100% Brasileirão) comparado com a odd de Atlético x Juventude
+(Copa do Brasil) deu 4 a 5 desvios em toda linha testada. Nenhum mercado
+líquido de escanteio de time grande fica tão mal precificado assim de
+verdade — o tamanho do gap é evidência de que as duas pontas comparadas não
+são a mesma coisa (base errada), não de que a casa errou o preço. Descartar
+o mercado inteiro nesse caso, não só a linha.
+
+**Antes de comparar probabilidade empírica com odd em mercado de 3 vias
+(mais/exatamente/menos), tirar a margem da casa primeiro (devig).** Somar as
+probabilidades implícitas das três colunas sempre dá mais que 100% (a
+margem). Comparar direto contra a implícita crua subestima sistematicamente
+o lado "menos de". Normalizar as três pela soma antes de calcular o gap.
+
+**Prop de jogador de lado único (cartão de jogador, chutes de jogador em
+formato "X+") não dá pra devigar — não comparar direto contra 1/odd como se
+fosse achado de valor.** Diferente do mercado de time (3 vias:
+mais/exatamente/menos, dá pra tirar a margem somando as três), esses
+mercados só mostram um preço ("vai acontecer"), sem lado oposto pra
+normalizar contra. A bet365 infla a margem livremente aqui, e infla MUITO
+mais em jogador reserva/pouco usado (proteção contra incerteza de
+minutagem) do que em titular garantido — o padrão observado é claro nisso.
+Testado em dois jogos reais (Internacional x Corinthians: 37 comparações;
+Club León x Pachuca: 24 comparações) — **100% dos casos deram gap negativo**
+(taxa real sempre abaixo do implícito bruto), incluindo estrelas titulares
+como Rodrigo Garro e Yuri Alberto. Não é falta de sinal em jogador
+específico, é o mercado inteiro precificado com margem que não dá pra
+remover sem a odd do lado oposto (que a bet365 não mostra). Conclusão
+prática: não apostar prop de jogador nesse formato usando esse método de
+comparação — o gap negativo aqui não significa "sem valor" no sentido
+normal, é a estrutura do mercado, não uma medição de edge.
+
+**Escolha de k é decisão de modelagem, não verdade do dado.** Registrar sempre.
+No caso do escanteio, o k foi escolhido testando no mesmo conjunto usado para
+avaliar — isso infla o resultado e foi anotado como ressalva.
+
+---
+
+## Basquete (WNBA) — metodologia
+
+**Criada em 02/08/2026, a pedido do Gabriel, depois de desconfiar de um
+handicap. Pipeline totalmente separado do futebol** — `analise_basquete.py`,
+em cima de `data_basquete/` (`scraper_basquete.py`, já coletado desde
+01/08/2026). **Nunca passou por teste fora da amostra** (o mesmo
+treino/teste em rodadas separadas que validou/reprovou os achados de
+futebol) — tratar tudo aqui como direcional, não confirmado, até isso ser
+feito.
+
+**Por que começou:** analisando bet365 pro jogo Portland Fire x Los Angeles
+Sparks, o handicap de mercado dava LA Sparks favorito por **-9,5 pontos**.
+Uma conta rápida (média de ataque/defesa dos dois lados) deu margem estimada
+de **-1,1** — quase equilibrado. Isso é o mesmo tipo de gap gigante que já
+vimos em futebol (tipo o caso do León) — só que aqui não tínhamos nenhuma
+metodologia validada pra desconfiar com propriedade, então em vez de
+confiar ou descartar no escuro, construímos o framework primeiro.
+
+**Rating de ataque/defesa (`python analise_basquete.py rating`):** aditivo
+simples (tipo SRS, não é Elo nem regressão) — pra cada time, `ataque_casa` =
+média de pontos feitos em casa menos a média da liga em mando de casa,
+`defesa_casa` = média de pontos sofridos em casa menos a média da liga fora
+(defesa fraca = número positivo), e o espelho pra fora. Estimativa de um
+jogo específico soma o ataque de um lado com a defesa do lado oposto.
+**Validação de sanidade:** o ranking geral do rating bateu bem com a
+classificação oficial da WNBA 2026 puxada direto da API (Minnesota Lynx no
+topo, Connecticut Sun/Seattle Storm no fundo) — não é prova de que o modelo
+prevê bem, mas é sinal de que não está lendo o dado errado.
+
+**Resultado do caso que motivou isso:** com o modelo mais formal, a margem
+estimada ficou em **+0,4** (Portland levíssimo favorito, praticamente
+equilibrado) contra os -9,5 do mercado — divergência ainda maior que a conta
+rápida inicial. Reforçado por dado real, não só o modelo: **classificação
+oficial da liga tinha os dois times com desempenho quase idêntico** (LA
+Sparks 10-17, Portland Fire 11-18) e LA Sparks **perdeu os últimos 5 jogos
+seguidos**. Hipótese (não testada): viés de marca — LA Sparks é nome mais
+tradicional que Portland Fire (time de expansão 2026), o que pode inflar o
+favoritismo na precificação sem base no desempenho real da temporada. Total
+de pontos, em contraste, bateu certinho (estimado 182,2 vs linha de mercado
+181,5) — o mercado parece calibrado nesse mercado especificamente, só o
+handicap que destoou.
+
+**`python analise_basquete.py momento "Time"`:** mesma lógica e mesma
+classificação de 5 níveis do futebol (`CATEGORIAS_MOMENTO`), aplicada a
+pontos/rebotes/assistências/roubos/tocos do time (soma titulares+banco) nos
+últimos N jogos.
+
+**Amostra mínima ainda é um placeholder (`AMOSTRA_MINIMA_BQ = 15`), não
+calibrada.** Temporada de WNBA inteira é só ~40-44 jogos por time — o
+critério de 40 do futebol é praticamente inatingível aqui. Vai precisar de
+decisão própria (provavelmente mais baixa, tipo o que foi feito pra clube
+de futebol baixando de 40 pra 20) depois de acumular mais temporadas.
+
+**Mercados de basquete são todos 2 vias** (mais de/menos de, sem "exato"
+no meio) — devig é mais simples que o 3-vias do futebol
+(`devig_2way` = `avaliar_2way` do futebol, mesma fórmula).
+
+**Prop de jogador (pontos/assistências/rebotes) — testado em 02/08/2026,
+15 comparações reais (LA Sparks x Portland Fire), resultado: 100% do lado
+"menos" (real sempre abaixo do justo comparando contra média de temporada
+inteira).** Investiguei achando que fosse bug (mesmo tipo do caso do
+Mirassol/cartão combinado) — não era. Média e mediana batiam certinho com o
+dado bruto. Explicação mais provável: a odd embute forma recente (Ogwumike
+temporada 17,4 pontos, últimos 5 jogos 18,4 — quase a linha de 18,5) e
+provavelmente força do adversário (Portland tem defesa ruim no nosso
+próprio rating, o que deveria elevar a expectativa de todo jogador do LA
+Sparks, coisa que a média "contra qualquer adversário" não ajusta). Não
+bate pra todo mundo igual (Cameron Brink não mostrou esse padrão), então
+não é regra limpa — mas o resultado prático é: **não tratar gap sistemático
+aqui como edge antes de ajustar por recência e adversário**, mesmo raciocínio
+do "prop de jogador de lado único" do futebol, causa diferente (lá era
+estrutura de vig, aqui é a odd provavelmente mais informada que a média
+crua). Diferente do futebol, os props de basquete são de verdade 2 vias
+(mais de/menos de com odd nos dois lados) — dá pra devigar direito, só falta
+o ajuste de contexto antes de comparar.
+
+**Falta construir:** ajuste por forma recente (tipo média ponderada por
+recência, mesmo esquema já usado pro árbitro) e por força de adversário (equivalente ao
+grande/fraco do futebol — aqui dá pra usar o próprio rating de ataque/defesa
+em vez de uma lista fixa, já que classificação muda rápido e times de
+expansão como Golden State Valkyries desmentem a suposição "time novo =
+fraco" — Golden State está em 3º lugar geral), e teste fora da amostra
+propriamente dito (handicap/total já tem devig formal desde hoje, ver acima
+— prop de jogador ainda não).
+
+---
+
+## O que falta construir
+
+Em ordem de prioridade:
+
+1. **Ficha de jogador** — escada de probabilidade acumulada (1+, 2+, 3+...),
+   com frequência observada E modelo Poisson lado a lado, faixa de confiança,
+   odd justa por linha. Ordenar por vantagem sobre a casa, não por probabilidade.
+
+2. **Coleta de odds** — sem isso não existe medição de vantagem real. The Odds
+   API (500 créditos/mês grátis, sem cartão; custo = mercados × regiões,
+   cobrado 1x por chamada e não por jogo; odds históricas custam 10x mais).
+   Testado ao vivo em 31/07/2026 com chave real, custo de 2 créditos:
+
+   | Mercado | Brasileirão |
+   |---|---|
+   | h2h / resultado | Sim — inclui Pinnacle e Betfair Exchange (região `eu`) |
+   | Totais de gol | Sim |
+   | Escanteio (qualquer variação) | **Não** — 0 casas no evento testado |
+   | Cartões | **Não** — mesmo teste |
+
+   **Copa do Brasil não é sequer listada como esporte na API.** bet365 não
+   está disponível pra futebol em nenhum plano (só AFL/rugby australiano, região
+   `au`, pago). Conclusão: serve pra testar modelo de **gols/resultado** contra
+   Pinnacle (referência melhor que bet365 pra isso). **Não serve** pra
+   escanteio/cartão nem pra Copa do Brasil — aí continua sendo print manual do
+   Gabriel. Chave fica em `.env` (git-ignorado), nunca commitar.
+
+3. ~~**Log de apostas**~~ — **implementado em 02/08/2026.** `data/log_apostas.csv`
+   (um bilhete por linha: jogo, mercado, linha, odd, categoria de risco,
+   probabilidade real/justa estimada na hora, desvio, amostra, stake em
+   unidades, resultado, retorno). `python analise.py saldo` lê o log e mostra
+   taxa de acerto e saldo em unidades — geral, por campeonato, por categoria
+   de risco e por jogo. Toda vez que um bilhete for dado, registrar uma linha
+   nova (mesmo pendente, com resultado="pendente"); toda vez que um jogo
+   terminar, voltar e preencher resultado + retorno_unidades. ~~Ainda falta o
+   campo odd de fechamento~~ — **implementado em 10/08/2026** via
+   `fechamento.py` + `.github/workflows/fechamento.yml`, ver seção "Captura
+   automática da odd de fechamento / CLV" abaixo (só cobre escanteio por
+   time nas três ligas da Odds-API por enquanto). **Bater a linha de
+   fechamento consistentemente é o sinal mais confiável de que o modelo
+   funciona; até lá, o saldo acumulado no log é o substituto**, e só vira
+   sinal de verdade depois de dezenas de bilhetes — resultado de poucos
+   jogos é ruído, não veredito (ver Gestão de banca).
+
+4. **Scanner de bilhetes** — ver critérios abaixo.
+
+---
+
+## Critérios de recomendação combinados
+
+**Atualizado em 02/08/2026** — ordem mudou depois do primeiro dia de operação
+real (ver "Momento do time" acima pra contexto completo da troca). Ponto de
+partida agora é `momento()` + `confronto_direto()`, não mais a varredura
+estatística.
+
+Um bilhete passa quando **as cinco** acontecem:
+
+1. **Momento geral e/ou confronto direto mostram padrão** classificado em
+   `python analise.py momento` / `confronto` — sinal primário, ponto de
+   partida da análise. Classificação de 5 níveis por frequência (regra do
+   Gabriel, 02/08/2026, ver `CATEGORIAS_MOMENTO` em `analise.py`):
+
+   | Frequência (janela de 5) | Categoria |
+   |---|---|
+   | 5/5 (100%) | sinal claro |
+   | 4/5 (80%) | sinal forte |
+   | 3/5 (60%) | alerta |
+   | 2/5 (40%) | ruído |
+   | 1/5 (20%) | sinal fraco |
+
+   Sem padrão em "alerta" ou acima, ainda dá pra achar bilhete pela
+   varredura estatística direto, mas sem o reforço do sinal primário.
+   **Piso de amostra pra classificar (corrigido 02/08/2026):** com menos de
+   3 jogos/confrontos, "1/1" viraria "sinal claro" (100%) por conta da
+   fórmula percentual, mas é coincidência, não sinal — `momento()` e
+   `confronto_direto()` agora recusam classificar abaixo de
+   `MIN_JOGOS_CLASSIFICACAO=3` e avisam "amostra insuficiente" em vez de
+   mostrar uma categoria enganosa. Achado real: Aldosivi x Gimnasia y
+   Esgrima só tinham 1 confronto direto na base.
+2. Odd da casa maior que a odd justa (devig)
+3. **A vantagem é maior que a margem de erro** — se o "valor" está dentro da
+   própria incerteza do modelo, não é oportunidade, é falta de dado.
+   **Limiar de desvio-padrão atualizado em 03/08/2026** (ver "Diagnóstico
+   pós dia 1-2" abaixo): 2,0 quando a linha foi escolhida como "melhor"
+   dentro de uma escada testada (o caso normal — `LIMIAR_VARREDURA` em
+   `varredura.py`), 1,6 só se for uma hipótese única testada uma vez só
+   (raro na prática). Usar sempre `varredura.py` (`avaliar_3way`/
+   `avaliar_2way`), nunca colar a lógica de novo num script descartável.
+4. **Amostra mínima — diferenciada por tipo (Gabriel, 02/08/2026):**
+   - **Clubes: 20 jogos** naquele recorte específico (baixado de 40 —
+     decisão consciente, reduz a confiança de cada achado individual,
+     compensado por dar mais peso ao momento/confronto direto)
+   - **Árbitro: continua 40** — amostra por árbitro já é naturalmente menor
+     (poucos jogos/temporada), baixar ainda mais deixaria a média instável
+   - **Liga MX: continua 40**, mesmo pra clube — a base ali é formada
+     juntando Apertura+Clausura de anos diferentes (ver peso por temporada
+     abaixo), então já tem mais ruído estrutural que o Brasileirão; manter a
+     barra mais alta compensa isso
+5. **Existe motivo nomeável para a divergência** — desfalque, time poupando,
+   chuva, árbitro, altitude (ver Liga MX abaixo), ou o próprio padrão de
+   momento/confronto direto. Divergência sem motivo nomeável é ruído; a
+   explicação mais provável é que a casa está certa
+
+**Desempate entre mercados correlacionados do mesmo jogo (Gabriel,
+02/08/2026):** quando dois ou mais candidatos a bilhete vêm do mesmo time no
+mesmo jogo e compartilham mecanismo causal — ex: escanteio e chutes do
+mesmo time, ou o mesmo time em períodos diferentes (1T e jogo todo) — **fica
+só o de maior probabilidade real estimada**, os outros são descartados como
+redundantes, não contados como bilhetes separados. Cartão do mesmo time é
+tratado como grupo à parte (mecanismo causal diferente — arbitragem/
+disciplina, não geração de jogo ofensivo). Motivo: o dia 1 de operação deu 4
+bilhetes perdidos em cima do mesmo jogo (León x Pachuca) que na prática eram
+1 evento só (time jogou retraído, derrubando escanteio e chute junto) — isso
+infla a contagem de "testes independentes" sem adicionar informação nova.
+
+Saída sempre com: probabilidade, faixa de incerteza, odd justa, odd da casa,
+vantagem em pontos percentuais, tamanho da amostra, farol verde/amarelo/vermelho.
+
+**Nunca rotular nada como "seguro".** Mostrar a probabilidade e o intervalo;
+a leitura é do Gabriel.
+
+---
+
+## Diagnóstico pós dia 1-2 de operação (03/08/2026)
+
+**Números:** 23 bilhetes resolvidos (01-02/08), 8 ganhos (34,8%), saldo
+-7,42u sobre 18,80u apostados (-39,5%). Calibração ruim: na faixa onde o
+sistema estimou 70-80% de chance real, só 16,7% bateu; Brier score 0,316,
+**pior que chutar 50% pra tudo (0,25)**. Amostra pequena demais pra provar
+nada sozinha, mas grande o suficiente pra investigar a fundo em vez de só
+esperar mais dado — reli os 23 bilhetes um por um procurando padrão.
+
+**Achado 1 — múltiplas comparações sem correção (o mais importante).** Toda
+varredura testava 6-8 linhas por mercado (escanteio 0-6, cartão 0-6, chutes
+várias) e só reportava a de maior desvio. Isso é estatisticamente igual a
+testar várias hipóteses e destacar só a que "deu certo" — mesmo sem edge
+real, a chance de pelo menos uma entre 7 linhas cruzar 1,6 desvio por puro
+acaso é bem maior que os ~11% de uma linha só. Explica a calibração ruim:
+o limiar de 1,6 era baixo demais especificamente para achados escolhidos
+por varredura. **Corrigido**: `varredura.py`, `LIMIAR_VARREDURA=2,0`
+(vs `LIMIAR_LINHA_UNICA=1,6` pra hipótese testada uma vez só, caso raro).
+
+**Achado 2 — linha na moda da distribuição, empate na fronteira.** 3 dos 15
+bilhetes simples perderam com o valor real **exatamente igual** à linha
+(León cartão real=4 numa linha "menos de 4"; Mirassol escanteio 1T e Grêmio
+cartão real=1 numa linha "mais de 1"). Isso acontece quando a linha
+escolhida cai perto da moda da distribuição do time — nesse caso o "exato"
+do devig 3-vias tem probabilidade alta, sinal de risco que não estava sendo
+checado. **Corrigido**: `varredura.py` avisa "[EXATO ALTO]" quando
+`fair_exato > 0,20`.
+
+**Validação retroativa das duas correções**: rodando `varredura.py` contra
+os dados que já tínhamos, "Grêmio mais de 1 cartão" (que perdeu) cai pra
+desv+1,67 — abaixo do novo limiar de 2,0, não teria sido validado. "Mirassol
+mais de 1 escanteio 1T" (que também perdeu, empatando em 1) aparece marcado
+"[EXATO ALTO 21%]". As duas correções pegam exatamente os dois erros reais
+que já aconteceram — não é prova de que o método está consertado (n
+pequeno, mesma ressalva de sempre), mas é sinal de que o raciocínio é
+coerente com o que já observamos.
+
+**Achado 3 — desvio extremo pode ser variância subestimada, não mais
+confiança.** Os dois maiores desvios já calculados na sessão (León chutes
+1T +4,00, Boca chutes 1T +3,10 invertido) foram os que mais erraram, e
+por margem grande, não por pouco. Contraintuitivo (desvio maior deveria
+ser mais confiança), mas faz sentido se jogos não forem eventos
+verdadeiramente i.i.d. — há correlação serial (fase do time, contexto
+específico) que a fórmula `se=sqrt(p*(1-p)/n)` não captura, então a
+variância real pode ser maior do que o modelo binomial simples assume.
+**Não corrigido ainda** (precisaria de um modelo de variância mais
+sofisticado) — por enquanto, tratar desvio muito extremo (>3,5) com mais
+ceticismo na leitura manual, não menos, mesmo depois de descartar erro de
+referência (ver o caso do León, que passou em todas as checagens e mesmo
+assim perdeu feio).
+
+**Achado 4 — cartão parece ter cauda mais gorda que escanteio/chutes.**
+4 dos 9 bilhetes de cartão perderam, 2 por estouro grande (Pachuca 7 contra
+linha de 4, Corinthians 6 contra linha de 4) — não foi "quase", foi bem
+acima. Escanteio e chutes, quando erraram, erraram por margem mais estreita.
+Hipótese não testada: jogos "explodem" em cartão por um lance pontual
+(expulsão, discussão, pênalti polêmico) de um jeito que escanteio/chute não
+têm equivalente — merece investigação própria antes de confiar tanto em
+mercado de cartão quanto nos outros.
+
+**O que isso NÃO significa**: não é motivo pra reescrever tudo baseado em
+23 bilhetes — isso seria a mesma armadilha de garimpo do achado 1, aplicada
+à própria correção. As mudanças acima são as que têm justificativa
+estatística independente do resultado (multiple comparisons e efeito de
+moda são problemas conhecidos, não coisas que "descobrimos" só porque
+perdemos dinheiro) — não são ajustes cosméticos pra fazer o saldo parecer
+melhor.
+
+---
+
+## Diagnóstico dia 3 (03/08/2026) — os fixes não bastaram sozinhos
+
+**Números:** 38 bilhetes resolvidos no total, 12 ganhos (31,6%), saldo
+-14,34u sobre 28,20u apostados (-50,9%). Brier score 0,325 — **piorou**
+frente ao 0,316 de ontem, apesar dos dois fixes do diagnóstico anterior.
+Os 11 bilhetes de hoje (Athletico x Vitória, Platense x Talleres, Vélez x
+Independiente) foram os primeiros apostados já com `LIMIAR_VARREDURA=2,0`
+e o aviso de `EXATO_ALTO` ativos — ou seja, é o primeiro teste real fora
+da amostra dos dois fixes, e o resultado piorou, não melhorou (2/11 hoje,
+18,2%).
+
+Isso não invalida os fixes — eles resolviam problemas estatísticos
+específicos e identificáveis (múltiplas comparações, risco de fronteira),
+não prometiam consertar tudo. Mas mostra que a maior parte do prejuízo vem
+de outro lugar.
+
+**Achado 5 — calibração piorou de forma uniforme, não só numa faixa.** Com
+38 bilhetes (amostra maior que os 23 de ontem), a taxa real ficou abaixo da
+estimada em **todas** as faixas de probabilidade: 70-80% estimado bateu só
+28,6%; 80-90% estimado bateu só 42,9%. Não é mais "uma faixa ruim" — é um
+padrão consistente ao longo de toda a escala. Isso é o tipo de assinatura
+que aparece quando a estimativa de probabilidade em si (frequência histórica
+bruta do time) está sistematicamente desalinhada com o que realmente
+acontece, independente de qual linha específica foi escolhida.
+
+**Achado 6 — "mais de X chutes 1T" do visitante falhou 3 de 3 hoje.** Vitória,
+Talleres e Independiente jogando fora de casa — os três tinham "mais de
+chutes 1T" com prob. real estimada entre 66% e 92%, e os três terminaram
+com contagem de chutes 1T bem abaixo até da linha "justa" do mercado (1, 3
+e 3 chutes, respectivamente). Esse padrão foi sinalizado *antes* dos jogos
+acontecerem (ver observação na varredura de Vélez x Independiente) e se
+confirmou nos três — mas **n=3, uma tarde só**, não é prova de nada
+sozinho. Categoria a observar nos próximos jogos antes de tratar como regra.
+
+**Achado 7 — estouro de linha em chutes de mandante, não fronteira.**
+Athletico (12 chutes 1T) e Platense (11 chutes 1T) passaram longe até da
+linha mais alta e "segura" das respectivas escadas (10,5 e 7,5). Não é o
+caso de empate na fronteira do Achado 2 — é a cauda direita da distribuição
+sendo maior do que `se=sqrt(p*(1-p)/n)` (binomial simples) captura, reforço
+do mesmo ponto do Achado 3 (variância real pode ser maior que a assumida),
+agora em chutes e não só em desvio extremo.
+
+**Leitura honesta:** os achados 1 e 2 continuam corretos, mas não bastam.
+O padrão que sobra — calibração ruim em toda a escala, com mais dado, não
+menos — é mais consistente com um problema estrutural: comparar a
+frequência histórica bruta do time contra a odd justa do mercado assume que
+essa média é um bom estimador da probabilidade real *desse* jogo
+específico, mas ignora tudo que o mercado já precifica e a média bruta não
+capta (forma recente além da média da temporada, ajuste específico de
+confronto, contexto tático). Pra mercados de chute/escanteio/cartão de
+ligas médias como Argentina/Brasil, é possível que a odd da casa já seja
+afiada o suficiente que o método atual, nesse formato, está principalmente
+adicionando ruído em torno do número certo — não encontrando edge real.
+
+**Isso NÃO foi decidido unilateralmente** — antes de qualquer mudança de
+banca ou pausa, essa leitura foi levada pro Gabriel decidir o próximo passo
+(reduzir stake drasticamente, pausar apostas reais até um backtest histórico
+de verdade, ou continuar coletando amostra).
+
+**Decisão (Gabriel, 03/08/2026): pausar apostas reais.** Nenhum bilhete novo
+deve sair com `stake_unidades > 0` até termos um backtest histórico de
+verdade — rodar o método (devig + limiar) contra uma amostra grande de jogos
+já resolvidos na base (não só ao vivo, dia a dia) pra ver se a calibração
+ruim se confirma fora dessa janela de 3 dias, antes de arriscar banca de
+novo. Análise de jogo, varredura e registro no log continuam normalmente —
+só o stake real que para.
+
+**Pedido do Gabriel (03/08/2026): explorar mais mercados.** Só testávamos
+escanteio/cartão/chutes 1T — a base tem dado pra ~50 estatísticas
+diferentes (`time_jogo.csv`), a bet365 oferece 300+ linhas por jogo. Decidiu
+fazer isso junto com o backtest (não expandir mercado ao vivo sem correção
+de múltiplas comparações — testar 300+ hipóteses por jogo com o mesmo
+limiar de 2 desvios geraria muito mais falso positivo, não menos).
+
+### Backtest de calibração (`backtest.py`, criado 03/08/2026)
+
+Como não temos odds históricas arquivadas (só capturamos odds do dia via
+print de tela, nunca guardamos odds de jogos passados), o backtest não pode
+recriar apostas antigas com odd real. Em vez disso, testa a pergunta mais
+fundamental: **a frequência histórica bruta do time (o `p_hat` que alimenta
+toda varredura) é um estimador estável fora da amostra?** Método: divide o
+histórico de cada time em duas metades cronológicas (treino/teste), compara
+`p_hat` (taxa na 1ª metade) com `p_real` (taxa na 2ª metade) pra várias
+linhas e mercados, com z-score corrigido pelo erro binomial esperado das
+duas metades. Cobre os mercados que o Gabriel pediu pra explorar: escanteio
+e cartão em 1T/2T/ALL, chutes e chutes ao gol (shots on target) em 1T/ALL,
+faltas e impedimentos em ALL. **Ainda faltam**: defesas de goleiro (é prop
+de goleiro específico, não time — mesma cautela dos props de jogador) e
+gols (total/handicap/ambos marcam — precisaria de um modelo tipo o rating
+do basquete, não existe pro futebol ainda).
+
+**Resultado (13.497 combinações time×mercado×linha testadas):**
+
+Desvio-padrão do z-score agregado = 1,155 (o esperado sob a hipótese nula de
+"só ruído binomial" é 1,0) — instabilidade real além do ruído de amostra,
+mas **moderada, não catastrófica**. `|z|>=2,0` aconteceu em 8,4% dos casos
+(esperado ~4,5%), ou seja, quase 2x mais que o normal, mas longe do
+descontrole total.
+
+**Isso varia MUITO por mercado** — a informação mais acionável do backtest:
+
+| Mercado | z_std | % \|z\|≥2 | Leitura |
+|---|---|---|---|
+| Escanteio 1T | 1,01 | 5,8% | quase ideal — o mais estável de todos |
+| Cartão 2T | 1,05 | 6,2% | muito estável |
+| Escanteio 2T | 1,06 | 6,5% | muito estável |
+| Escanteio ALL | 1,07 | 5,3% | muito estável |
+| Cartão 1T | 1,07 | 6,9% | estável |
+| Chutes ao gol 1T | 1,08 | 5,7% | estável |
+| Impedimentos ALL | 1,10 | 7,4% | ok |
+| Chutes ao gol ALL | 1,13 | 6,7% | ok |
+| Cartão ALL | 1,13 | 8,9% | ok |
+| **Chutes (total) 1T** | **1,20** | **10,3%** | **instável** |
+| **Chutes (total) ALL** | **1,23** | **9,6%** | **instável** |
+| **Faltas ALL** | **1,30** | **13,1%** | **o mais instável de todos** |
+
+Isso bate com o que vimos ao vivo no dia 3: chutes 1T foi exatamente o
+mercado que mais explodiu (Athletico 12 chutes 1T contra linha de 10,5;
+Platense 11 contra linha de 7,5; três visitantes muito abaixo da linha).
+O backtest agora mostra que isso não foi azar isolado — chutes (total,
+diferente de chutes ao gol) é estruturalmente o mercado mais instável entre
+os testados. **Escanteio e cartão, os dois mercados que mais usamos até
+aqui, são exatamente os mais estáveis** — o que sugere que o problema nunca
+foi a escolha desses dois mercados, e sim outra coisa.
+
+**Essa outra coisa: regressão à média.** Tabela p_hat médio × p_real médio
+por faixa:
+
+| faixa de p_hat | p_hat médio | p_real médio |
+|---|---|---|
+| 0,0–0,2 | 0,118 | 0,148 |
+| 0,4–0,5 | 0,454 | 0,441 |
+| 0,6–0,8 | 0,707 | 0,678 |
+| 0,8–1,0 | 0,889 | 0,843 |
+
+Nas faixas extremas (muito baixo ou muito alto), `p_real` puxa pra perto da
+média da população — clássica regressão à média. E é exatamente esse tipo
+de valor extremo que a varredura escolhe de propósito (a linha com maior
+desvio da escada). Isso é o Achado 1 (múltiplas comparações) revisitado sob
+outro ângulo, mas mais fundamental: mesmo fora do contexto de "escolher a
+melhor linha de uma escada", qualquer `p_hat` extremo tende a regredir na
+prática — então comparar esse `p_hat` bruto direto contra a odd justa do
+mercado, sem nenhum encolhimento (shrinkage) na direção da média, superestima
+sistematicamente a confiança nos casos mais extremos — exatamente os casos
+que a varredura prioriza.
+
+**Próximos passos (não implementados ainda, aguardando prioridade):**
+1. Priorizar escanteio e cartão sobre chutes/faltas nas próximas rodadas de
+   aposta real, dado que são estruturalmente mais estáveis.
+2. ~~Aplicar shrinkage no `p_hat`~~ — **implementado em 06/08/2026**, ver abaixo.
+3. Cobrir gols e defesas de goleiro no backtest quando houver modelo pra
+   eles.
+4. Só reativar `stake_unidades > 0` depois de validar o shrinkage com uma
+   nova rodada de backtest.
+
+Dados brutos salvos em `data/backtest_calibracao.csv` (13.541 linhas) pra
+reanálise futura sem precisar rodar `backtest.py` de novo.
+
+### Shrinkage implementado (06/08/2026)
+
+`backtest.py` foi estendido pra ajustar, por mercado, o `m` (peso em
+jogos-equivalentes) que minimiza erro quadrático médio de `p_hat` contra
+`p_real` fora da amostra: `p_ajustado = (k + p0*m) / (n + m)`, onde `p0` é a
+taxa média da população (todos os times) pra aquele mercado+linha. Ajustado
+em dois splits independentes — cronológico (1ª metade → 2ª metade) e
+intercalado (jogos pares → ímpares) — pra confirmar que o `m` não é artefato
+de uma divisão específica. Os dois splits deram valores parecidos:
+
+| Mercado | m (cronológico) | m (intercalado) | m usado | Redução de MSE |
+|---|---|---|---|---|
+| Cartão 2T | 150 | 100 | 125 | ~40% |
+| Impedimento | 150 | 100 | 125 | ~40% |
+| Cartão ALL | 75 | 50 | 60 | ~30% |
+| Cartão 1T | 75 | 75 | 75 | ~31% |
+| Faltas | 75 | 35 | 55 | ~29% |
+| Escanteio 2T | 50 | 50 | 50 | ~26% |
+| Escanteio 1T | 35 | 35 | 35 | ~26% |
+| Chutes ao gol 1T | 35 | 25 | 30 | ~21% |
+| Escanteio ALL | 25 | 25 | 25 | ~20% |
+| Chutes ao gol ALL | 18 | 18 | 18 | ~18% |
+| Chutes (total) 1T | 25 | 12 | 19 | ~15% |
+| Chutes (total) ALL | 18 | 12 | 15 | ~15% |
+
+**Achado extra, não esperado de início:** o split intercalado (par/ímpar)
+sozinho já tem z_std=1,014 — quase perfeito — bem melhor que o cronológico
+(1,155). Isso sugere que boa parte da "instabilidade" do backtest
+cronológico é deriva temporal real (elenco muda, técnico muda, temporada
+muda) e não só regressão à média estatística pura. E explica por que
+chutes/faltas se beneficiam menos do shrinkage: há diferença real e
+persistente entre times nesses mercados (alguns times realmente chutam
+mais), então puxar demais pra média da população atrapalha mais do que
+ajuda — o oposto de cartão/impedimento, onde os times se parecem mais entre
+si e a média populacional é um guia melhor que o histórico individual
+ruidoso.
+
+**Implementado em `varredura.py`**: `M_SHRINKAGE` (dict mercado→m),
+`shrink(k, n, p0, m)`, `p0_populacao(tj, p, estatistica, periodo, linha)`.
+`avaliar_3way`/`avaliar_2way` ganharam parâmetros opcionais
+(`estatistica`, `periodo`, `p0_mais`, `p0_menos`) — se passados, o `emp`
+usado no gap/desv/marca é o encolhido, com aviso `[shrink m=X: bruto=Y%]`
+mostrando o valor bruto ao lado. Sem esses parâmetros, comportamento
+idêntico a antes (scripts antigos não quebram).
+
+**Teste retroativo (dois casos, para calibrar expectativa):**
+- Vélez escanteio 1T "mais de 2" (real=2, empatou na linha): desv caiu de
+  +2,44 pra +1,79 com shrinkage — não teria mais cruzado o limiar de 2,0.
+  Exatamente o efeito pretendido nesse caso.
+- Athletico chutes 1T "menos de 10,5" (real=12, perdeu feio): shrinkage
+  **não** mudou a conclusão — chutes é o mercado com menor benefício de
+  shrinkage (~15%, times realmente diferem entre si aqui), então esse caso
+  específico não seria corrigido por essa técnica. Shrinkage melhora a
+  calibração em média, não corrige todo caso individual — isso é esperado,
+  não é uma falha da implementação.
+
+### Validação final: m fixo contra split nunca visto (06/08/2026)
+
+Todo o ajuste acima (cronológico e intercalado) foi usado pra ESCOLHER o
+`m` — então testar contra esses mesmos dois splits não é validação limpa.
+Pra fechar o ciclo, `backtest.py` roda um terceiro split, **fold3**
+(`índice % 3 == 2` vira teste, resto vira treino — partição numa fase
+diferente das outras duas, nunca usada pra decidir nada), aplica o `m` já
+fixado em `M_SHRINKAGE` (sem reajustar) e mede se generaliza.
+
+**Resultado: generaliza, com redução mais modesta que nos splits de ajuste
+(esperado, esse é o número honesto).**
+
+- MSE geral bruto → shrunk: **-8,5%** (bem menor que os 15-40% vistos nos
+  splits usados pra ajustar `m` — normal, aqueles eram parcialmente
+  "dentro da amostra" da escolha do `m`; esse número é o real).
+- Por mercado, ranking consistente com antes: Impedimento (-21,8%), Cartão
+  2T (-20,0%), Cartão 1T (-17,6%), Cartão ALL (-12,8%), Escanteio 1T
+  (-11,1%), Faltas (-11,1%), Escanteio 2T (-9,9%) — todos com melhora real.
+  Chutes total (1T -1,7%, ALL -0,3%) — quase não melhora, confirma de novo
+  que esse mercado tem sinal real entre times, shrinkage não ajuda muito
+  aqui.
+- Calibração na faixa mais extrema (0,8-1,0), o núcleo do problema
+  original: bruto tinha gap de -0,023 (p_hat 0,884 vs p_real 0,861);
+  shrunk fechou pra -0,004 (p_shrunk 0,869 vs p_real 0,865). Faixas do meio
+  (0,4-0,8), que já estavam bem calibradas, continuam bem calibradas com
+  shrinkage — não piorou onde não precisava.
+
+**Leitura honesta:** o shrinkage funciona e generaliza, mas é uma melhora
+real e modesta (~8,5% de redução de erro fora da amostra), não uma solução
+completa. Ainda não é evidência suficiente pra reativar `stake_unidades > 0`
+sozinho — é uma correção sólida a mais, na mesma linha dos achados 1 e 2
+(limiar e linha-na-moda): cada uma ataca uma fatia real do problema, nenhuma
+sozinha resolve tudo. Decisão de voltar a apostar real continua em aberto
+com o Gabriel.
+
+---
+
+## Integração de odds automatizada (06-08/08/2026)
+
+Gabriel pediu um jeito de puxar odds automaticamente em vez de print de
+tela manual. **Descartamos scraping da conta bet365 logada** — isso viola
+os termos de uso da bet365 (proíbem extração automatizada/bots) e arrisca
+a conta e o saldo, risco real que não vale o benefício. Caminho escolhido:
+API paga de terceiro (Odds-API.io) que já coleta odds da bet365 por conta
+própria, sem tocar na conta do Gabriel.
+
+**Testado contra jogo real (Grêmio x São Paulo, Brasileirão, 07/08/2026)
+antes de confiar em qualquer coisa:**
+
+- **Ligas cobertas**: Brasileirão Série A ✓, Liga Profesional Argentina
+  (Clausura) ✓, Liga MX Apertura ✓. **Copa do Brasil masculina NÃO existe**
+  na base deles (só a versão feminina) — continua 100% manual.
+- **Escanteio**: mercado direto e confiável — `Team Corners Home`/`Team
+  Corners Away` (por time, jogo inteiro) e `Corners Totals HT` (1T, só
+  combinado dos dois times, não separado).
+- **Cartão**: só `Number of Cards In Match` (combinado) como mercado
+  direto — não existe cartão separado por time na API.
+- **Chutes**: só por jogador (`Player Shots`) — **não existe chutes total
+  por time** nessa API. Continua precisando de print manual pra esse
+  mercado específico — que por sinal é o mais instável no backtest (ver
+  "Diagnóstico dia 3"), então a lacuna dói menos do que doeria se fosse
+  escanteio ou cartão.
+- **Defesas de goleiro**: mercado direto, escada completa de linhas por
+  goleiro.
+- **Formato**: cada mercado direto tem **uma linha só** (estilo handicap
+  asiático, 2 vias, sem "exato") — diferente da escada completa (0 a 8)
+  que sempre vimos no site. Isso muda qual limiar usar em `varredura.py`:
+  como não há escolha entre várias linhas aqui, o certo é
+  `LIMIAR_LINHA_UNICA` (1,6), não `LIMIAR_VARREDURA` (2,0) — não existe o
+  problema de múltiplas comparações numa linha só.
+- **Plano**: bet365 já está disponível no **plano grátis** (100
+  requisições/hora) — não precisou pagar nada pra validar isso.
+
+**Cartão por time — aproximação, não mercado direto (achado importante).**
+Gabriel pediu pra automatizar tudo que desse, mesmo parcial. Tentativa:
+somar a probabilidade implícita de `Player to be Booked` (prop individual
+por jogador) por time, cruzando o nome do jogador com o time via histórico
+em `jogador_jogo.csv`. **Testado e a soma bruta deu 9,88 cartões esperados
+combinados, quase o DOBRO do que o mercado direto `Number of Cards In
+Match` mostrava (5,5)** — soma de prop individual não respeita o total
+real da partida, tem viés sistemático forte. Correção aplicada em
+`cartoes_time_estimado()`: usa o mercado direto combinado pro **nível**
+total (confiável) e a soma dos jogadores só pra calcular a **proporção**
+entre os dois times (menos vulnerável ao viés de nível, já que ele deve
+afetar os dois times de forma parecida) — dá números plausíveis (2,71 /
+2,79 no teste, contra o bruto de 4,87 / 5,00 sem correção). Ainda assim é
+uma estimativa de segunda mão — tratar com menos confiança que os mercados
+diretos (escanteio, cartão combinado, defesa de goleiro).
+
+**Arquivo criado: `odds_api.py`** — cliente da API com `eventos()`,
+`odds_evento()`, `escanteios_time()`, `escanteios_1t_combinado()`,
+`cartoes_combinado()`, `defesas_goleiro()`, `cartoes_time_via_jogadores()`
+(soma bruta, não usar direto) e `cartoes_time_estimado()` (com a correção
+de proporção, usar essa). Chave em `.env` (`ODDS_API_KEY`, já no
+`.gitignore`).
+
+**Plugado em `varredura_auto.py` (08/08/2026)**: script que junta
+`odds_api.py` + histórico local + `varredura.py` numa tacada só — dado liga
+e os dois times, acha o jogo, puxa odds reais, roda a varredura pros
+mercados cobertos (escanteio por time, escanteio 1T combinado, cartão
+combinado, cartão por time estimado, defesas de goleiro) e avisa que chutes
+continua manual. Uso: `python varredura_auto.py brasileirao "Time A" "Time B"`.
+
+**Bug pego no teste antes de virar recomendação real**: a primeira versão
+de `serie_combinada()` (série pro escanteio 1T combinado) misturava linhas
+de período `1ST` e `ALL` na mesma consulta sem separar — cada jogo entrava
+duas vezes, uma com o total de 1T e outra com o total da partida inteira
+(bem maior), inflando artificialmente a taxa de "mais de X" pra quase 75%.
+Resultado: desvios de **+8,77 e +8,07 desvios-padrão** — números
+impossíveis de acontecer por acaso, e que deveriam soar alarme na hora
+(bem acima até dos +3,7/+3,9 que já tínhamos tratado como suspeitos no dia
+3). Filtrado corretamente por período único, os desvios caíram pra
++1,38/+0,25 — plausíveis. Fica de lição prática do próprio Achado 3: um
+desvio absurdamente alto é sinal de bug/erro de dado antes de ser sinal de
+oportunidade.
+
+Testado contra jogo real (Grêmio x São Paulo, 08/08/2026) de ponta a ponta,
+saída limpa nos 5 mercados cobertos.
+
+---
+
+## Balanço do fim de semana 08-09/08/2026 — primeira rodada pós-shrinkage
+
+Primeiro lote de resultados reais desde o shrinkage (06/08) e o backtest de
+validação. 14 bilhetes novos resolvidos (Brasileirão + Liga Argentina, só
+escanteio — mercado priorizado pelo backtest por ser o mais estável):
+
+- **Brasileirão: 4 bilhetes, 4 ganhos (100%)**, saldo +1,00u.
+- **Liga Argentina (só jogos desse fim de semana): 10 bilhetes, 7 ganhos
+  (70%)**.
+- **Combinado: 11 de 14 (78,6%)** — nítida melhora frente aos ~32-35% dos
+  dias 1-3.
+
+Saldo geral do projeto continua negativo (-13,34u, -45,7%) porque ainda
+carrega o prejuízo dos dias 1-3 (Copa do Brasil -6,43u, Liga MX -3,99u) —
+mas o lote novo, especificamente, teve desempenho muito melhor.
+
+**Leitura honesta, mesma disciplina de sempre**: 14 bilhetes é pouco pra
+provar que o shrinkage + priorização de escanteio "consertou" o método —
+é só a primeira confirmação de que não piorou, e foi na direção certa. Só
+escanteio (por time e combinado) foi testado nesse lote — nenhum mercado
+de cartão por time nem chutes (não automatizados ainda). Não dá pra
+separar quanto do resultado veio do shrinkage, quanto veio de escanteio
+ser estruturalmente mais estável (achado do backtest), e quanto foi sorte
+de amostra pequena. Precisa de mais rodadas antes de tratar como
+validado.
+
+**Padrão de fronteira reapareceu**: 2 dos 3 losses do lote (Independiente
+x Platense, Independiente Rivadavia x Estudiantes Río Cuarto) foram
+**empate exato na linha** (real=4 contra linha "menos de 4") — os dois no
+mercado "escanteio 1T combinado". Esse mercado 2-vias (Asian handicap) não
+tem o aviso `[EXATO ALTO]` do devig 3-vias porque não existe bucket
+"exato" explícito nele — mas na prática o risco de empate na fronteira
+existe do mesmo jeito quando a linha cai perto da moda da distribuição.
+Não corrigido ainda — candidato a próximo ajuste em `varredura.py` se esse
+padrão se repetir.
+
+---
+
+## Escada de risco por probabilidade (Gabriel, 02/08/2026)
+
+**Gargalo identificado no dia 1-2 de operação: bilhetes ficavam concentrados
+em odd baixa (1.15-1.40) porque só se apresentava a linha mais segura de cada
+mercado.** Decisão do Gabriel: sempre escanear a escada inteira de linhas já
+calculada (BRUTO + ajustada) e entregar pontos de referência em **~60%,
+~50% e ~40%** de chance real, não só o mais conservador. Gabriel assume o
+risco dessas faixas mais baixas conscientemente — a função disto é dar mais
+opção de decisão, não substituir o julgamento dele.
+
+**Regras de como montar a escada:**
+
+- Cada nível ainda precisa ter **vantagem real positiva** (chance real > chance
+  justa da odd) — nunca preencher um nível só pra ter número ali. A barra de
+  desvio-padrão relaxa conforme desce (não precisa dos 1,6 exigidos pro
+  critério 3 normal), mas gap zero ou negativo não vira bilhete em nenhum nível.
+- **Níveis vizinhos que vêm da mesma escada de linha (ex: "mais de 4,5" e
+  "mais de 5,5" do mesmo mercado) são a mesma aposta em dois pontos —
+  escolher um, nunca apostar nos dois ao mesmo tempo** (mesma lógica do
+  desempate por correlação acima).
+- Sempre nomear explicitamente com o nível (~60%/~50%/~40%), nunca deixar
+  implícito — different de "conservador/mediano/arriscado", que descreve a
+  odd; isso aqui descreve a chance real.
+- **Nível ~40-50% precisa de aviso explícito, sempre**: nessa faixa o
+  Gabriel erra mais da metade das vezes mesmo se o modelo estiver certo.
+  Vantagem positiva não é o mesmo que "provável" — mostrar os dois números
+  sempre juntos.
+
+## Fézinha em dois níveis (Gabriel, 02/08/2026)
+
+Complementa [[fezinha-sempre-existe]] com uma segunda faixa:
+
+- **Fézinha Disciplinada** (regra original, mantida): pernas com chance real
+  ≥65%, stake pequeno (~0,2u).
+- **Fézinha Agressiva** (nova): pernas na faixa ~40-55% de chance real
+  (mesmos níveis da escada acima), todas ainda com vantagem real comprovada
+  — nunca perna sem edge só pra aumentar a odd. Odd combinada bem mais alta,
+  chance real conjunta correspondentemente baixa (multiplica pra baixo mais
+  rápido que a Disciplinada). **Stake ainda menor que a Disciplinada
+  (~0,1u)** — quanto mais especulativa a combinação, menor a fatia da banca.
+  Sempre mostrar a chance real conjunta estimada, nunca só a odd — é
+  literalmente bilhete de loteria com edge, tratar como tal na comunicação.
+
+---
+
+## Matemática de múltiplas (já discutida, não repetir do zero)
+
+- Duas seleções de 80% dão 64%, não 80%. Três dão 51%.
+- **O erro do modelo multiplica junto.** Se cada perna de 80% for na verdade 72%,
+  a tripla vai de 51,2% estimado para 37,3% real — retorno de −37%.
+- Margem da casa compõe: ~5% por perna vira ~14% em três.
+- Seleções do mesmo jogo são **correlacionadas** — multiplicar probabilidades
+  assume independência e superestima. Marcar quando acontecer.
+- Única exploração legítima de múltipla: quando a casa precifica pernas
+  correlacionadas como se fossem independentes. Exige medir a correlação.
+
+**Odd baixa esconde erro de modelo.** Em odd 1.30 o equilíbrio é 76,9%. Se a
+probabilidade real for 75% em vez de 80%, há prejuízo a cada aposta enquanto o
+placar de curto prazo mostra vitórias. Uma derrota em 1.30 precisa de 3,3
+vitórias para ser reposta.
+
+---
+
+## Gestão de banca
+
+- Stake fixo de 1 a 2% da banca, **sem progressão**, por 100 apostas registradas
+- Só considerar escalar depois de bater a linha de fechamento nesse período
+- Retorno esperado positivo não diz nada sobre uma aposta individual — só sobre
+  o agregado de centenas
+- Perder três seguidas é rotina, não sinal de que o modelo quebrou
+
+---
+
+## Armadilhas técnicas conhecidas
+
+- **Escrita concorrente corrompeu `partidas.csv` em 03/08/2026.** Duas
+  execuções do scraper rodando ao mesmo tempo (provavelmente a coleta manual
+  desta sessão + o `coletar.bat` do Agendador de Tarefas do Gabriel) fizeram
+  `gravar()` entrelaçar bytes de dois jogos diferentes na mesma linha —
+  2 linhas corrompidas em ~7.950 (achado via checagem de órfão, jogo_id virou
+  string não-numérica). Não é bug do módulo `csv` (ele escapa vírgula
+  certinho) — é falta de lock entre processos. **Corrigido**: `scraper.py` e
+  `scraper_basquete.py` agora pegam um lock de arquivo (`data/.coleta.lock` /
+  `data_basquete/.coleta.lock`, criação exclusiva `O_EXCL`) no início do
+  `main()` e liberam no fim — uma segunda execução espera em vez de escrever
+  junto. Se um `.coleta.lock` ficar travado depois de um crash, apagar manual.
+  As 2 linhas corrompidas foram removidas de `partidas.csv`; os jogos que
+  elas deveriam representar não foram identificados e não foram recoletados
+  (perda aceita, é uma fração ínfima da base).
+- **Sempre `curl_cffi`, nunca `requests`** — 403 imediato
+- Pausa de 1,5 a 3s entre requisições. Não diminuir
+- IDs de torneio confirmados direto na API (`/unique-tournament/{id}`):
+  Brasileirão **325**, Premier League **17**, Copa do Brasil **373**,
+  Libertadores **384**, Sul-Americana **480**, La Liga **8**, Liga
+  Profesional Argentina **155**, Liga MX Apertura **11621**, Liga MX
+  Clausura **11620**, WNBA **486** (basquete, torneio_id 18949 aparece na
+  busca como "WNBA Commissioner's Cup" — **não confundir**, é outra
+  competição). Outros IDs que aparecerem nos scrapers além desses **não
+  foram verificados** — conferir antes de coletar campeonato inteiro.
+- **`/unique-tournament/{id}/season/{s}/events/round/{n}` não funciona em
+  mata-mato.** Devolve 404 mesmo pra rodada que o endpoint `/rounds` lista
+  como válida (visto na Copa do Brasil — provavelmente jogo remarcado quebra
+  a suposição de 1 rodada = 1 leva de jogos). Usar paginação
+  (`/events/last/{pagina}`, olhar `hasNextPage`) em vez de iterar rodada —
+  funciona pros dois formatos e é o que o `scraper.py` faz agora.
+- Liga europeia usa formato de temporada `25/26`, não `2026`. O matcher aceita
+  os dois, mas a temporada "atual" retornada pela API pode ser a que ainda não
+  começou — pedir a anterior explicitamente
+- Campeonatos diferentes **não podem ser misturados numa média só** (árbitro de
+  CONMEBOL é outro pool, ritmo diferente). Coletar junto, analisar separado pela
+  coluna `campeonato`
+- Cartão de comissão técnica vem com estrutura diferente no `incidents` — está
+  sendo excluído via coluna `de_banco`. Manter consistente
+- A pasta `.git` é oculta no Windows. Nunca copiar pasta de projeto Git sem ela
+  (causou repositório corrompido nesta sessão)
+
+---
+
+## Captura automática da odd de fechamento / CLV (10/08/2026)
+
+Fechava a lacuna do item 3 de "O que falta construir": faltava o campo odd
+de fechamento, citado ali como "o sinal mais confiável de que o modelo
+funciona" — mais confiável que o saldo bruto acumulado, que só vira sinal
+de verdade depois de dezenas de bilhetes. Até aqui `odd` só guardava o
+preço no momento em que o bilhete foi dado; não existia nada pra medir CLV
+(closing line value), o padrão-ouro em apostas esportivas pra saber se um
+modelo bate o mercado, independente do resultado de cada jogo isolado.
+
+**O que foi implementado:**
+
+- `data/log_apostas.csv` ganhou a coluna `odd_fechamento` (logo depois de
+  `odd`), vazia até ser capturada.
+- `fechamento.py` (novo): varre bilhetes pendentes reais (`categoria !=
+  "cancelado"`, ou seja, exclui as "observação não apostada" de mercado 1T
+  combinado), acha o jogo via `odds_api.buscar_evento()`, e se o apito
+  estiver a até `JANELA_HORAS=2` horas de distância, captura o preço atual
+  via `escanteios_time()` e grava em `odd_fechamento`. Sobrescreve a cada
+  rodada — a última captura antes do jogo sair da lista de eventos futuros
+  da API é o fechamento de fato. **Só cobre o mercado "Escanteio" por time**
+  (único em uso real no log hoje) nas três ligas que a Odds-API cobre
+  (Brasileirão, Liga Profesional Argentina, Liga MX Apertura) — outro
+  mercado ou liga é pulado com aviso, não quebra o script.
+- `python analise.py saldo` ganhou a seção "CLV (odd vs. fechamento)":
+  `clv_pct = (odd/odd_fechamento - 1) * 100` por bilhete, média geral, % que
+  bateu o fechamento — conta tanto bilhetes já resolvidos quanto pendentes
+  que já têm fechamento capturado (o CLV existe antes mesmo do jogo acabar).
+- `odds_api._carregar_key()` agora lê `ODDS_API_KEY` do ambiente antes de
+  cair pro `.env` local, pra funcionar tanto local quanto via secret do
+  GitHub Actions.
+- `.github/workflows/fechamento.yml` (novo): roda `fechamento.py` a cada 30
+  minutos (`workflow_dispatch` também disponível pra rodar manual), commita
+  `data/log_apostas.csv` se algo mudou — mesmo padrão do `coleta.yml`
+  diário já existente.
+
+**Achado no meio da implementação, que mudou o plano:** o repositório
+`gabbb22/bet-analise` estava **público** no GitHub, e a maior parte do
+projeto (este arquivo, `odds_api.py`, `varredura.py`, `backtest.py`,
+`data/log_apostas.csv` — histórico real de apostas) nunca tinha sido
+commitada, só existia local. Automatizar via Actions exige publicar pelo
+menos o necessário pra essa feature (`odds_api.py`, `fechamento.py`,
+`analise.py`, `data/log_apostas.csv`, o novo workflow, este arquivo).
+Decisão do Gabriel (10/08/2026): **tornar o repo privado antes de
+publicar**. Repo privado consome as 2.000min/mês grátis do Actions (repo
+público é ilimitado) — por isso o cron ficou em 30min, não 15, pra deixar
+folga pro `coleta.yml` diário (~1.440min/mês estimado pro fechamento).
+
+**Limitação conhecida, não é bug:** se a linha da API mudar entre o momento
+do bilhete e a captura de fechamento, `fechamento.py` ainda captura o preço
+mas avisa no console — CLV nesse caso vira aproximado (compara preços de
+linhas ligeiramente diferentes), não uma comparação perfeita da mesma
+seleção exata. Mercados fora do escanteio por time (cartão, chutes, 1T
+combinado) e Copa do Brasil continuam sem captura automática de fechamento
+— mesma lacuna que já existia pra odds ao vivo (ver seção acima).
+
+## Como usar o Claude Code neste projeto
+
+Comece qualquer sessão pedindo que ele leia este arquivo. Ele contém as
+decisões que já foram tomadas e testadas — refazer análise reprovada é
+desperdício de tempo.
+
+Quando propuser variável ou modelo novo, exigir teste fora da amostra antes de
+incorporar. O padrão do projeto é: **medir, não supor.**

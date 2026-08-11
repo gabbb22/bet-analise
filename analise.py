@@ -6,6 +6,9 @@ Uso:
     python analise.py escanteios --periodo 1ST    # escanteios por time, 1o tempo
     python analise.py arbitros --min-jogos 8      # media de cartoes por arbitro
     python analise.py cartoes "Nome do Arbitro"   # detalhe de um arbitro
+    python analise.py momento "Atletico Mineiro"  # ultimos 5 jogos, qualquer campeonato
+    python analise.py confronto "Time A" "Time B" # ultimos 5 confrontos diretos entre os dois
+    python analise.py saldo                       # resultado do log_apostas.csv
 """
 
 import argparse
@@ -14,6 +17,53 @@ import sys
 import pandas as pd
 
 DIR = "data"
+
+# mercados de time escaneados pelo comando "momento" -- todos vem de time_jogo.csv,
+# nenhum depende de julgamento do arbitro (ver CONTEXTO.md, tabela de criterio por mercado)
+MERCADOS_MOMENTO = {
+    "Corner kicks": "escanteios",
+    "Yellow cards": "cartoes",
+    "Fouls": "faltas",
+    "Total shots": "chutes",
+    "Shots on target": "chutes no gol",
+}
+LINHAS_MOMENTO = [0, 1, 2, 3, 4, 5, 6]
+
+# Classificacao do momento por frequencia -- regra do Gabriel, 02/08/2026.
+# Pensada pra janela de 5 jogos (1/5=20% ... 5/5=100%), generalizada por
+# percentual pra funcionar com qualquer N. Cortes em ordem decrescente.
+CATEGORIAS_MOMENTO = [
+    (1.00, "sinal claro"),   # 5 de 5
+    (0.80, "sinal forte"),   # 4 de 5
+    (0.60, "alerta"),        # 3 de 5
+    (0.40, "ruido"),         # 2 de 5
+    (0.20, "sinal fraco"),   # 1 de 5
+]
+
+
+def _categoria_momento(acertos, total):
+    pct = acertos / total if total else 0
+    for corte, nome in CATEGORIAS_MOMENTO:
+        if pct >= corte - 1e-9:
+            return nome
+    return None  # 0 acertos -- linha nunca bateu, nao e um "momento" nessa direcao
+
+
+_ORDEM_CATEGORIA = {nome: i for i, (_, nome) in enumerate(CATEGORIAS_MOMENTO)}
+
+
+def _print_destaques(nome_time, destaques, rotulo="ultimos jogos"):
+    if destaques is None:
+        print(f"  AMOSTRA INSUFICIENTE pra classificar (menos de "
+              f"{MIN_JOGOS_CLASSIFICACAO} {rotulo} -- ex: 1/1 nao e sinal, e coincidencia).")
+        return
+    if not destaques:
+        print("  Nenhum padrao encontrado (sem dado suficiente nesses jogos).")
+        return
+    for mercado, periodo, linha, acertos, total, categoria in sorted(
+            destaques, key=lambda x: (_ORDEM_CATEGORIA[x[5]], -x[3])):
+        print(f"  [{categoria.upper()}] {nome_time}: {acertos}/{total} dos {rotulo}, "
+              f"mais de {linha} {mercado} ({periodo})")
 
 
 def carregar(nome):
@@ -173,20 +223,344 @@ def cartoes_arbitro(nome):
               f"  mais de {linha}: 0/{len(alvo)} = 0%")
 
 
+def _resolver_time(p, nome_time):
+    """Aceita nome parcial; erra se ambiguo ou se nao achar nenhum."""
+    todos = pd.concat([p["mandante"], p["visitante"]]).unique()
+    if nome_time in todos:
+        return nome_time
+    bate = [t for t in todos if nome_time.lower() in str(t).lower()]
+    if not bate:
+        sys.exit(f"Nenhum time encontrado com '{nome_time}'.")
+    if len(bate) > 1:
+        sys.exit("Varios times batem com esse nome: " + ", ".join(sorted(bate)) +
+                  "\nSeja mais especifico.")
+    return bate[0]
+
+
+MIN_JOGOS_CLASSIFICACAO = 3  # abaixo disso, 1/1 ou 2/2 vira "sinal claro" falso -- nao classifica
+
+
+def _linhas_destaque(jogos, tj, nome_time):
+    """Dado um conjunto de jogos e um time, calcula pra cada mercado/periodo
+    a linha "mais de X" mais extrema que ainda bateu pelo menos 1 vez, e
+    classifica a frequencia em 5 niveis (sinal claro/forte/alerta/ruido/
+    sinal fraco -- ver CATEGORIAS_MOMENTO). Compartilhado por momento() e
+    confronto_direto().
+
+    Retorna None (em vez de lista vazia) quando ha jogos de menos pra
+    classificar com confianca minima -- ver MIN_JOGOS_CLASSIFICACAO. Com
+    n=1, "bateu 1 de 1" e tecnicamente 100% mas nao e sinal nenhum; o
+    chamador deve tratar None como "amostra insuficiente", nao como
+    "nenhum padrao encontrado".
+    """
+    if len(jogos) < MIN_JOGOS_CLASSIFICACAO:
+        return None
+    jogos = jogos.copy()
+    jogos["mando"] = jogos.apply(
+        lambda r: "mandante" if r["mandante"] == nome_time else "visitante", axis=1)
+
+    sub_tj = tj[tj["jogo_id"].isin(jogos["jogo_id"]) & tj["estatistica"].isin(MERCADOS_MOMENTO)]
+
+    registros = []
+    for _, jg in jogos.iterrows():
+        lado_col = jg["mando"]  # coluna em time_jogo.csv tem o mesmo nome
+        sub = sub_tj[sub_tj["jogo_id"] == jg["jogo_id"]]
+        for _, row in sub.iterrows():
+            valor = pd.to_numeric(row[lado_col], errors="coerce")
+            if pd.isna(valor):
+                continue
+            registros.append({
+                "periodo": row["periodo"], "estatistica": row["estatistica"], "valor": valor,
+            })
+
+    vals = pd.DataFrame(registros)
+    if vals.empty:
+        return []
+
+    destaques = []
+    for (periodo, estat), grupo in vals.groupby(["periodo", "estatistica"]):
+        if len(grupo) != len(jogos):
+            continue  # jogo sem esse dado nao entra na comparacao
+        total = len(grupo)
+        melhor = None
+        for linha in LINHAS_MOMENTO:
+            acertos = int((grupo["valor"] > linha).sum())
+            if acertos >= 1:
+                melhor = (linha, acertos)  # mantem a linha mais extrema com pelo menos 1 acerto
+        if melhor:
+            linha, acertos = melhor
+            categoria = _categoria_momento(acertos, total)
+            if categoria is None:
+                continue
+            destaques.append((MERCADOS_MOMENTO[estat], periodo, linha, acertos, total, categoria))
+    return destaques
+
+
+def momento(nome_time, n=5):
+    """Ultimos N jogos do time, qualquer campeonato e qualquer mando, com
+    frequencia de linhas que bateram de forma consistente.
+
+    Sinal PRIMARIO do funil de analise (decisao do Gabriel, 02/08/2026) --
+    junto com confronto_direto(), e o ponto de partida pra procurar bilhete.
+    A base historica com devig entra depois pra confirmar o tamanho da
+    vantagem e fixar odd justa/tier de risco. Continua sendo frequencia
+    bruta de poucos jogos (nunca passou pelo teste fora da amostra formal
+    descrito no CONTEXTO.md) -- prioridade alta na decisao nao quer dizer
+    que virou estatisticamente validado, sao coisas diferentes.
+    """
+    p = partidas()
+    nome_time = _resolver_time(p, nome_time)
+
+    jogos = p[(p["mandante"] == nome_time) | (p["visitante"] == nome_time)]
+    jogos = jogos.sort_values("data", ascending=False).head(n).copy()
+    if jogos.empty:
+        sys.exit(f"Nenhum jogo encontrado para {nome_time}.")
+    if len(jogos) < n:
+        print(f"Aviso: so ha {len(jogos)} jogo(s) de {nome_time} na base "
+              f"(pedido: {n}).\n")
+
+    jogos["mando"] = jogos.apply(
+        lambda r: "mandante" if r["mandante"] == nome_time else "visitante", axis=1)
+    jogos["adversario"] = jogos.apply(
+        lambda r: r["visitante"] if r["mando"] == "mandante" else r["mandante"], axis=1)
+
+    print(f"=== Ultimos {len(jogos)} jogos de {nome_time} (qualquer campeonato, "
+          f"qualquer mando) ===\n")
+    cols = ["data", "campeonato", "adversario", "mando"]
+    print(jogos[cols].sort_values("data", ascending=False).to_string(index=False))
+    print()
+
+    tj = carregar("time_jogo.csv")
+    destaques = _linhas_destaque(jogos, tj, nome_time)
+
+    print(f"=== Classificacao de momento ({len(jogos)} ultimos jogos) ===\n")
+    _print_destaques(nome_time, destaques, rotulo="ultimos jogos")
+
+    print("\nAVISO: frequencia bruta de", len(jogos), "jogos -- sinal primario "
+          "do funil (ver CONTEXTO.md), mas continua sem passar pelo teste "
+          "fora da amostra formal. A base historica (amostra >=20) entra "
+          "depois pra confirmar odd justa e tamanho da vantagem.")
+
+
+def _jogos_confronto(p, time_a, time_b, n):
+    cond = ((p["mandante"] == time_a) & (p["visitante"] == time_b)) | \
+           ((p["mandante"] == time_b) & (p["visitante"] == time_a))
+    return p[cond].sort_values("data", ascending=False).head(n).copy()
+
+
+def confronto_direto(time_a, time_b, n=5):
+    """Ultimos N confrontos diretos entre dois times especificos, qualquer
+    campeonato, independente de mando.
+
+    Sinal PRIMARIO do funil junto com momento() (decisao do Gabriel,
+    02/08/2026) -- confronto direto pode criar padrao que so existe naquele
+    duelo especifico (estilos que se anulam/potencializam, historico de jogo
+    aberto ou fechado entre essa dupla) e que o momento geral nao capta.
+    """
+    p = partidas()
+    time_a = _resolver_time(p, time_a)
+    time_b = _resolver_time(p, time_b)
+
+    jogos = _jogos_confronto(p, time_a, time_b, n)
+    if jogos.empty:
+        sys.exit(f"Nenhum confronto encontrado entre {time_a} e {time_b}.")
+    if len(jogos) < n:
+        print(f"Aviso: so ha {len(jogos)} confronto(s) direto(s) entre "
+              f"{time_a} e {time_b} na base (pedido: {n}).\n")
+
+    print(f"=== Ultimos {len(jogos)} confrontos diretos: {time_a} x {time_b} "
+          f"(qualquer campeonato) ===\n")
+    cols = ["data", "campeonato", "mandante", "visitante"]
+    print(jogos[cols].sort_values("data", ascending=False).to_string(index=False))
+    print()
+
+    tj = carregar("time_jogo.csv")
+
+    for time in (time_a, time_b):
+        destaques = _linhas_destaque(jogos, tj, time)
+        print(f"--- Classificacao de confronto direto para {time} ---")
+        _print_destaques(time, destaques, rotulo="confrontos diretos")
+        print()
+
+    print("AVISO: frequencia bruta de", len(jogos), "confrontos -- padrao "
+          "especifico dessa dupla de times, nao e teste estatistico "
+          "isolado. Sinal primario do funil junto com momento() geral (ver "
+          "CONTEXTO.md) -- a base historica com devig entra depois pra "
+          "confirmar tamanho da vantagem e fixar odd justa.")
+
+
+def _calibracao(resolvidos):
+    """Brier score e calibracao por faixa: dos bilhetes que a gente marcou
+    como "X% de chance real", quantos % de fato bateram? Pega excesso de
+    confianca sistematico antes que a taxa de acerto simples consiga
+    mostrar -- Nivel 2 item 6 do funil, pedido do Gabriel em 02/08/2026.
+    """
+    cal = resolvidos[resolvidos["resultado"].isin(["ganhou", "perdeu"])].copy()
+    cal["prob_real_pct"] = pd.to_numeric(cal["prob_real_pct"], errors="coerce")
+    cal = cal.dropna(subset=["prob_real_pct"])
+    if cal.empty:
+        return
+
+    cal["acertou"] = (cal["resultado"] == "ganhou").astype(int)
+    cal["prob_frac"] = cal["prob_real_pct"] / 100
+    brier = ((cal["prob_frac"] - cal["acertou"]) ** 2).mean()
+
+    print("\n=== CALIBRACAO (probabilidade estimada x resultado real) ===\n")
+    print(f"Brier score: {brier:.3f}  (0 = perfeito, 0.25 = chutar 50% sempre, "
+          f"quanto menor melhor)")
+
+    faixas = [(0, 60), (60, 70), (70, 80), (80, 90), (90, 101)]
+    linhas = []
+    for lo, hi in faixas:
+        grupo = cal[(cal["prob_real_pct"] >= lo) & (cal["prob_real_pct"] < hi)]
+        if grupo.empty:
+            continue
+        linhas.append({
+            "faixa": f"{lo}-{hi if hi <= 100 else 100}%",
+            "bilhetes": len(grupo),
+            "prob_media_estimada": round(grupo["prob_real_pct"].mean(), 1),
+            "taxa_real_observada": round(grupo["acertou"].mean() * 100, 1),
+        })
+    if linhas:
+        print(pd.DataFrame(linhas).to_string(index=False))
+    print("\nAVISO: com poucos bilhetes por faixa isso e so uma primeira leitura -- "
+          "precisa de dezenas de bilhetes na mesma faixa pra dizer se ha excesso "
+          "ou falta de confianca sistematico.")
+
+
+def _clv(df):
+    """CLV (closing line value) -- odd tomada no bilhete vs. odd de
+    fechamento capturada perto do apito por fechamento.py. Sinal mais
+    confiavel de que o modelo bate o mercado, independente do resultado de
+    cada jogo -- ver CONTEXTO.md, secao de CLV (10/08/2026).
+    """
+    com_fechamento = df.copy()
+    com_fechamento["odd_fechamento"] = pd.to_numeric(com_fechamento.get("odd_fechamento"), errors="coerce")
+    com_fechamento["odd"] = pd.to_numeric(com_fechamento["odd"], errors="coerce")
+    com_fechamento = com_fechamento.dropna(subset=["odd_fechamento", "odd"])
+    if com_fechamento.empty:
+        print("\n=== CLV (odd vs. fechamento) ===\n")
+        print("Nenhum bilhete com odd_fechamento capturada ainda -- rode fechamento.py "
+              "perto do apito dos jogos pendentes.")
+        return
+
+    com_fechamento["clv_pct"] = (com_fechamento["odd"] / com_fechamento["odd_fechamento"] - 1) * 100
+    bateu = (com_fechamento["clv_pct"] > 0).sum()
+
+    print("\n=== CLV (odd vs. fechamento) ===\n")
+    print(f"Bilhetes com fechamento capturado: {len(com_fechamento)}")
+    print(f"CLV medio: {com_fechamento['clv_pct'].mean():+.2f}%")
+    print(f"Bateu o fechamento (CLV > 0): {bateu}/{len(com_fechamento)} "
+          f"({bateu / len(com_fechamento) * 100:.1f}%)")
+
+    ainda_pendentes = com_fechamento[com_fechamento["resultado"] == "pendente"]
+    if not ainda_pendentes.empty:
+        print(f"(dos quais {len(ainda_pendentes)} ainda pendentes -- fechamento ja capturado, "
+              f"resultado do jogo ainda nao)")
+
+    print("\nAVISO: poucos bilhetes com fechamento capturado ainda nao provam nada sozinhos -- "
+          "mesmo criterio de amostra de qualquer achado do projeto (ver Gestao de banca em "
+          "CONTEXTO.md). CLV positivo consistente ao longo de dezenas de bilhetes e o sinal "
+          "mais forte de que o modelo bate o mercado.")
+
+
+def saldo():
+    """Le data/log_apostas.csv e mostra taxa de acerto e saldo em unidades de
+    stake, geral e por corte (campeonato, categoria de risco, confronto).
+
+    Registrar cada bilhete no log e o unico jeito de saber, depois de dezenas
+    de jogos, se a metodologia bate a linha de fechamento -- ver CONTEXTO.md,
+    secao "O que falta construir", item 3.
+    """
+    df = carregar("log_apostas.csv")
+    df["retorno_unidades"] = pd.to_numeric(df["retorno_unidades"], errors="coerce")
+    df["stake_unidades"] = pd.to_numeric(df["stake_unidades"], errors="coerce")
+
+    pendentes = df[df["resultado"] == "pendente"]
+    resolvidos = df[df["resultado"].isin(["ganhou", "perdeu", "push"])]
+
+    if resolvidos.empty:
+        print("Nenhum bilhete resolvido ainda no log.")
+    else:
+        ganhos = (resolvidos["resultado"] == "ganhou").sum()
+        perdas = (resolvidos["resultado"] == "perdeu").sum()
+        pushes = (resolvidos["resultado"] == "push").sum()
+        decididos = ganhos + perdas  # push nao entra na taxa de acerto
+        taxa = ganhos / decididos * 100 if decididos else 0
+        staked = resolvidos["stake_unidades"].sum()
+        retorno = resolvidos["retorno_unidades"].sum()
+
+        print("=== SALDO GERAL (bilhetes resolvidos) ===\n")
+        print(f"Bilhetes: {len(resolvidos)} ({ganhos} ganhos, {perdas} perdidos, {pushes} push)")
+        print(f"Taxa de acerto: {taxa:.1f}%")
+        print(f"Total apostado: {staked:.2f}u")
+        print(f"Saldo liquido:  {retorno:+.2f}u  ({retorno / staked * 100:+.1f}% sobre o apostado)" if staked else "")
+
+        print("\n=== POR CAMPEONATO ===\n")
+        g = resolvidos.groupby("campeonato").agg(
+            bilhetes=("resultado", "count"),
+            ganhos=("resultado", lambda s: (s == "ganhou").sum()),
+            staked=("stake_unidades", "sum"),
+            saldo=("retorno_unidades", "sum"),
+        )
+        print(g.to_string())
+
+        print("\n=== POR CATEGORIA DE RISCO ===\n")
+        g2 = resolvidos.groupby("categoria").agg(
+            bilhetes=("resultado", "count"),
+            ganhos=("resultado", lambda s: (s == "ganhou").sum()),
+            staked=("stake_unidades", "sum"),
+            saldo=("retorno_unidades", "sum"),
+        )
+        print(g2.to_string())
+
+        print("\n=== POR JOGO ===\n")
+        g3 = resolvidos.groupby("confronto").agg(
+            bilhetes=("resultado", "count"),
+            ganhos=("resultado", lambda s: (s == "ganhou").sum()),
+            staked=("stake_unidades", "sum"),
+            saldo=("retorno_unidades", "sum"),
+        )
+        print(g3.to_string())
+
+        _calibracao(resolvidos)
+
+    _clv(df)
+
+    if not pendentes.empty:
+        print(f"\n=== PENDENTES ({len(pendentes)}) ===\n")
+        cols = ["confronto", "mercado", "time_alvo", "linha", "lado", "odd", "categoria"]
+        print(pendentes[cols].to_string(index=False))
+
+    print("\nAVISO: amostra pequena nao valida nem invalida a metodologia -- "
+          "mesmo criterio de n>=20 usado pra qualquer achado estatistico do "
+          "projeto. Ver CONTEXTO.md, gestao de banca.")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("comando", choices=["chutes", "escanteios", "arbitros", "cartoes"])
+    ap.add_argument("comando",
+                     choices=["chutes", "escanteios", "arbitros", "cartoes", "momento", "confronto", "saldo"])
     ap.add_argument("alvo", nargs="?", default="")
-    ap.add_argument("--n", type=int, default=10)
+    ap.add_argument("alvo2", nargs="?", default="", help="segundo time, so pro comando 'confronto'")
+    ap.add_argument("--n", type=int, default=None)
     ap.add_argument("--periodo", default="1ST", choices=["ALL", "1ST", "2ND"])
     ap.add_argument("--min-jogos", type=int, default=8)
     a = ap.parse_args()
 
     if a.comando == "chutes":
-        chutes(a.alvo, a.n)
+        chutes(a.alvo, a.n or 10)
     elif a.comando == "escanteios":
         escanteios(a.periodo)
     elif a.comando == "arbitros":
         arbitros(a.min_jogos)
     elif a.comando == "cartoes":
         cartoes_arbitro(a.alvo)
+    elif a.comando == "momento":
+        momento(a.alvo, a.n or 5)
+    elif a.comando == "confronto":
+        if not a.alvo or not a.alvo2:
+            sys.exit("Uso: python analise.py confronto \"Time A\" \"Time B\" [--n 5]")
+        confronto_direto(a.alvo, a.alvo2, a.n or 5)
+    elif a.comando == "saldo":
+        saldo()
