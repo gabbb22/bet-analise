@@ -1410,6 +1410,52 @@ referência de teste de modelo nunca efetivamente usada, ver "O que falta
 construir" item 2 — deixada de fora). `timeout-minutes` subiu de 50 pra 90
 pra dar folga com mais competições no loop.
 
+## Bug de mistura de campeonato em varredura_auto.py (11/08/2026)
+
+**Achado pelo Gabriel avaliando Fluminense x Independiente Rivadavia
+(Libertadores, mata-mato)**: o número de amostra mostrado (n=34 pro
+Independiente Rivadavia) não batia com a realidade — o time só tem 6
+jogos de Libertadores no total. Investigando: `serie()`/`serie_combinada()`
+em `varredura_auto.py` (existiam desde 08/08/2026, nunca tinham filtro de
+campeonato) juntavam **todos os campeonatos do time numa série só** — o
+n=34 era na prática 64 jogos de Liga Profesional Argentina + 6 de
+Libertadores, dominado pelo campeonato errado pro jogo em questão. Isso
+viola a regra já documentada em "Armadilhas técnicas conhecidas"
+("campeonatos diferentes não podem ser misturados numa média só — árbitro
+de CONMEBOL é outro pool, ritmo diferente").
+
+**Alcance do bug**: não era só Libertadores — qualquer time que joga mais
+de uma competição rastreada ao mesmo tempo (comum: time grande joga liga
+doméstica + copa continental na mesma janela) tinha a série contaminada
+desde que `varredura_auto.py` existe. Ficou mais visível agora porque a
+coleta multi-liga (10-11/08) trouxe muito mais jogo de Libertadores/Copa
+do Brasil/Sul-Americana pro histórico local.
+
+**Corrigido**: `serie()` e `serie_combinada()` agora exigem `campeonato`
+como parâmetro obrigatório e filtram por ele antes de calcular a série.
+`main()` resolve o nome do campeonato via `COMPETICOES[args.liga][1]`
+(mesmo dict de `scraper.py`) e passa pra todo lugar que usa essas duas
+funções. O relatório agora imprime explicitamente qual campeonato está
+filtrando, pra nunca mais ficar implícito.
+
+**Testado contra o próprio caso que motivou a correção** (Fluminense x
+Independiente Rivadavia, Libertadores): depois do fix, escanteio por time
+e defesas de goleiro não mostram nada pros dois times — amostra
+específica de Libertadores insuficiente pros dois (Fluminense com
+histórico maior mas ainda abaixo do piso quando separado por lado
+mandante/visitante, Independiente Rivadavia com n=6 total). Isso confirma
+que o "sinal" mostrado antes do fix (desvio +3.37 no Independiente
+Rivadavia) era artefato da mistura de campeonato, não vantagem real —
+**nenhum bilhete foi dado nesse jogo**, decisão correta na prática mesmo
+antes do fix estar pronto (cautela documentada na conversa, não só código).
+
+`p0_populacao()` (usado pro shrinkage) continua sem filtro de campeonato,
+de propósito — isso não mudou. `backtest.py` (que calibrou os valores de
+`M_SHRINKAGE`) também nunca filtrou por campeonato, então o "m" não muda;
+só a série bruta do time (k, n) que entra no shrink() ficou mais precisa.
+Se algum dia isso virar problema (population mix também precisar ser
+por-campeonato), é uma decisão separada, maior, não incluída aqui.
+
 ## Como usar o Claude Code neste projeto
 
 Comece qualquer sessão pedindo que ele leia este arquivo. Ele contém as

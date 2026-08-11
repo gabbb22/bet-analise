@@ -16,6 +16,19 @@ vias) -- por isso usa n_linhas_escada=1 (LIMIAR_LINHA_UNICA, mais baixo,
 correto pra esse caso: nao ha escolha entre varias linhas, entao nao ha o
 problema de multiplas comparacoes que motivou LIMIAR_VARREDURA).
 
+Corrigido em 11/08/2026 (achado pelo Gabriel avaliando Fluminense x
+Independiente Rivadavia, Libertadores): serie()/serie_combinada() agora
+filtram por campeonato -- antes misturavam TODOS os campeonatos do time
+numa serie so (ex: Independiente Rivadavia mostrava n=34 que era 64 jogos
+de Liga Profesional Argentina + so 6 de Libertadores dominando o numero),
+violando a regra ja documentada em CONTEXTO.md de nao misturar campeonato
+(arbitro/ritmo diferente). Efeito pratico: amostra por competicao fica bem
+menor pra time que joga varias competicoes ao mesmo tempo (comum -- time
+grande joga liga domestica + copa continental na mesma janela) -- times
+sem historico na competicao especifica do jogo agora corretamente caem
+abaixo de n_minimo e saem do relatorio, em vez de aparecer com numero
+inflado e enganoso.
+
 Uso:
     python varredura_auto.py brasileirao "Gremio" "Sao Paulo"
 """
@@ -27,34 +40,46 @@ import pandas as pd
 from odds_api import (buscar_evento, odds_evento, escanteios_time, escanteios_1t_combinado,
                        cartoes_combinado, cartoes_time_estimado, defesas_goleiro,
                        _jogador_time_lookup, _normalizar)
-from scraper import buscar_evento_futuro, desfalques
+from scraper import buscar_evento_futuro, desfalques, COMPETICOES
 from varredura import avaliar_2way, p0_populacao
 
 P = pd.read_csv("data/partidas.csv")
 TJ = pd.read_csv("data/time_jogo.csv")
 
 
-def serie(estatistica, time, lado, periodo):
+def serie(estatistica, time, lado, periodo, campeonato):
+    """campeonato: nome exato como aparece em partidas.csv (ex:
+    "Libertadores", "Brasileirão") -- OBRIGATORIO. Antes de 11/08/2026
+    essa funcao misturava todos os campeonatos do time numa serie so (bug
+    achado pelo Gabriel avaliando Fluminense x Independiente Rivadavia --
+    Libertadores: o "n=34" mostrado pro Independiente Rivadavia era na
+    verdade 64 jogos de Liga Profesional Argentina + so 6 de Libertadores
+    dominando o numero, violando a regra ja documentada em CONTEXTO.md
+    ("campeonatos diferentes nao podem ser misturados numa media so" --
+    arbitro de CONMEBOL e outro pool, ritmo diferente)."""
     d = TJ[(TJ["estatistica"] == estatistica) & (TJ["periodo"] == periodo)].copy()
     d["mandante"] = pd.to_numeric(d["mandante"], errors="coerce")
     d["visitante"] = pd.to_numeric(d["visitante"], errors="coerce")
-    d = d.merge(P[["jogo_id", "mandante", "visitante"]], on="jogo_id", suffixes=("_val", "_time"))
+    d = d.merge(P[["jogo_id", "mandante", "visitante", "campeonato"]], on="jogo_id", suffixes=("_val", "_time"))
+    d = d[d["campeonato"] == campeonato]
     col_time = "mandante_time" if lado == "mandante" else "visitante_time"
     col_val = "mandante_val" if lado == "mandante" else "visitante_val"
     sub = d[d[col_time] == time][[col_val]].rename(columns={col_val: "valor"})
     return sub
 
 
-def serie_combinada(estatistica, periodo, time, lado):
+def serie_combinada(estatistica, periodo, time, lado, campeonato):
     """Total dos dois times somados (mandante_val+visitante_val) nos jogos
-    de UM periodo especifico onde `time` jogou no lado `lado` -- pra
-    comparar contra mercado combinado (ex: escanteio 1T combinado, que e
-    so periodo=1ST). Ainda NAO validado no backtest (que so cobriu series
-    por time, nao combinadas) -- tratar com mais cautela."""
+    de UM periodo especifico onde `time` jogou no lado `lado`, dentro do
+    `campeonato` informado -- pra comparar contra mercado combinado (ex:
+    escanteio 1T combinado, que e so periodo=1ST). Ainda NAO validado no
+    backtest (que so cobriu series por time, nao combinadas) -- tratar com
+    mais cautela. Mesmo fix de filtro por campeonato que serie() (ver ali)."""
     d = TJ[(TJ["estatistica"] == estatistica) & (TJ["periodo"] == periodo)].copy()
     d["mandante"] = pd.to_numeric(d["mandante"], errors="coerce")
     d["visitante"] = pd.to_numeric(d["visitante"], errors="coerce")
-    d = d.merge(P[["jogo_id", "mandante", "visitante"]], on="jogo_id", suffixes=("_val", "_time"))
+    d = d.merge(P[["jogo_id", "mandante", "visitante", "campeonato"]], on="jogo_id", suffixes=("_val", "_time"))
+    d = d[d["campeonato"] == campeonato]
     col_time = "mandante_time" if lado == "mandante" else "visitante_time"
     sub = d[d[col_time] == time].copy()
     sub["valor"] = sub["mandante_val"] + sub["visitante_val"]
@@ -68,12 +93,15 @@ def main():
     ap.add_argument("visitante")
     args = ap.parse_args()
 
+    campeonato = COMPETICOES[args.liga][1]
+
     evento = buscar_evento(args.liga, args.mandante, args.visitante)
     if evento is None:
         sys.exit(f"Nao achei (ou achei mais de um) jogo batendo com '{args.mandante}' x "
                   f"'{args.visitante}' na liga {args.liga}. Confira o nome ou use odds_api.eventos() "
                   "pra listar manualmente.")
-    print(f"Jogo encontrado: {evento['home']} x {evento['away']} ({evento['date']}, id={evento['id']})\n")
+    print(f"Jogo encontrado: {evento['home']} x {evento['away']} ({evento['date']}, id={evento['id']})")
+    print(f"(historico filtrado por campeonato='{campeonato}' -- jogos de outra competicao NAO entram na serie)\n")
 
     print("========== DESFALQUES / AUSENCIAS (Sofascore, ver CONTEXTO.md 10/08/2026) ==========")
     ev_sofa = buscar_evento_futuro(args.liga, args.mandante, args.visitante)
@@ -103,7 +131,7 @@ def main():
             print(f"  [{lado}] mercado nao disponivel")
             continue
         linha, o_mais, o_menos = esc[lado]
-        s = serie("Corner kicks", time_nome, lado, "ALL")
+        s = serie("Corner kicks", time_nome, lado, "ALL", campeonato)
         p0_mais, _ = p0_populacao(TJ, P, "Corner kicks", "ALL", linha)
         avaliar_2way(f"{time_nome}-ESC", s, linha, float(o_mais), float(o_menos),
                      n_linhas_escada=1, estatistica="Corner kicks", periodo="ALL", p0_mais=p0_mais)
@@ -113,7 +141,7 @@ def main():
     if esc_1t:
         linha, o_mais, o_menos = esc_1t
         for lado, time_nome in [("mandante", args.mandante), ("visitante", args.visitante)]:
-            sub = serie_combinada("Corner kicks", "1ST", time_nome, lado)
+            sub = serie_combinada("Corner kicks", "1ST", time_nome, lado, campeonato)
             avaliar_2way(f"{time_nome}-ESC1T-COMBINADO", sub, linha, float(o_mais), float(o_menos), n_linhas_escada=1)
     else:
         print("  mercado nao disponivel")
@@ -152,7 +180,7 @@ def main():
             print(f"  [{gk}] nao consegui mapear pro time (visto no histórico como {time_gk!r}) -- pulando")
             continue
         p0_mais, _ = p0_populacao(TJ, P, "Goalkeeper saves", "ALL", linhas[0][0] if linhas else 0)
-        s = serie("Goalkeeper saves", times_jogo[lado_gk], lado_gk, "ALL")
+        s = serie("Goalkeeper saves", times_jogo[lado_gk], lado_gk, "ALL", campeonato)
         for linha, o_mais, o_menos in sorted(linhas, key=lambda x: x[0] or 0):
             if o_mais is None or o_menos is None:
                 continue
