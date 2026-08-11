@@ -821,8 +821,12 @@ que a varredura prioriza.
 1. Priorizar escanteio e cartão sobre chutes/faltas nas próximas rodadas de
    aposta real, dado que são estruturalmente mais estáveis.
 2. ~~Aplicar shrinkage no `p_hat`~~ — **implementado em 06/08/2026**, ver abaixo.
-3. Cobrir gols e defesas de goleiro no backtest quando houver modelo pra
-   eles.
+3. ~~Cobrir gols e defesas de goleiro no backtest~~ — **defesas de goleiro
+   implementado em 10/08/2026** (m=35, 11,3% de redução de MSE no fold3),
+   ver seção "Defesas de goleiro no backtest + varredura_auto" abaixo.
+   **Gols continua bloqueado** — não tem série pronta em `time_jogo.csv`
+   (só placar em `partidas.csv`) e pede modelagem diferente (tipo Poisson
+   de ataque/defesa), decisão grande demais pra tomar sem o Gabriel.
 4. Só reativar `stake_unidades > 0` depois de validar o shrinkage com uma
    nova rodada de backtest.
 
@@ -1228,6 +1232,56 @@ linhas ligeiramente diferentes), não uma comparação perfeita da mesma
 seleção exata. Mercados fora do escanteio por time (cartão, chutes, 1T
 combinado) e Copa do Brasil continuam sem captura automática de fechamento
 — mesma lacuna que já existia pra odds ao vivo (ver seção acima).
+
+## Defesas de goleiro no backtest + varredura_auto (10/08/2026)
+
+Item 3 de "O que falta construir" ("cobrir gols e defesas de goleiro no
+backtest quando houver modelo pra eles") estava marcado como bloqueado.
+Investigando pra decidir o próximo passo, achamos que **o dado já existe**:
+`time_jogo.csv` tem "Goalkeeper saves" (23.541 linhas, período ALL) desde
+sempre, só nunca tinha entrado em `backtest.py`/`M_SHRINKAGE`. Gols não têm
+o mesmo caminho fácil — só existem como placar em `partidas.csv`
+(`gols_mandante`/`gols_visitante`), não como série de time_jogo.csv, e
+modelar isso direito pede uma abordagem diferente (tipo Poisson de
+ataque/defesa) da que o resto do projeto usa — **deixado de fora por ora**,
+é decisão de modelagem grande demais pra tomar sem o Gabriel.
+
+**Defesas de goleiro, o que foi feito:**
+
+- Adicionado `("Goalkeeper saves", "ALL")` a `MERCADOS` em `backtest.py`.
+  Resultado: m=35 estável nos dois splits de ajuste (20,8% cronológico,
+  26,1% intercalado — mesma faixa de "Corner kicks ALL"). Validado contra
+  o split fold3 (nunca usado pra ajustar m): **11,3% de redução de MSE**,
+  no meio da faixa dos outros mercados já validados (5,9%–21,6%). Entrada
+  `("Goalkeeper saves", "ALL"): 35` adicionada a `M_SHRINKAGE` em
+  `varredura.py`.
+- `odds_api.defesas_goleiro()` só capturava o preço "mais" (`over`) —
+  sem o "menos" não dava pra devigar. Estendido pra capturar os dois
+  lados, formato `(linha, odd_mais, odd_menos)`.
+- `varredura_auto.py`: a seção de goleiro só imprimia a escada de linhas
+  sem avaliar contra nada. Agora mapeia o nome do goleiro (vindo da
+  Odds-API) pro time via `odds_api._jogador_time_lookup()` (mesmo
+  mecanismo já usado pra cartão por time), decide o lado (mandante/
+  visitante) comparando com os times do jogo, e roda `avaliar_2way()`
+  contra a série histórica de "Goalkeeper saves" **do time** (com
+  shrinkage m=35).
+- **Limitação sendo assumida conscientemente**: a série histórica é por
+  TIME, não por goleiro específico — `time_jogo.csv` não separa qual
+  goleiro jogou cada partida. A aproximação assume que o goleiro titular
+  atual concentra a maior parte dos jogos históricos do time (razoável pra
+  goleiros fixos como Fábio no Fluminense ou Weverton no Palmeiras — 148-197
+  jogos no posto — mas quebra se o time trocou de titular recentemente).
+  Aviso impresso toda vez que a seção roda, mesmo espírito do aviso já
+  existente em `cartoes_time_estimado()`.
+- **Testado**: backtest com números reais acima; a avaliação em
+  `varredura_auto.py` foi testada com histórico real (Fábio/Fluminense,
+  Weverton/Palmeiras) e odds sintéticas, pipeline completo sem erro. Não
+  foi possível testar com odds AO VIVO ainda -- o mercado "Goalkeeper
+  Saves" não estava disponível pra nenhum jogo checado (Fluminense x
+  Palmeiras a 5 dias do apito, Talleres x Lanús a 1 dia) -- parece que a
+  bet365 só posta esse prop bem perto do apito. Validar contra jogo real
+  na próxima vez que `varredura_auto.py` rodar perto o suficiente de um
+  jogo que tenha esse mercado.
 
 ## Como usar o Claude Code neste projeto
 

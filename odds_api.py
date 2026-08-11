@@ -207,12 +207,14 @@ def cartoes_combinado(mercados):
 
 
 def defesas_goleiro(mercados):
-    """{'nome_goleiro': [(linha, odd_mais), ...]} -- escada completa por
-    goleiro, mercado direto Goalkeeper Saves."""
+    """{'nome_goleiro': [(linha, odd_mais, odd_menos), ...]} -- escada
+    completa por goleiro, mercado direto Goalkeeper Saves. Captura os dois
+    lados (antes so pegava 'mais') pra dar pra devigar -- ver
+    varredura_auto.py, secao de defesas de goleiro (10/08/2026)."""
     r = {}
     for o in mercados.get("Goalkeeper Saves", {}).get("odds", []):
         nome = o.get("label")
-        r.setdefault(nome, []).append((o.get("hdp"), o.get("over")))
+        r.setdefault(nome, []).append((o.get("hdp"), o.get("over"), o.get("under")))
     return r
 
 

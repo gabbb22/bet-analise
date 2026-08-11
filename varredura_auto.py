@@ -1,0 +1,148 @@
+# -*- coding: utf-8 -*-
+"""
+Varredura automatizada -- junta odds_api.py (odds ao vivo da bet365 via
+Odds-API.io) com o historico local (partidas.csv/time_jogo.csv) e roda
+varredura.py, sem precisar transcrever print de tela.
+
+So cobre o que a Odds-API cobre (ver CONTEXTO.md, "Integracao de odds
+automatizada", 06-08/08/2026): Brasileirao, Liga Profesional Argentina,
+Liga MX Apertura -- NAO cobre Copa do Brasil (continua manual). E so os
+mercados diretos (escanteio por time, escanteio 1T combinado, cartao
+combinado, cartao por time estimado via proporcao) -- chutes por time
+continua manual, essa API nao tem esse mercado.
+
+Cada mercado da Odds-API vem com UMA linha so (formato Asian handicap, 2
+vias) -- por isso usa n_linhas_escada=1 (LIMIAR_LINHA_UNICA, mais baixo,
+correto pra esse caso: nao ha escolha entre varias linhas, entao nao ha o
+problema de multiplas comparacoes que motivou LIMIAR_VARREDURA).
+
+Uso:
+    python varredura_auto.py brasileirao "Gremio" "Sao Paulo"
+"""
+import argparse
+import sys
+
+import pandas as pd
+
+from odds_api import (buscar_evento, odds_evento, escanteios_time, escanteios_1t_combinado,
+                       cartoes_combinado, cartoes_time_estimado, defesas_goleiro,
+                       _jogador_time_lookup, _normalizar)
+from varredura import avaliar_2way, p0_populacao
+
+P = pd.read_csv("data/partidas.csv")
+TJ = pd.read_csv("data/time_jogo.csv")
+
+
+def serie(estatistica, time, lado, periodo):
+    d = TJ[(TJ["estatistica"] == estatistica) & (TJ["periodo"] == periodo)].copy()
+    d["mandante"] = pd.to_numeric(d["mandante"], errors="coerce")
+    d["visitante"] = pd.to_numeric(d["visitante"], errors="coerce")
+    d = d.merge(P[["jogo_id", "mandante", "visitante"]], on="jogo_id", suffixes=("_val", "_time"))
+    col_time = "mandante_time" if lado == "mandante" else "visitante_time"
+    col_val = "mandante_val" if lado == "mandante" else "visitante_val"
+    sub = d[d[col_time] == time][[col_val]].rename(columns={col_val: "valor"})
+    return sub
+
+
+def serie_combinada(estatistica, periodo, time, lado):
+    """Total dos dois times somados (mandante_val+visitante_val) nos jogos
+    de UM periodo especifico onde `time` jogou no lado `lado` -- pra
+    comparar contra mercado combinado (ex: escanteio 1T combinado, que e
+    so periodo=1ST). Ainda NAO validado no backtest (que so cobriu series
+    por time, nao combinadas) -- tratar com mais cautela."""
+    d = TJ[(TJ["estatistica"] == estatistica) & (TJ["periodo"] == periodo)].copy()
+    d["mandante"] = pd.to_numeric(d["mandante"], errors="coerce")
+    d["visitante"] = pd.to_numeric(d["visitante"], errors="coerce")
+    d = d.merge(P[["jogo_id", "mandante", "visitante"]], on="jogo_id", suffixes=("_val", "_time"))
+    col_time = "mandante_time" if lado == "mandante" else "visitante_time"
+    sub = d[d[col_time] == time].copy()
+    sub["valor"] = sub["mandante_val"] + sub["visitante_val"]
+    return sub[["valor"]].dropna()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("liga", choices=["brasileirao", "liga-argentina", "liga-mx-apertura"])
+    ap.add_argument("mandante")
+    ap.add_argument("visitante")
+    args = ap.parse_args()
+
+    evento = buscar_evento(args.liga, args.mandante, args.visitante)
+    if evento is None:
+        sys.exit(f"Nao achei (ou achei mais de um) jogo batendo com '{args.mandante}' x "
+                  f"'{args.visitante}' na liga {args.liga}. Confira o nome ou use odds_api.eventos() "
+                  "pra listar manualmente.")
+    print(f"Jogo encontrado: {evento['home']} x {evento['away']} ({evento['date']}, id={evento['id']})\n")
+
+    mercados = odds_evento(evento["id"])
+
+    print("========== ESCANTEIO POR TIME (mercado direto) ==========")
+    esc = escanteios_time(mercados)
+    for lado, time_nome in [("mandante", args.mandante), ("visitante", args.visitante)]:
+        if lado not in esc:
+            print(f"  [{lado}] mercado nao disponivel")
+            continue
+        linha, o_mais, o_menos = esc[lado]
+        s = serie("Corner kicks", time_nome, lado, "ALL")
+        p0_mais, _ = p0_populacao(TJ, P, "Corner kicks", "ALL", linha)
+        avaliar_2way(f"{time_nome}-ESC", s, linha, float(o_mais), float(o_menos),
+                     n_linhas_escada=1, estatistica="Corner kicks", periodo="ALL", p0_mais=p0_mais)
+
+    print("\n========== ESCANTEIO 1T COMBINADO (mercado direto, nao separa time -- serie combinada nao validada em backtest) ==========")
+    esc_1t = escanteios_1t_combinado(mercados)
+    if esc_1t:
+        linha, o_mais, o_menos = esc_1t
+        for lado, time_nome in [("mandante", args.mandante), ("visitante", args.visitante)]:
+            sub = serie_combinada("Corner kicks", "1ST", time_nome, lado)
+            avaliar_2way(f"{time_nome}-ESC1T-COMBINADO", sub, linha, float(o_mais), float(o_menos), n_linhas_escada=1)
+    else:
+        print("  mercado nao disponivel")
+
+    print("\n========== CARTAO COMBINADO (mercado direto) ==========")
+    cart = cartoes_combinado(mercados)
+    if cart:
+        linha, o_mais, o_menos = cart
+        print(f"  linha={linha} odd_mais={o_mais} odd_menos={o_menos} (nao ha serie combinada de cartao pra comparar ainda)")
+    else:
+        print("  mercado nao disponivel")
+
+    print("\n========== CARTAO POR TIME (ESTIMATIVA -- ver aviso em odds_api.cartoes_time_estimado) ==========")
+    est = cartoes_time_estimado(mercados, args.mandante, args.visitante)
+    if est:
+        linha_m, linha_v, n_m, n_v = est
+        print(f"  {args.mandante}: linha estimada ~{linha_m} (n_jogadores_mapeados={n_m})")
+        print(f"  {args.visitante}: linha estimada ~{linha_v} (n_jogadores_mapeados={n_v})")
+        print("  AVISO: estimativa aproximada (proporcao via prop de jogador), nao mercado direto -- "
+              "usar so como referencia, nao pra decidir bilhete sozinha.")
+    else:
+        print("  nao foi possivel estimar (mercado direto ou props de jogador faltando)")
+
+    print("\n========== DEFESAS DE GOLEIRO (mercado direto, escada completa, shrinkage m=35) ==========")
+    print("  AVISO: serie historica e por TIME (nao existe goleiro-por-goleiro em time_jogo.csv) -- "
+          "assume que o goleiro titular atual concentra a maior parte dos jogos historicos do time. "
+          "Time trocando de goleiro titular recentemente invalida essa aproximacao.")
+    gks = defesas_goleiro(mercados)
+    lookup = _jogador_time_lookup()
+    times_jogo = {"mandante": args.mandante, "visitante": args.visitante}
+    for gk, linhas in gks.items():
+        time_gk = lookup.get(_normalizar(gk))
+        lado_gk = next((lado for lado, nome in times_jogo.items()
+                         if time_gk and _normalizar(time_gk) == _normalizar(nome)), None)
+        if lado_gk is None:
+            print(f"  [{gk}] nao consegui mapear pro time (visto no histórico como {time_gk!r}) -- pulando")
+            continue
+        p0_mais, _ = p0_populacao(TJ, P, "Goalkeeper saves", "ALL", linhas[0][0] if linhas else 0)
+        s = serie("Goalkeeper saves", times_jogo[lado_gk], lado_gk, "ALL")
+        for linha, o_mais, o_menos in sorted(linhas, key=lambda x: x[0] or 0):
+            if o_mais is None or o_menos is None:
+                continue
+            p0_l, _ = p0_populacao(TJ, P, "Goalkeeper saves", "ALL", linha)
+            avaliar_2way(f"{gk} ({times_jogo[lado_gk]})-GOLEIRO", s, linha, float(o_mais), float(o_menos),
+                         n_linhas_escada=len(linhas), estatistica="Goalkeeper saves", periodo="ALL", p0_mais=p0_l)
+
+    print("\n========== CHUTES POR TIME ==========")
+    print("  NAO disponivel nessa API (so tem chutes por jogador) -- continua precisando de print manual.")
+
+
+if __name__ == "__main__":
+    main()

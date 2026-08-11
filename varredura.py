@@ -75,6 +75,7 @@ M_SHRINKAGE = {
     ("Shots on target", "ALL"): 18,
     ("Fouls", "ALL"): 55,
     ("Offsides", "ALL"): 125,
+    ("Goalkeeper saves", "ALL"): 35,
 }
 """m (pseudo-contagem em jogos-equivalentes) por mercado (estatistica,
 periodo), ajustado em backtest.py contra 13.497 combinacoes time x mercado x
