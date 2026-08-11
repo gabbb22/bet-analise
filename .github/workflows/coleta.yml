@@ -25,14 +25,22 @@ jobs:
       - name: Instalar dependencias
         run: pip install -r requirements.txt
 
-      - name: Rodar scraper (ligas ativas)
+      - name: Rodar scraper (todas as competicoes com dado historico)
         # Antes so rodava "python scraper.py" sem --campeonato, que cai no
-        # default (so brasileirao) -- Liga Argentina e Liga MX (ligas com
-        # aposta real e integracao de odds) nunca foram cobertas pela coleta
-        # automatica diaria, so por rodada manual local. Achado e corrigido
-        # em 10/08/2026, ver CONTEXTO.md.
+        # default (so brasileirao). Corrigido em 10/08/2026 pra cobrir as 3
+        # ligas com odds automatizadas -- mas isso confundia "tem odds
+        # automatizada" com "e uma liga que a gente opera": Copa do Brasil,
+        # Libertadores, Sul-Americana, Liga MX Clausura e MLS ficaram de
+        # fora mesmo ja tendo centenas de jogos coletados manualmente antes
+        # (achado pelo Gabriel, jogos de Libertadores do dia ficaram sem
+        # coleta). Corrigido de novo: roda TODAS as competicoes de
+        # COMPETICOES em scraper.py, exceto premier-league (0 jogos
+        # coletados ate agora -- so referencia de teste de modelo, nunca
+        # efetivamente usada, ver CONTEXTO.md "O que falta construir" item
+        # 2). Reavaliar essa lista se uma liga nova entrar em uso.
         run: |
-          for liga in brasileirao liga-argentina liga-mx-apertura; do
+          for liga in brasileirao copa-do-brasil libertadores sul-americana \
+                      liga-argentina liga-mx-apertura liga-mx-clausura mls; do
             echo "=== $liga ==="
             python scraper.py --campeonato "$liga"
           done

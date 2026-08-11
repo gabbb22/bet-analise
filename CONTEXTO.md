@@ -1394,13 +1394,21 @@ com o dado na tela em vez de precisar procurar notícia manualmente.
 **Achado colateral publicando `scraper.py` (nunca tinha sido commitado):
 a coleta diária automática (`coleta.yml`) só cobria Brasileirão.**
 `python scraper.py` sem `--campeonato` cai no default (`brasileirao`), e o
-workflow nunca passava esse argumento — Liga Argentina e Liga MX (ligas
-com aposta real e integração de odds) nunca foram cobertas pela coleta
-automática, só por rodada manual local (é por isso que essas ligas tinham
-dado local mesmo assim — alguém rodou na mão). **Corrigido**: `coleta.yml`
-agora roda o scraper em loop pras 3 ligas ativas (brasileirao,
-liga-argentina, liga-mx-apertura) todo dia, `timeout-minutes` subiu de 50
-pra 90 pra dar folga.
+workflow nunca passava esse argumento — nenhuma outra liga era coberta
+pela coleta automática, só por rodada manual local. **Primeira correção
+(errada pela metade)**: limitei o loop às 3 ligas com odds automatizadas
+(brasileirao, liga-argentina, liga-mx-apertura) — confundindo "tem odds
+automatizada" com "é liga que a gente opera", contradizendo o próprio
+precedente de Copa do Brasil (sem odds automatizada, mas ainda coletada e
+apostada com print manual). Gabriel notou jogos de Libertadores do dia
+ficando de fora. **Corrigido de novo**: `coleta.yml` roda todas as 8
+competições de `COMPETICOES` em `scraper.py` (brasileirao, copa-do-brasil,
+libertadores, sul-americana, liga-argentina, liga-mx-apertura,
+liga-mx-clausura, mls) — todas já tinham centenas de jogos coletados
+manualmente antes, exceto `premier-league` (0 jogos até agora, só
+referência de teste de modelo nunca efetivamente usada, ver "O que falta
+construir" item 2 — deixada de fora). `timeout-minutes` subiu de 50 pra 90
+pra dar folga com mais competições no loop.
 
 ## Como usar o Claude Code neste projeto
 
