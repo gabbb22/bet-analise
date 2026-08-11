@@ -482,9 +482,15 @@ propriamente dito (handicap/total já tem devig formal desde hoje, ver acima
 
 Em ordem de prioridade:
 
-1. **Ficha de jogador** — escada de probabilidade acumulada (1+, 2+, 3+...),
-   com frequência observada E modelo Poisson lado a lado, faixa de confiança,
-   odd justa por linha. Ordenar por vantagem sobre a casa, não por probabilidade.
+1. ~~**Ficha de jogador**~~ — **implementado em 10/08/2026**: `python
+   analise.py ficha "Jogador" [--estatistica chutes] [--time "Time"]` —
+   escada de probabilidade acumulada, frequência observada E modelo Poisson
+   lado a lado, faixa de confiança, odd justa por linha. Ordena por
+   vantagem sobre a casa quando há odd de mercado pra comparar (ainda não
+   automatizado — ver seção "Ficha de jogador" abaixo), por probabilidade
+   observada quando não há. No processo, achado e corrigido um bug real de
+   identidade (nomes repetidos misturando jogadores diferentes) — ver a
+   mesma seção.
 
 2. **Coleta de odds** — sem isso não existe medição de vantagem real. The Odds
    API (500 créditos/mês grátis, sem cartão; custo = mercados × regiões,
@@ -1282,6 +1288,54 @@ ataque/defesa) da que o resto do projeto usa — **deixado de fora por ora**,
   bet365 só posta esse prop bem perto do apito. Validar contra jogo real
   na próxima vez que `varredura_auto.py` rodar perto o suficiente de um
   jogo que tenha esse mercado.
+
+## Ficha de jogador + bug real de identidade corrigido (10/08/2026)
+
+Item 1 de "O que falta construir" ("escada de probabilidade acumulada,
+frequência observada E modelo Poisson lado a lado, faixa de confiança,
+odd justa por linha, ordenar por vantagem sobre a casa") implementado em
+`analise.py`: `python analise.py ficha "Jogador" [--estatistica chutes]
+[--time "Time"]`. Generalizado pra qualquer estatística contável de
+`jogador_jogo.csv` (`chutes`, `chutes_no_gol`, `faltas`, `desarmes`,
+`impedimentos`, `gols`, `assistencias` — ver `ESTATISTICAS_JOGADOR`), não
+só chutes. Usa histórico completo do jogador (diferente do `chutes()` já
+existente, que só olha os últimos N jogos — mantidos os dois, propósitos
+diferentes: forma recente vs. baseline completo). Se receber
+`odds_mercado` (dict linha→odd), calcula vantagem sobre a casa e ordena
+por ela; sem isso (uso local, sem odd ao vivo), ordena por probabilidade
+observada e deixa isso explícito.
+
+**Não implementado**: cruzar automaticamente com odd ao vivo de prop de
+jogador. A Odds-API tem o mercado "Player Shots" (citado no header de
+`odds_api.py` desde 08/08, nunca virou função) mas não testamos contra
+payload real ainda — implementar isso sem ver a resposta de verdade da
+API arrisca parsing errado e silencioso, o mesmo erro que o projeto já
+evitou em outros lugares (ver bug do escanteio 1T combinado misturando
+períodos, 08/08). Fica como próximo passo natural quando alguém puder
+testar contra um jogo perto do apito.
+
+**Bug real achado testando (não anedota, achado de verdade)**: nomes/
+apelidos comuns no futebol brasileiro (ex: "Vitinho", "Pedro Henrique")
+batem com **vários jogadores DIFERENTES** — pessoas diferentes, times
+diferentes, `jogador_id` diferente, mesmo string em `jogador`.
+`chutes()` (já existente antes de hoje) e a primeira versão de
+`ficha_jogador()` agrupavam só pela string `jogador`, o que **misturava
+estatística de pessoas diferentes numa única série** — testado com
+"Vitinho": 11 jogadores distintos (982405 Internacional, 1066721
+Fortaleza/Tijuana/San Luis, 914477 Botafogo, 242054 Corinthians/
+Flamengo, entre outros) todos contados juntos. Isso invalidava qualquer
+probabilidade calculada em cima — não é um problema teórico, é um bug que
+teria dado número errado pra decisão real.
+
+**Corrigido**: `_resolver_jogador()` (novo, usado por `chutes()` e
+`ficha_jogador()`) agora resolve por `jogador_id` único, não só pela
+string do nome. Nome ambíguo (mais de um `jogador_id` batendo) sai com a
+lista de candidatos (time mais recente + contagem de jogos) em vez de
+escolher silenciosamente ou misturar — mesma filosofia de "nunca
+esconder incerteza" do resto do projeto. Adicionado `--time` em `chutes`/
+`ficha` pra desambiguar (ex: `--time "Internacional"`). Testado contra os
+dois casos reais (Vitinho, Pedro Henrique) — lista corretamente os
+candidatos e resolve certo com `--time`.
 
 ## Como usar o Claude Code neste projeto
 

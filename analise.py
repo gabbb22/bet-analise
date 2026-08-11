@@ -3,6 +3,7 @@ Consultas prontas em cima dos CSVs gerados pelo scraper.
 
 Uso:
     python analise.py chutes "Pedro"              # ultimos 10 jogos do jogador
+    python analise.py ficha "Pedro" --estatistica chutes  # escada de prob. acumulada, historico completo
     python analise.py escanteios --periodo 1ST    # escanteios por time, 1o tempo
     python analise.py arbitros --min-jogos 8      # media de cartoes por arbitro
     python analise.py cartoes "Nome do Arbitro"   # detalhe de um arbitro
@@ -12,6 +13,7 @@ Uso:
 """
 
 import argparse
+import math
 import sys
 
 import pandas as pd
@@ -79,22 +81,40 @@ def partidas():
     return p
 
 
-def chutes(nome, n=10):
+def _resolver_jogador(jg, nome, time=None):
+    """Resolve `nome` (substring, sem diferenciar maiusculas) pra um
+    jogador_id UNICO. Achado em 10/08/2026 testando ficha_jogador(): nomes
+    comuns/apelidos (ex: "Vitinho") batem com varios JOGADORES DIFERENTES
+    (jogador_id diferente, times diferentes) que so compartilham o mesmo
+    nome -- agrupar so pela string 'jogador' (como o codigo fazia antes)
+    mistura pessoas diferentes numa unica serie, o que invalida qualquer
+    frequencia/probabilidade calculada em cima disso. Sai com a lista de
+    candidatos (jogador_id + time mais recente + jogos) se for ambiguo, em
+    vez de silenciosamente escolher um.
+    """
+    cand = jg[jg["jogador"].str.contains(nome, case=False, na=False)]
+    if time:
+        cand = cand[cand["time"].str.contains(time, case=False, na=False)]
+    if cand.empty:
+        extra = f" no time '{time}'" if time else ""
+        sys.exit(f"Nenhum jogador encontrado com '{nome}'{extra}.")
+    ids = cand["jogador_id"].unique()
+    if len(ids) > 1:
+        resumo = cand.groupby(["jogador_id", "jogador"]).agg(
+            time_mais_recente=("time", "last"), jogos=("jogador_id", "count"),
+        ).reset_index().sort_values("jogos", ascending=False)
+        print(f"Varios jogadores DIFERENTES batem com '{nome}' (nomes iguais, pessoas diferentes):")
+        print(resumo.to_string(index=False))
+        sys.exit("\nSeja mais especifico (--time \"Nome do Time\") pra resolver pra um so.")
+    return cand[cand["jogador_id"] == ids[0]]
+
+
+def chutes(nome, n=10, time=None):
     """Chutes do jogador nos ultimos N jogos, com taxa por 90 minutos."""
     jg = carregar("jogador_jogo.csv")
     p = partidas()[["jogo_id", "data", "rodada", "mandante", "visitante"]]
 
-    df = jg[jg["jogador"].str.contains(nome, case=False, na=False)]
-    if df.empty:
-        sys.exit(f"Nenhum jogador encontrado com '{nome}'.")
-
-    nomes = df["jogador"].unique()
-    if len(nomes) > 1:
-        print("Varios jogadores batem com esse nome:")
-        for x in nomes:
-            print("  -", x)
-        print("Seja mais especifico.\n")
-
+    df = _resolver_jogador(jg, nome, time)
     df = df.merge(p, on="jogo_id").sort_values("data", ascending=False).head(n)
     df["adversario"] = df.apply(
         lambda r: r["visitante"] if r["lado"] == "mandante" else r["mandante"], axis=1
@@ -126,6 +146,106 @@ def chutes(nome, n=10):
     if len(casa) and len(fora):
         print(f"\nEm casa: {casa.mean():.2f} chutes/jogo ({len(casa)} jogos)")
         print(f"Fora:    {fora.mean():.2f} chutes/jogo ({len(fora)} jogos)")
+
+
+ESTATISTICAS_JOGADOR = {
+    "chutes": "chutes_total",
+    "chutes_no_gol": "chutes_no_gol",
+    "faltas": "faltas_cometidas",
+    "desarmes": "desarmes",
+    "impedimentos": "impedimentos",
+    "gols": "gols",
+    "assistencias": "assistencias",
+}
+
+
+def _poisson_sf(k, lam):
+    """P(X > k) sob Poisson(lam), k inteiro -- sem depender de scipy (nao
+    e dependencia do projeto, ver requirements.txt)."""
+    if lam <= 0:
+        return 0.0
+    termo = math.exp(-lam)
+    cdf = termo
+    for i in range(1, k + 1):
+        termo *= lam / i
+        cdf += termo
+    return max(0.0, 1 - cdf)
+
+
+def ficha_jogador(nome, estatistica="chutes", time=None, odds_mercado=None):
+    """Escada de probabilidade acumulada (mais de 0.5, 1.5, 2.5...) pra um
+    jogador, historico completo (nao so ultimos N jogos como chutes()) --
+    ver CONTEXTO.md, "O que falta construir" item 1.
+
+    Mostra frequencia OBSERVADA e probabilidade via Poisson(media do
+    jogador) lado a lado -- concordancia entre as duas e um sinal de que a
+    taxa e razoavelmente estavel; divergencia grande sugere que o papel do
+    jogador mudou no meio da amostra (Poisson assume taxa constante).
+
+    odds_mercado: dict opcional {linha: odd_casa} -- se passado, calcula
+    vantagem sobre a casa e ordena por ela (maior primeiro), como pede o
+    item 1 do roadmap. Sem isso (uso local, sem puxar odd ao vivo), ordena
+    por probabilidade observada e deixa isso explicito -- nao existe ainda
+    integracao de odds pra prop de jogador nesse projeto (so time_alvo).
+    """
+    col = ESTATISTICAS_JOGADOR.get(estatistica)
+    if col is None:
+        sys.exit(f"estatistica '{estatistica}' desconhecida -- opcoes: {list(ESTATISTICAS_JOGADOR)}")
+
+    jj = carregar("jogador_jogo.csv")
+    df = _resolver_jogador(jj, nome, time)
+    nome_exato = df["jogador"].iloc[0]
+    s = pd.to_numeric(df[col], errors="coerce").dropna()
+    n = len(s)
+    if n < 10:
+        print(f"Amostra insuficiente pra '{nome_exato}' em {col}: n={n} (minimo 10).")
+        return
+
+    media = s.mean()
+    linha_max = min(9, int(s.quantile(0.99)) + 2)
+    linhas = [i + 0.5 for i in range(linha_max)]
+
+    print(f"=== FICHA DE JOGADOR: {nome_exato} -- {col} (n={n} jogos, media={media:.2f}/jogo) ===\n")
+
+    calc = []
+    for linha in linhas:
+        k = int((s > linha).sum())
+        p_emp = k / n
+        se = (p_emp * (1 - p_emp) / n) ** 0.5 if 0 < p_emp < 1 else 0.0
+        ci_lo, ci_hi = max(0.0, p_emp - 1.96 * se), min(1.0, p_emp + 1.96 * se)
+        p_poisson = _poisson_sf(int(linha), media)
+        item = {
+            "linha": linha, "p_emp": p_emp, "ci_lo": ci_lo, "ci_hi": ci_hi,
+            "p_poisson": p_poisson,
+            "fair_emp": (1 / p_emp) if p_emp > 0 else float("inf"),
+            "fair_poisson": (1 / p_poisson) if p_poisson > 0 else float("inf"),
+        }
+        if odds_mercado and linha in odds_mercado:
+            odd = odds_mercado[linha]
+            item["odd_casa"] = odd
+            item["vantagem_pp"] = (p_emp - 1 / odd) * 100
+        calc.append(item)
+
+    tem_mercado = any("odd_casa" in c for c in calc)
+    if tem_mercado:
+        calc.sort(key=lambda c: c.get("vantagem_pp", float("-inf")), reverse=True)
+        print("(ordenado por vantagem sobre a casa)\n")
+    else:
+        calc.sort(key=lambda c: c["p_emp"], reverse=True)
+        print("(sem odd de mercado pra comparar -- ordenado por probabilidade observada)\n")
+
+    for c in calc:
+        linha_txt = (f"  mais de {c['linha']}: emp={c['p_emp']*100:5.1f}% "
+                     f"[IC95% {c['ci_lo']*100:4.1f}-{c['ci_hi']*100:4.1f}%] fair={c['fair_emp']:.2f}  |  "
+                     f"poisson={c['p_poisson']*100:5.1f}% fair={c['fair_poisson']:.2f}")
+        if "odd_casa" in c:
+            linha_txt += f"  |  odd_casa={c['odd_casa']:.2f} vantagem={c['vantagem_pp']:+.1f}pp"
+        print(linha_txt)
+
+    print("\nAVISO: Poisson assume eventos independentes e taxa constante -- divergencia grande entre "
+          "emp e poisson sugere que a taxa do jogador nao e estavel na amostra (mudanca de time, "
+          "posicao, minutagem). Amostra pequena por linha (extremos da escada) tem IC largo -- "
+          "olhar o intervalo, nao so o ponto central. Nunca rotular nada como seguro.")
 
 
 def escanteios(periodo="1ST"):
@@ -540,16 +660,25 @@ def saldo():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("comando",
-                     choices=["chutes", "escanteios", "arbitros", "cartoes", "momento", "confronto", "saldo"])
+                     choices=["chutes", "ficha", "escanteios", "arbitros", "cartoes", "momento", "confronto", "saldo"])
     ap.add_argument("alvo", nargs="?", default="")
     ap.add_argument("alvo2", nargs="?", default="", help="segundo time, so pro comando 'confronto'")
     ap.add_argument("--n", type=int, default=None)
     ap.add_argument("--periodo", default="1ST", choices=["ALL", "1ST", "2ND"])
     ap.add_argument("--min-jogos", type=int, default=8)
+    ap.add_argument("--estatistica", default="chutes", choices=list(ESTATISTICAS_JOGADOR),
+                     help="so pro comando 'ficha'")
+    ap.add_argument("--time", default=None,
+                     help="filtra por time -- desambigua jogador com nome/apelido repetido "
+                          "(ex: varios 'Vitinho' diferentes). So pros comandos 'chutes'/'ficha'")
     a = ap.parse_args()
 
     if a.comando == "chutes":
-        chutes(a.alvo, a.n or 10)
+        chutes(a.alvo, a.n or 10, a.time)
+    elif a.comando == "ficha":
+        if not a.alvo:
+            sys.exit("Uso: python analise.py ficha \"Nome do Jogador\" [--estatistica chutes] [--time \"Time\"]")
+        ficha_jogador(a.alvo, a.estatistica, a.time)
     elif a.comando == "escanteios":
         escanteios(a.periodo)
     elif a.comando == "arbitros":
