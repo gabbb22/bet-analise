@@ -846,9 +846,10 @@ que a varredura prioriza.
 3. ~~Cobrir gols e defesas de goleiro no backtest~~ — **defesas de goleiro
    implementado em 10/08/2026** (m=35, 11,3% de redução de MSE no fold3),
    ver seção "Defesas de goleiro no backtest + varredura_auto" abaixo.
-   **Gols continua bloqueado** — não tem série pronta em `time_jogo.csv`
-   (só placar em `partidas.csv`) e pede modelagem diferente (tipo Poisson
-   de ataque/defesa), decisão grande demais pra tomar sem o Gabriel.
+   **Gols implementado em 11-12/08/2026** — modelo Poisson de ataque/
+   defesa por MLE (`modelo_gols.py`), validado só pra gols POR TIME (não
+   o total combinado do jogo, que nunca bateu a baseline), ver seção
+   "Modelo de gols" abaixo.
 4. Só reativar `stake_unidades > 0` depois de validar o shrinkage com uma
    nova rodada de backtest.
 
@@ -1455,6 +1456,76 @@ de propósito — isso não mudou. `backtest.py` (que calibrou os valores de
 só a série bruta do time (k, n) que entra no shrink() ficou mais precisa.
 Se algum dia isso virar problema (population mix também precisar ser
 por-campeonato), é uma decisão separada, maior, não incluída aqui.
+
+## Modelo de gols (11-12/08/2026)
+
+Item 3 do roadmap ficou bloqueado desde o início: gols não tem série
+pronta em `time_jogo.csv` como escanteio/cartão/chutes, só o placar em
+`partidas.csv`. É um problema estruturalmente diferente do resto do
+projeto — o gol esperado de um jogo depende do ataque de UM time E da
+defesa do OUTRO ao mesmo tempo, então os times precisam ser ajustados em
+conjunto (por máxima verossimilhança), não isoladamente por frequência
+histórica.
+
+**Escolha do Gabriel**: modelo Poisson de ataque/defesa ajustado por MLE
+(mesmo paradigma do Dixon-Coles), em vez de uma versão simplificada por
+razão de médias — mais rigoroso, custou uma dependência nova (`scipy`).
+
+**Modelo** (`modelo_gols.py`), por competição, nunca misturando (mesma
+disciplina do fix de mistura de campeonato):
+`λ_mandante = exp(ataque[mandante] + defesa[visitante] + home)`,
+`λ_visitante = exp(ataque[visitante] + defesa[mandante])`. Ponderado por
+decaimento exponencial no tempo (jogo recente pesa mais, parte do método
+Dixon-Coles original). **Não implementado**: a correção de correlação em
+placares baixos (o "ρ" que dá nome ao Dixon-Coles completo) — só entra se
+o backtest mostrar viés específico em 0x0/1x0/0x1/1x1.
+
+**Checagem de sanidade** (Brasileirão): Flamengo/Palmeiras/Botafogo no
+topo do ataque com defesa forte (negativa), Sport/Chapecoense/América-MG
+no fundo da defesa — bate exatamente com a realidade do futebol
+brasileiro, sem ajuste manual nenhum. Vantagem de mando +0,32 em log
+(≈38% mais gols em casa), dentro da faixa esperada pela literatura.
+
+**Validação — resultado real, não escondido**: a primeira versão (sem
+shrinkage nos parâmetros) **não bateu a baseline ingênua** (média da liga
+sem ajuste por time) em nenhum teste — MSE piorou entre -1% e -5%.
+Diagnóstico: 60 parâmetros ajustados em 1.301 jogos de treino, mesmo
+problema de regressão à média que já apareceu em todo canto do projeto
+(shrinkage de escanteio/cartão/goleiro), só que aqui dentro de um MLE em
+vez de uma razão k/n direta. **Corrigido com penalidade L2** (`lambda_reg`,
+encolhe ataque/defesa em direção a 0) — mas mesmo com a grade de 0 a 300
+testada, o **total combinado do jogo nunca superou a baseline** (melhor
+caso: empate, ~0,0%). Trocando a métrica pra **gols por time** (mandante
+e visitante avaliados separados, não a soma): aí sim bateu, de forma
+consistente — **+2,6% de redução de MSE no Brasileirão** (`lambda_reg≈10`)
+e **+0,4% na Liga Argentina** (`lambda_reg≈20-40`), positivo em toda a
+grade testada nas duas ligas. `LAMBDA_REG_PADRAO=20` fixado como
+meio-termo entre as duas — não calibrado por competição individualmente
+ainda (mesma simplificação inicial que `M_SHRINKAGE` teve antes de virar
+tabela por mercado).
+
+**Leitura honesta**: ganho real mas modesto, mesmo padrão do shrinkage
+geral (8,5%) — não é solução completa, é uma correção real numa fatia do
+problema. E só vale pra gols **por time**; o total combinado do jogo
+continua sem edge demonstrado, não usar pra decidir bilhete.
+
+**Integração**:
+- `odds_api.py`: `gols_totais()` (mercado "Totals", total do jogo — escada
+  completa, não confundir com por-time, **bug real cometido e corrigido
+  na hora**: a primeira versão de `varredura_auto.py` comparou a previsão
+  de UM time contra a odd do TOTAL combinado, gerando gaps absurdos de até
+  -50pp — pego no próprio teste antes de documentar, nunca chegou a ser
+  commitado assim) e `gols_time()` (mercados "Team Total Goals Home/Away",
+  por time — nem sempre disponível, testado e confirmado ausente em pelo
+  menos 1 jogo real, tratado como opcional, não erro), `ambos_marcam()`
+  ("Both Teams To Score").
+- `varredura_auto.py`: nova seção "GOLS", com aviso explícito de que a
+  probabilidade vem de modelo (sem erro padrão formal calculado ainda,
+  diferente de todo outro mercado do relatório) e cita os números reais do
+  backtest. Testado contra 2 jogos reais (Fluminense x Palmeiras — mercado
+  por time indisponível, tratado sem quebrar; River Plate x Argentinos
+  Juniors — mercado disponível, gaps pequenos e plausíveis, +8,0pp no
+  máximo).
 
 ## Como usar o Claude Code neste projeto
 

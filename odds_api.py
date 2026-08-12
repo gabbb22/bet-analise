@@ -186,6 +186,42 @@ def _primeira_linha(mercados, nome_mercado):
     return linhas[0] if linhas else None
 
 
+def gols_totais(mercados):
+    """[(linha, odd_mais, odd_menos), ...] -- escada COMPLETA de linhas do
+    mercado direto 'Totals' (gols totais do JOGO INTEIRO, os dois times
+    somados). Diferente de escanteio/cartao/goleiro (que so tem 1 linha
+    por jogo nessa API), gols vem com escada real (0.5, 1.5, 2.5... e ate
+    linhas fracionadas tipo 1.25, 1.75) -- por isso retorna a lista
+    inteira, nao so a primeira via _primeira_linha(). CUIDADO: isso e o
+    total dos DOIS times -- nunca comparar contra a previsao de UM time
+    so (bug real cometido e corrigido em 11/08/2026, ver gols_time())."""
+    linhas = mercados.get("Totals", {}).get("odds", [])
+    return [(o.get("hdp"), o.get("over"), o.get("under")) for o in linhas]
+
+
+def gols_time(mercados):
+    """{'mandante': [(linha, odd_mais, odd_menos), ...], 'visitante': [...]} --
+    escada de gols POR TIME (mercados 'Team Total Goals Home'/'Away'),
+    pra comparar contra previsao de um time so -- diferente de
+    gols_totais() (jogo inteiro, os dois times). Nem sempre disponivel
+    (retornou vazio em pelo menos 1 jogo real testado -- parece nao ser
+    postado tao cedo quanto o 'Totals' combinado)."""
+    r = {}
+    home = mercados.get("Team Total Goals Home", {}).get("odds", [])
+    away = mercados.get("Team Total Goals Away", {}).get("odds", [])
+    if home:
+        r["mandante"] = [(o.get("hdp"), o.get("over"), o.get("under")) for o in home]
+    if away:
+        r["visitante"] = [(o.get("hdp"), o.get("over"), o.get("under")) for o in away]
+    return r
+
+
+def ambos_marcam(mercados):
+    """(odd_sim, odd_nao) -- mercado direto 'Both Teams To Score'."""
+    o = _primeira_linha(mercados, "Both Teams To Score")
+    return (o.get("yes"), o.get("no")) if o else None
+
+
 def escanteios_time(mercados):
     """{'mandante': (linha, odd_mais, odd_menos), 'visitante': (...)} --
     mercado direto Team Corners Home/Away, so existe pro jogo inteiro

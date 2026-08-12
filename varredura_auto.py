@@ -39,9 +39,11 @@ import pandas as pd
 
 from odds_api import (buscar_evento, odds_evento, escanteios_time, escanteios_1t_combinado,
                        cartoes_combinado, cartoes_time_estimado, defesas_goleiro,
+                       gols_time, ambos_marcam,
                        _jogador_time_lookup, _normalizar)
 from scraper import buscar_evento_futuro, desfalques, COMPETICOES
-from varredura import avaliar_2way, p0_populacao
+from varredura import avaliar_2way, p0_populacao, devig_2way
+from modelo_gols import ajustar_modelo, prever_jogo, prob_time, prob_ambos_marcam
 
 P = pd.read_csv("data/partidas.csv")
 TJ = pd.read_csv("data/time_jogo.csv")
@@ -187,6 +189,53 @@ def main():
             p0_l, _ = p0_populacao(TJ, P, "Goalkeeper saves", "ALL", linha)
             avaliar_2way(f"{gk} ({times_jogo[lado_gk]})-GOLEIRO", s, linha, float(o_mais), float(o_menos),
                          n_linhas_escada=len(linhas), estatistica="Goalkeeper saves", periodo="ALL", p0_mais=p0_l)
+
+    print("\n========== GOLS (mercado direto 'Totals', modelo Poisson ataque/defesa por MLE) ==========")
+    print("  AVISO: probabilidade vem de MODELO (nao de frequencia empirica) -- sem erro padrao formal "
+          "calculado ainda, diferente de todo outro mercado desse relatorio. Validado em backtest so pra "
+          "GOLS POR TIME (mandante/visitante separado, nao a soma) -- +2,6% Brasileirao, +0,4% Liga "
+          "Argentina de reducao de erro sobre a media da liga sem ajuste por time. Gap grande e sinal, "
+          "nao certeza estatistica -- ver CONTEXTO.md, secao 'Modelo de gols'.")
+    try:
+        modelo_gols = ajustar_modelo(campeonato)
+        lam_m, lam_v = prever_jogo(modelo_gols, args.mandante, args.visitante)
+    except ValueError as e:
+        lam_m = lam_v = None
+        print(f"  nao foi possivel ajustar o modelo: {e}")
+    if lam_m is None and lam_v is None:
+        pass
+    elif lam_m is None:
+        print(f"  {args.mandante} ou {args.visitante} sem jogo suficiente em '{campeonato}' pro modelo")
+    else:
+        print(f"  gols esperados: {args.mandante}={lam_m:.2f}  {args.visitante}={lam_v:.2f}  "
+              f"total={lam_m + lam_v:.2f}")
+        por_time = gols_time(mercados)
+        for lado, lam_time, nome_time in [("mandante", lam_m, args.mandante), ("visitante", lam_v, args.visitante)]:
+            ladder = por_time.get(lado, [])
+            if not ladder:
+                print(f"  [{lado}] {nome_time}: mercado 'Team Total Goals' nao disponivel pra esse jogo ainda")
+                continue
+            for linha, o_mais, o_menos in ladder:
+                if o_mais is None or o_menos is None or linha is None:
+                    continue
+                p_modelo = prob_time(lam_time, linha)
+                fair, _ = devig_2way(float(o_mais), float(o_menos))
+                gap = (p_modelo - fair[0]) * 100
+                marca = " <---" if abs(gap) >= 6 else ""
+                print(f"  [{lado}] {nome_time} >{linha}: modelo={p_modelo*100:5.1f}% fair={fair[0]*100:5.1f}% "
+                      f"gap={gap:+5.1f}pp odd={o_mais}{marca}")
+        btts = ambos_marcam(mercados)
+        if btts and btts[0] and btts[1]:
+            odd_sim, odd_nao = btts
+            fair_btts, _ = devig_2way(float(odd_sim), float(odd_nao))
+            p_btts = prob_ambos_marcam(lam_m, lam_v)
+            gap_btts = (p_btts - fair_btts[0]) * 100
+            marca = " <---" if abs(gap_btts) >= 6 else ""
+            print(f"  Ambos marcam: modelo={p_btts*100:.1f}% fair={fair_btts[0]*100:.1f}% "
+                  f"gap={gap_btts:+.1f}pp odd={odd_sim}{marca} "
+                  f"(sem correcao Dixon-Coles de correlacao -- ver aviso em modelo_gols.py)")
+        else:
+            print("  mercado 'Both Teams To Score' nao disponivel")
 
     print("\n========== CHUTES POR TIME ==========")
     print("  NAO disponivel nessa API (so tem chutes por jogador) -- continua precisando de print manual.")
