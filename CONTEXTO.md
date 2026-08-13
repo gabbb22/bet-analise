@@ -1527,6 +1527,59 @@ continua sem edge demonstrado, não usar pra decidir bilhete.
   Juniors — mercado disponível, gaps pequenos e plausíveis, +8,0pp no
   máximo).
 
+## Varredura de bugs (12/08/2026)
+
+Gabriel pediu uma varredura geral pra achar bugs e deixar o fluxo mais
+limpo, com o objetivo de melhorar a taxa de acerto (12/19 = 63,2% depois
+do shrinkage, meta qualitativa de 75%). **Registro importante feito na
+hora**: limpar bug deixa o sistema correto, não necessariamente mais
+certeiro — os bugs achados aqui faziam o sistema mostrar um número errado
+com confiança, o que é diferente de aumentar a vantagem real sobre a casa.
+O que historicamente moveu taxa de acerto neste projeto foi calibração
+estatística (shrinkage, limiar de múltiplas comparações), não limpeza de
+código isolada. E 12/19 continua pequeno demais pra virar meta técnica —
+tratado como norte qualitativo, não número a perseguir.
+
+Achados 3 bugs reais, todos recorrência de um problema já corrigido em
+OUTRO lugar do código — a correção nunca foi replicada pra todo canto que
+tinha o mesmo padrão:
+
+1. **`analise.py::escanteios()`** misturava todos os campeonatos numa
+   média só — mesmo bug de `serie()`/`serie_combinada()` (corrigido em
+   `varredura_auto.py`, 11/08/2026), nunca propagado pra cá. Testado:
+   Palmeiras mostrava 3,07 escanteios 1T misturado, contra 3,16
+   (Brasileirão, n=174) / 2,46 (Libertadores, n=39) / 4,43 (Copa do
+   Brasil, n=7) separados — até 22% de diferença. **Corrigido**:
+   `--campeonato` agora obrigatório.
+2. **`analise.py::arbitros()`/`cartoes_arbitro()`** tinham o mesmo
+   problema — 103 dos 283 árbitros da base (36%) apitam mais de uma
+   competição rastreada, misturando ritmo de disciplina doméstico com
+   continental (CONMEBOL), a mesma regra que o próprio `CONTEXTO.md` já
+   documentava ("Armadilhas técnicas conhecidas") mas não estava aplicada
+   aqui. **Corrigido**: `--campeonato` agora obrigatório nos dois.
+3. **`odds_api.py::_jogador_time_lookup()`** tinha o mesmo defeito do "bug
+   do Vitinho" (achado e corrigido em `analise.py::_resolver_jogador()`,
+   10/08/2026) — mapeava nome de jogador pro time mais frequente no
+   histórico, não por `jogador_id`. Usado por `cartoes_time_via_jogadores()`
+   e pela seção de goleiro de `varredura_auto.py`. 602 nomes normalizados
+   (5,3% da base) correspondem a mais de uma pessoa real ("Vitinho" bate em
+   17 jogadores diferentes). **Corrigido com abordagem diferente da de
+   `analise.py`** (lá o usuário digita o nome e pode ser questionado com
+   `--time`; aqui o nome vem pronto do texto da odd ao vivo, sem chance de
+   perguntar) — `_time_do_jogador(nome, [mandante, visitante])` restringe
+   a busca aos dois times do jogo sendo avaliado: resolve se só um dos
+   dois bate no histórico daquele nome, retorna `None` (não adivinha) se
+   nenhum bate ou se os dois batem (dois jogadores reais com o mesmo
+   apelido, um em cada time do próprio jogo). Testado: nome ambíguo com
+   candidato nos dois times → `None` corretamente; nome ambíguo mas só um
+   time candidato tem histórico → resolve certo; caso normal (Fábio/
+   Fluminense) → sem regressão.
+
+**Não incluído nessa rodada** (fora de escopo, documentado em vez de
+ignorado silenciosamente): `p0_populacao()`/`backtest.py` continuam sem
+filtro de campeonato no cálculo da população de shrinkage — decisão já
+registrada como separada em 11/08/2026, não é bug novo.
+
 ## Como usar o Claude Code neste projeto
 
 Comece qualquer sessão pedindo que ele leia este arquivo. Ele contém as

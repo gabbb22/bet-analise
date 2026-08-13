@@ -4,9 +4,10 @@ Consultas prontas em cima dos CSVs gerados pelo scraper.
 Uso:
     python analise.py chutes "Pedro"              # ultimos 10 jogos do jogador
     python analise.py ficha "Pedro" --estatistica chutes  # escada de prob. acumulada, historico completo
-    python analise.py escanteios --periodo 1ST    # escanteios por time, 1o tempo
-    python analise.py arbitros --min-jogos 8      # media de cartoes por arbitro
-    python analise.py cartoes "Nome do Arbitro"   # detalhe de um arbitro
+    python analise.py escanteios --periodo 1ST --campeonato "Brasileirão"  # escanteios por time, 1o tempo
+    python analise.py arbitros --min-jogos 8 --campeonato "Brasileirão"   # media de cartoes por arbitro
+    python analise.py cartoes "Nome do Arbitro" --campeonato "Brasileirão"  # detalhe de um arbitro
+    # --campeonato e obrigatorio nos 3 comandos acima -- nunca misturar campeonato numa media (ver CONTEXTO.md)
     python analise.py momento "Atletico Mineiro"  # ultimos 5 jogos, qualquer campeonato
     python analise.py confronto "Time A" "Time B" # ultimos 5 confrontos diretos entre os dois
     python analise.py saldo                       # resultado do log_apostas.csv
@@ -248,10 +249,27 @@ def ficha_jogador(nome, estatistica="chutes", time=None, odds_mercado=None):
           "olhar o intervalo, nao so o ponto central. Nunca rotular nada como seguro.")
 
 
-def escanteios(periodo="1ST"):
-    """Escanteios por time no periodo escolhido (ALL, 1ST, 2ND)."""
+def _validar_campeonato(p, campeonato):
+    """Campeonato e OBRIGATORIO em qualquer agregacao por time -- misturar
+    campeonatos diferentes numa media so foi um bug real (achado em
+    escanteios()/arbitros() na varredura de 12/08/2026, mesma causa do fix
+    de serie()/serie_combinada() em varredura_auto.py, 11/08/2026): times
+    que jogam mais de uma competicao ao mesmo tempo tinham a media diluida
+    entre ritmos diferentes (ex: Palmeiras 3.07 misturado vs 3.16
+    Brasileirao / 2.46 Libertadores -- 22% de diferenca)."""
+    validos = sorted(p["campeonato"].dropna().unique())
+    if campeonato not in validos:
+        sys.exit(f"--campeonato obrigatorio e deve ser um destes: {validos}")
+    return campeonato
+
+
+def escanteios(periodo="1ST", campeonato=None):
+    """Escanteios por time no periodo escolhido (ALL, 1ST, 2ND), dentro de
+    UM campeonato (obrigatorio -- ver _validar_campeonato)."""
     tj = carregar("time_jogo.csv")
-    p = partidas()[["jogo_id", "mandante", "visitante"]]
+    p = partidas()
+    campeonato = _validar_campeonato(p, campeonato)
+    p = p[p["campeonato"] == campeonato][["jogo_id", "mandante", "visitante"]]
 
     df = tj[(tj["periodo"] == periodo) &
             (tj["estatistica"].str.contains("Corner", case=False, na=False))]
@@ -260,7 +278,7 @@ def escanteios(periodo="1ST"):
                  "Confira se o scraper coletou os periodos.")
 
     df = df.rename(columns={"mandante": "qtd_casa", "visitante": "qtd_fora"})
-    df = df.merge(p, on="jogo_id")
+    df = df.merge(p, on="jogo_id")  # merge com inner join -- ja restringe ao campeonato escolhido
 
     a = df[["mandante", "qtd_casa"]].rename(columns={"mandante": "time", "qtd_casa": "qtd"})
     b = df[["visitante", "qtd_fora"]].rename(columns={"visitante": "time", "qtd_fora": "qtd"})
@@ -269,14 +287,20 @@ def escanteios(periodo="1ST"):
 
     r = todos.groupby("time")["qtd"].agg(jogos="count", total="sum", media="mean")
     r["media"] = r["media"].round(2)
-    print(f"Escanteios no periodo {periodo}:\n")
+    print(f"Escanteios no periodo {periodo}, campeonato={campeonato}:\n")
     print(r.sort_values("media", ascending=False).to_string())
 
 
-def arbitros(min_jogos=8):
-    """Media de cartoes por jogo de cada arbitro."""
+def arbitros(min_jogos=8, campeonato=None):
+    """Media de cartoes por jogo de cada arbitro, dentro de UM campeonato
+    (obrigatorio -- ver _validar_campeonato). 103 dos 283 arbitros da base
+    (36%) apitam mais de uma competicao rastreada -- misturar inflava/
+    diluia a media com o ritmo de disciplina de outra competicao (achado
+    na varredura de 12/08/2026)."""
     ev = carregar("eventos.csv")
     p = partidas()
+    campeonato = _validar_campeonato(p, campeonato)
+    p = p[p["campeonato"] == campeonato]
 
     cartoes = ev[ev["tipo"] == "card"]
     # cartao de comissao tecnica fica de fora por padrao
@@ -300,7 +324,7 @@ def arbitros(min_jogos=8):
     r["mediana"] = df.groupby("arbitro")["yellow"].median()
     r = r[r["jogos"] >= min_jogos].sort_values("amarelos_por_jogo", ascending=False)
 
-    print(f"Arbitros com pelo menos {min_jogos} jogos:\n")
+    print(f"Arbitros com pelo menos {min_jogos} jogos, campeonato={campeonato}:\n")
     print(r.to_string())
     print("\nAtencao: com menos de ~25 jogos a media e instavel. "
           "Compare com a mediana antes de confiar.")
@@ -310,14 +334,17 @@ def arbitros(min_jogos=8):
         print(f"\n{sem_arbitro} jogo(s) sem arbitro registrado, fora da conta.")
 
 
-def cartoes_arbitro(nome):
-    """Jogo a jogo de um arbitro especifico."""
+def cartoes_arbitro(nome, campeonato=None):
+    """Jogo a jogo de um arbitro especifico, dentro de UM campeonato
+    (obrigatorio -- ver _validar_campeonato e arbitros())."""
     ev = carregar("eventos.csv")
     p = partidas()
+    campeonato = _validar_campeonato(p, campeonato)
+    p = p[p["campeonato"] == campeonato]
 
     alvo = p[p["arbitro"].astype(str).str.contains(nome, case=False, na=False)]
     if alvo.empty:
-        sys.exit(f"Nenhum arbitro com '{nome}'.")
+        sys.exit(f"Nenhum arbitro com '{nome}' em '{campeonato}'.")
 
     cartoes = ev[(ev["tipo"] == "card") &
                  (~ev["de_banco"].fillna(False).astype(bool))]
@@ -671,6 +698,10 @@ if __name__ == "__main__":
     ap.add_argument("--time", default=None,
                      help="filtra por time -- desambigua jogador com nome/apelido repetido "
                           "(ex: varios 'Vitinho' diferentes). So pros comandos 'chutes'/'ficha'")
+    ap.add_argument("--campeonato", default=None,
+                     help="OBRIGATORIO pros comandos 'escanteios'/'arbitros'/'cartoes' -- nome exato "
+                          "como aparece em partidas.csv (ex: \"Brasileirão\"). Nunca misturar campeonato "
+                          "numa media (achado real, ver CONTEXTO.md)")
     a = ap.parse_args()
 
     if a.comando == "chutes":
@@ -680,11 +711,13 @@ if __name__ == "__main__":
             sys.exit("Uso: python analise.py ficha \"Nome do Jogador\" [--estatistica chutes] [--time \"Time\"]")
         ficha_jogador(a.alvo, a.estatistica, a.time)
     elif a.comando == "escanteios":
-        escanteios(a.periodo)
+        escanteios(a.periodo, a.campeonato)
     elif a.comando == "arbitros":
-        arbitros(a.min_jogos)
+        arbitros(a.min_jogos, a.campeonato)
     elif a.comando == "cartoes":
-        cartoes_arbitro(a.alvo)
+        if not a.alvo:
+            sys.exit("Uso: python analise.py cartoes \"Nome do Arbitro\" --campeonato \"Nome\"")
+        cartoes_arbitro(a.alvo, a.campeonato)
     elif a.comando == "momento":
         momento(a.alvo, a.n or 5)
     elif a.comando == "confronto":

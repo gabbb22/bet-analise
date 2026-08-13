@@ -273,18 +273,45 @@ def _normalizar(txt):
 
 
 def _jogador_time_lookup():
-    """nome_jogador_normalizado -> time (o mais frequente no historico) --
-    usado pra tentar mapear jogador da Odds-API pro time, ja que a API nao
-    separa 'Player to be Booked' por time explicitamente."""
+    """nome_jogador_normalizado -> {time: jogos} -- TODOS os times onde
+    esse nome apareceu no historico, nao so o mais frequente.
+
+    Corrigido em 12/08/2026 (varredura de bugs): a versao anterior
+    escolhia sempre o time com mais jogos pra aquele nome, o mesmo bug de
+    identidade ja achado e corrigido em analise.py ("bug do Vitinho",
+    10/08/2026) -- 602 nomes normalizados (5,3% da base) correspondem a
+    mais de um jogador_id distinto ("Vitinho" bate em 17 pessoas
+    diferentes, "Juninho" em 13, "Pedro Henrique" em 12). Sem o
+    jogador_id da Odds-API pra desambiguar direto (o mercado so devolve o
+    nome em texto), a escolha por "time mais frequente" arriscava atribuir
+    silenciosamente o jogador errado sempre que o time errado coincidisse
+    com um dos dois times do jogo sendo avaliado. Uso correto agora e via
+    _time_do_jogador(), que restringe aos dois times do jogo em questao em
+    vez de adivinhar globalmente."""
     global _CACHE_JOGADOR_TIME
     if _CACHE_JOGADOR_TIME is not None:
         return _CACHE_JOGADOR_TIME
     jj = pd.read_csv(os.path.join(_DIR, "data", "jogador_jogo.csv"), low_memory=False)
     jj["jogador_norm"] = jj["jogador"].map(_normalizar)
     contagem = jj.groupby(["jogador_norm", "time"]).size().reset_index(name="n")
-    idx = contagem.groupby("jogador_norm")["n"].idxmax()
-    _CACHE_JOGADOR_TIME = dict(zip(contagem.loc[idx, "jogador_norm"], contagem.loc[idx, "time"]))
+    _CACHE_JOGADOR_TIME = {
+        nome: dict(zip(grupo["time"], grupo["n"]))
+        for nome, grupo in contagem.groupby("jogador_norm")
+    }
     return _CACHE_JOGADOR_TIME
+
+
+def _time_do_jogador(nome_norm, times_candidatos):
+    """Resolve nome_norm (ja normalizado) pro time, restrito aos times
+    candidatos do jogo sendo avaliado -- evita adivinhar entre jogadores
+    diferentes que compartilham nome/apelido (ver _jogador_time_lookup()).
+    Retorna o time se exatamente UM dos candidatos aparece no historico
+    desse nome; None se nenhum aparece ou se mais de um aparece (ambiguo
+    mesmo restrito aos dois times do jogo -- ex: dois jogadores diferentes
+    chamados 'Vitinho', um em cada um dos dois times)."""
+    hist = set(_jogador_time_lookup().get(nome_norm, {}))
+    bateram = [t for t in times_candidatos if t in hist]
+    return bateram[0] if len(bateram) == 1 else None
 
 
 def cartoes_time_via_jogadores(mercados, time_mandante, time_visitante):
@@ -299,23 +326,15 @@ def cartoes_time_via_jogadores(mercados, time_mandante, time_visitante):
     precisa converter (ex: via Poisson) pra comparar com uma linha.
     n baixo (poucos jogadores mapeados) = pouca confianca no numero.
     """
-    lookup = _jogador_time_lookup()
     linhas = mercados.get("Player to be Booked", {}).get("odds", [])
     soma = {"mandante": 0.0, "visitante": 0.0}
     n = {"mandante": 0, "visitante": 0}
-    alvo_mandante, alvo_visitante = _normalizar(time_mandante), _normalizar(time_visitante)
     for o in linhas:
         nome = _normalizar((o.get("label") or "").replace("(Booked)", ""))
-        time_jog = lookup.get(nome)
+        time_jog = _time_do_jogador(nome, [time_mandante, time_visitante])
         if time_jog is None:
             continue
-        time_jog_norm = _normalizar(time_jog)
-        if time_jog_norm == alvo_mandante:
-            lado = "mandante"
-        elif time_jog_norm == alvo_visitante:
-            lado = "visitante"
-        else:
-            continue
+        lado = "mandante" if time_jog == time_mandante else "visitante"
         try:
             p = 1 / float(o["over"])
         except (KeyError, TypeError, ValueError, ZeroDivisionError):

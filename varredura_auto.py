@@ -40,7 +40,7 @@ import pandas as pd
 from odds_api import (buscar_evento, odds_evento, escanteios_time, escanteios_1t_combinado,
                        cartoes_combinado, cartoes_time_estimado, defesas_goleiro,
                        gols_time, ambos_marcam,
-                       _jogador_time_lookup, _normalizar)
+                       _time_do_jogador, _normalizar)
 from scraper import buscar_evento_futuro, desfalques, COMPETICOES
 from varredura import avaliar_2way, p0_populacao, devig_2way
 from modelo_gols import ajustar_modelo, prever_jogo, prob_time, prob_ambos_marcam
@@ -172,14 +172,12 @@ def main():
           "assume que o goleiro titular atual concentra a maior parte dos jogos historicos do time. "
           "Time trocando de goleiro titular recentemente invalida essa aproximacao.")
     gks = defesas_goleiro(mercados)
-    lookup = _jogador_time_lookup()
     times_jogo = {"mandante": args.mandante, "visitante": args.visitante}
     for gk, linhas in gks.items():
-        time_gk = lookup.get(_normalizar(gk))
-        lado_gk = next((lado for lado, nome in times_jogo.items()
-                         if time_gk and _normalizar(time_gk) == _normalizar(nome)), None)
+        time_gk = _time_do_jogador(_normalizar(gk), [args.mandante, args.visitante])
+        lado_gk = next((lado for lado, nome in times_jogo.items() if time_gk == nome), None)
         if lado_gk is None:
-            print(f"  [{gk}] nao consegui mapear pro time (visto no histórico como {time_gk!r}) -- pulando")
+            print(f"  [{gk}] nao consegui mapear pro time (nome ambiguo ou fora do historico) -- pulando")
             continue
         p0_mais, _ = p0_populacao(TJ, P, "Goalkeeper saves", "ALL", linhas[0][0] if linhas else 0)
         s = serie("Goalkeeper saves", times_jogo[lado_gk], lado_gk, "ALL", campeonato)
