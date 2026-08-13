@@ -611,6 +611,55 @@ def _clv(df):
           "mais forte de que o modelo bate o mercado.")
 
 
+def _saldo_paper(df_paper):
+    """Bilhetes tipo='paper' (12/08/2026, pedido do Gabriel: gerar bilhete
+    em jogo que ele NAO vai apostar de verdade, so pra acumular amostra
+    mais rapido e medir acertividade/pontos de melhoria). Secao SEPARADA
+    de proposito -- nunca mostrar junto do saldo real, misturar os dois
+    infla a amostra "real" com resultado que nao teve dinheiro nenhum
+    em jogo."""
+    if df_paper.empty:
+        return
+    pendentes_p = df_paper[df_paper["resultado"] == "pendente"]
+    resolvidos_p = df_paper[df_paper["resultado"].isin(["ganhou", "perdeu", "push"])]
+
+    print("\n" + "=" * 60)
+    print("=== PAPER TRADING (SEM DINHEIRO REAL -- só acompanhamento) ===")
+    print("=" * 60)
+
+    if not resolvidos_p.empty:
+        ganhos = (resolvidos_p["resultado"] == "ganhou").sum()
+        perdas = (resolvidos_p["resultado"] == "perdeu").sum()
+        decididos = ganhos + perdas
+        taxa = ganhos / decididos * 100 if decididos else 0
+        print(f"\nBilhetes resolvidos: {len(resolvidos_p)} ({ganhos} ganhos, {perdas} perdidos)")
+        print(f"Taxa de acerto: {taxa:.1f}%")
+
+        print("\n--- por campeonato ---")
+        print(resolvidos_p.groupby("campeonato").agg(
+            bilhetes=("resultado", "count"),
+            ganhos=("resultado", lambda s: (s == "ganhou").sum()),
+        ).to_string())
+
+        print("\n--- por mercado ---")
+        print(resolvidos_p.groupby("mercado").agg(
+            bilhetes=("resultado", "count"),
+            ganhos=("resultado", lambda s: (s == "ganhou").sum()),
+        ).to_string())
+
+        _calibracao(resolvidos_p)
+    else:
+        print("\nNenhum bilhete paper resolvido ainda.")
+
+    if not pendentes_p.empty:
+        print(f"\n--- pendentes ({len(pendentes_p)}) ---")
+        cols = ["confronto", "mercado", "time_alvo", "linha", "lado", "odd", "categoria"]
+        print(pendentes_p[cols].to_string(index=False))
+
+    print("\nAVISO: bilhete paper nao envolveu dinheiro real -- serve pra medir "
+          "acertividade e achar ponto de melhoria com amostra maior, nao pra saldo.")
+
+
 def saldo():
     """Le data/log_apostas.csv e mostra taxa de acerto e saldo em unidades de
     stake, geral e por corte (campeonato, categoria de risco, confronto).
@@ -618,10 +667,17 @@ def saldo():
     Registrar cada bilhete no log e o unico jeito de saber, depois de dezenas
     de jogos, se a metodologia bate a linha de fechamento -- ver CONTEXTO.md,
     secao "O que falta construir", item 3.
+
+    tipo='real' (aposta que o Gabriel vai/foi fazer de verdade) e
+    tipo='paper' (bilhete gerado so pra acompanhar acertividade, sem
+    dinheiro -- ver CONTEXTO.md, 12/08/2026) NUNCA se misturam nas contas
+    principais -- paper tem secao separada no fim (_saldo_paper).
     """
-    df = carregar("log_apostas.csv")
-    df["retorno_unidades"] = pd.to_numeric(df["retorno_unidades"], errors="coerce")
-    df["stake_unidades"] = pd.to_numeric(df["stake_unidades"], errors="coerce")
+    df_completo = carregar("log_apostas.csv")
+    df_completo["retorno_unidades"] = pd.to_numeric(df_completo["retorno_unidades"], errors="coerce")
+    df_completo["stake_unidades"] = pd.to_numeric(df_completo["stake_unidades"], errors="coerce")
+    df = df_completo[df_completo["tipo"] == "real"]
+    df_paper = df_completo[df_completo["tipo"] == "paper"]
 
     pendentes = df[df["resultado"] == "pendente"]
     resolvidos = df[df["resultado"].isin(["ganhou", "perdeu", "push"])]
@@ -672,16 +728,20 @@ def saldo():
 
         _calibracao(resolvidos)
 
-    _clv(df)
+    _clv(df)  # so real -- CLV de paper entra na secao propria abaixo
 
     if not pendentes.empty:
-        print(f"\n=== PENDENTES ({len(pendentes)}) ===\n")
+        print(f"\n=== PENDENTES REAIS ({len(pendentes)}) ===\n")
         cols = ["confronto", "mercado", "time_alvo", "linha", "lado", "odd", "categoria"]
         print(pendentes[cols].to_string(index=False))
 
     print("\nAVISO: amostra pequena nao valida nem invalida a metodologia -- "
           "mesmo criterio de n>=20 usado pra qualquer achado estatistico do "
           "projeto. Ver CONTEXTO.md, gestao de banca.")
+
+    _saldo_paper(df_paper)
+    if not df_paper.empty:
+        _clv(df_paper)
 
 
 if __name__ == "__main__":

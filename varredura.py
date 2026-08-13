@@ -209,6 +209,7 @@ def avaliar_2way(nome, s_full, linha, o_mais, o_menos,
     if ajuste_label and mask_fn:
         grupos.append((ajuste_label, mask_fn(s_full)))
 
+    resultado_bruto = None
     for label_s, s in grupos:
         n = len(s)
         if n < n_minimo:
@@ -227,7 +228,16 @@ def avaliar_2way(nome, s_full, linha, o_mais, o_menos,
         gap = (p_mais_uso - fair[0]) * 100
         se = (p_mais_uso * (1 - p_mais_uso) / n) ** 0.5 if n > 0 and p_mais_uso not in (0, 1) else None
         desv = gap / (se * 100) if se else float("nan")
-        marca = " <---" if (se and abs(desv) >= limiar) else ""
+        marcou = bool(se and abs(desv) >= limiar)
+        marca = " <---" if marcou else ""
         shrink_tag = f" [shrink m={m}: bruto={p_mais_bruto*100:.1f}%]" if usar_shrink else ""
         print(f"  [{label_s}] {nome} >{linha}: n={n} emp={p_mais_uso*100:.1f}% fair={fair[0]*100:.1f}% "
               f"gap={gap:+.1f}pp desv={desv:+.2f} (limiar={limiar}) odd={o_mais}{marca}{shrink_tag}{aviso_exato}")
+
+        if label_s == "BRUTO":
+            resultado_bruto = {
+                "n": n, "emp": p_mais_uso, "fair": fair[0], "gap_pp": gap, "desv": desv,
+                "limiar": limiar, "marcou": marcou, "exato_alto": bool(p_exato_emp > LIMIAR_EXATO_ALTO),
+                "p_exato_emp": p_exato_emp,
+            }
+    return resultado_bruto

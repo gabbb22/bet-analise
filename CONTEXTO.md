@@ -1672,6 +1672,62 @@ Por ora serve como ferramenta de consulta/scouting (`python footverse.py
 jogador "Nome" --liga premier-league`) até essas ligas terem odds
 automatizadas ou alguém decidir apostar nelas com print manual.
 
+## Bilhete paper trading (13/08/2026)
+
+Gabriel pediu bilhete extra em jogos que ele NÃO vai apostar de verdade —
+só pra acumular amostra mais rápido e medir acertividade/pontos de
+melhoria. Isso muda o log de apostas de "só o que é real" pra "real +
+acompanhamento", então precisava separar isso estruturalmente antes de
+gerar qualquer bilhete novo — misturar os dois no saldo geral seria
+exatamente o tipo de contaminação de dado que a varredura de bugs desta
+semana existiu pra evitar.
+
+**`log_apostas.csv` ganhou a coluna `tipo`** (`real` | `paper`), backfill
+automático pras 86 linhas existentes como `real`. `analise.py::saldo()`
+agora filtra por `tipo=='real'` em TODAS as contas principais (saldo
+geral, por campeonato, por categoria, pendentes) e tem uma seção
+**separada e claramente rotulada** pra paper (`_saldo_paper()`) no fim do
+relatório — nunca aparecem misturados.
+
+**`varredura_lote.py`** (novo): varre todos os jogos futuros das 4 ligas
+com odds ao vivo (Brasileirão, Liga Argentina, Liga MX Apertura,
+Libertadores), pula confronto que já está no log, aplica só os
+**critérios quantitativos** (2: odd > justa; 3: desvio ≥ limiar; 4:
+amostra mínima, já embutido em `avaliar_2way`) nos mercados de escanteio
+por time, escanteio 1T combinado e gols por time — **sem** critério 1
+(momento/confronto direto) nem critério 5 (motivo nomeável), que exigem
+julgamento humano e não escalam pra lote grande. Decisão consciente, não
+descuido: registrado assim de propósito pra dar pra comparar depois se o
+lote "só quantitativo" (paper) performa diferente do lote "5 critérios
+completos" (real) — isso testa, com dado de verdade, se momento/motivo
+nomeável realmente adicionam alguma coisa.
+
+**`avaliar_2way()` (`varredura.py`) ganhou retorno estruturado** (antes só
+imprimia) — mudança aditiva, não quebra nenhum uso existente, necessária
+pra `varredura_lote.py` decidir programaticamente o que registrar sem
+duplicar a lógica de cálculo (regra já estabelecida no projeto: "usar
+sempre varredura.py, nunca colar a lógica de novo").
+
+**Dois bugs reais pegos no próprio dry-run, antes de registrar qualquer
+coisa** (por isso sempre rodar sem `--registrar` primeiro):
+1. `avaliar_2way()` sempre calcula o gap em cima do lado "mais" — gap
+   negativo significa que o valor de verdade está no "menos" (que
+   acontece mais do que o justo sugere), não que "mais" é ruim. A
+   primeira versão do script registrava sempre "mais" com `o_mais`,
+   mesmo quando o desvio era negativo — 5 dos 10 candidatos do primeiro
+   lote saíram com lado/odd errados. Corrigido com `_lado_e_odd()`.
+2. Dois candidatos do mesmo jogo/mercado/time/lado (Pachuca gols menos
+   1.5 e menos 2.5) são a mesma escada, mesma regra de correlação já
+   estabelecida no projeto — corrigido com `_remover_redundantes()`,
+   agora automático.
+
+**Lote de 13/08/2026**: 9 bilhetes paper registrados (Liga Argentina e
+Liga MX Apertura — Brasileirão e Libertadores não tiveram candidato
+dentro da janela de 7 dias). Janela de 7 dias existe pra não estourar o
+limite de 100 req/hora da Odds-API (free tier, compartilhado com
+`fechamento.yml` — bateu o limite na primeira tentativa do lote
+completo sem janela).
+
 ## Como usar o Claude Code neste projeto
 
 Comece qualquer sessão pedindo que ele leia este arquivo. Ele contém as
