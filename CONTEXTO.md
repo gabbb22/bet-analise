@@ -1622,6 +1622,56 @@ maior que Brasileirão) esperado levar bem mais que as coletas anteriores
 as 7 no loop diário daqui pra frente, `timeout-minutes` subiu de 90 pra
 120.
 
+## Footverse -- dado avançado de jogador (12/08/2026)
+
+Gabriel achou um projeto indie (`footverse.sahilgdwn.workers.dev`, autor
+Sahil Gidwani) com dado de jogador/time muito mais rico do que o Sofascore
+dá pra jogador: **136 colunas por jogador** — xG, xA, carries progressivos,
+ações defensivas classificadas (proativa/reativa), e o que mais faltava no
+projeto até agora: **estatística de goleiro POR GOLEIRO** (defesas feitas,
+% de defesa, gols evitados vs. xG enfrentado, xGOT sofrido) — até aqui só
+tínhamos estatística de TIME pra isso (`time_jogo.csv`), aproximação
+documentada como limitação conhecida na feature de goleiro (10/08/2026).
+
+**Fonte não-oficial, sem contrato**: projeto pessoal, sem chave de API,
+sem termo de uso visível, sem SLA — Gabriel autorizou integrar mesmo
+assim, ciente de que pode sumir ou mudar de formato sem aviso (diferente
+de Sofascore/Odds-API, que já são dependências mais estabelecidas do
+projeto).
+
+**Cobertura**: só as ligas europeias + MLS (Bundesliga, Championship,
+LaLiga, League One/Two, Ligue 1, MLS, Premier League, Saudi Pro League,
+Serie A, Champions League, Conference League, Europa League, Women's
+Super League) — **não cobre Brasileirão/Liga Argentina/Liga MX/
+Libertadores**, que continuam só com o que o Sofascore dá. Dado é
+**agregado por temporada** (snapshot diário), não série jogo-a-jogo como
+todo o resto do projeto usa.
+
+**`footverse.py`** (novo): `manifest()` resolve a cadeia `latest.json` →
+`manifest.json` (ponteiro pro snapshot mais atual), `jogadores(liga)`/
+`times(liga)` carregam o shard da liga como DataFrame (formato de origem
+é colunar, não por linha), `jogador(nome, liga, time=None)` resolve nome
+pra uma linha só — mesma disciplina de segurança já usada no projeto pra
+nome ambíguo (retorna `None` e lista os candidatos em vez de adivinhar se
+mais de um bate, mesmo raciocínio do fix do "Vitinho"/`_time_do_jogador`).
+Cache local em `data_footverse/` (12h de TTL, fora do git) — fonte indie
+sem SLA não deveria ser martelada a cada consulta, e dá resiliência se o
+site cair (usa cache velho em vez de quebrar).
+
+**Testado contra dado real**: Haaland (Man City, 27 gols, xG 25.39, 2958
+min) e Salah (Liverpool, 7 gols, xG 8.16) batem com a temporada 2025-26
+real. Alisson (goleiro, Liverpool): 57 defesas, 64,77% de aproveitamento,
+-3,31 gols evitados vs. esperado — primeiro dado de goleiro individual
+real que o projeto tem.
+
+**Não implementado ainda**: nenhuma dessas 7 ligas europeias tem odds ao
+vivo integradas (`LIGAS_SUPORTADAS` em `odds_api.py` só cobre Brasileirão/
+Liga Argentina/Liga MX Apertura/Libertadores) — então não há ainda onde
+plugar esse dado numa avaliação de bilhete real via `varredura_auto.py`.
+Por ora serve como ferramenta de consulta/scouting (`python footverse.py
+jogador "Nome" --liga premier-league`) até essas ligas terem odds
+automatizadas ou alguém decidir apostar nelas com print manual.
+
 ## Como usar o Claude Code neste projeto
 
 Comece qualquer sessão pedindo que ele leia este arquivo. Ele contém as
