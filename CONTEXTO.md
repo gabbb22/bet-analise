@@ -1580,6 +1580,48 @@ ignorado silenciosamente): `p0_populacao()`/`backtest.py` continuam sem
 filtro de campeonato no cálculo da população de shrinkage — decisão já
 registrada como separada em 11/08/2026, não é bug novo.
 
+## Ligas europeias adicionadas (12/08/2026)
+
+Temporada 26/27 das principais ligas europeias começando em breve — Gabriel
+pediu pra puxar histórico antes do início, mesmo tratamento que Brasileirão/
+Libertadores já têm. Adicionadas 7 competições a `COMPETICOES`
+(`scraper.py`), IDs confirmados via busca direta no Sofascore
+(`/search/all`) e checados contra `/unique-tournament/{id}` (nome + país)
+antes de entrar — mesma disciplina já documentada:
+
+| Liga | id | País |
+|---|---|---|
+| Premier League | 17 | England (já existia em `COMPETICOES`, mas nunca tinha sido coletada) |
+| UEFA Champions League | 7 | Europe |
+| UEFA Europa League | 679 | Europe |
+| LaLiga | 8 | Spain |
+| Serie A | 23 | Italy |
+| Bundesliga | 35 | Germany |
+| Ligue 1 | 34 | France |
+
+**Achado antes de coletar**: essas 7 ligas usam formato de temporada
+dividido "AA/AA" (ex: "Bundesliga 25/26"), diferente do ano cheio que
+Brasileirão/Copa do Brasil usam. `temporada_por_ano()` já lida com isso
+sem mudança de código — testado e confirmado que passar o ano com 2
+dígitos (`--temporada 25`) resolve pra "25/26" corretamente, porque o
+matcher já compara substring contra `name` e `year` (mesmo mecanismo
+documentado em "Armadilhas técnicas conhecidas" pra Liga MX/Premier
+League). **Cuidado pra quem for coletar manualmente**: `--temporada 2025`
+(ano cheio) NÃO bate com nada nessas ligas — precisa ser `--temporada 25`.
+
+**Bundesliga tinha 2 IDs candidatos** (35 e 149), os dois retornando
+"Bundesliga"/Germany — desambiguado por profundidade de histórico (id=35
+com 57 temporadas bate com a Bundesliga real, fundada em 1963; id=149 só
+tinha 19, claramente outra coisa/duplicata). Ligue 1 teve candidato falso
+óbvio (id=18477 = Ligue 1 da Guiné, não da França).
+
+**Coleta**: 5 temporadas por liga (26/27 atual + 4 passadas, 25/26 a
+21/22) rodando em background — volume grande (ligas de 18-20 times, muito
+maior que Brasileirão) esperado levar bem mais que as coletas anteriores
+(Libertadores, 3 temporadas, ~30min). `coleta.yml` atualizado pra incluir
+as 7 no loop diário daqui pra frente, `timeout-minutes` subiu de 90 pra
+120.
+
 ## Como usar o Claude Code neste projeto
 
 Comece qualquer sessão pedindo que ele leia este arquivo. Ele contém as

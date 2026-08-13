@@ -41,6 +41,17 @@ COMPETICOES = {
     "liga-mx-apertura": (11621, "Liga MX Apertura"),
     "liga-mx-clausura": (11620, "Liga MX Clausura"),
     "mls": (242, "MLS"),
+    # ligas europeias (12/08/2026, temporada 26/27 comecando em breve) --
+    # todas usam formato de temporada dividido "AA/AA", nao ano cheio (ex:
+    # --temporada 25 pega a 25/26, nao --temporada 2025) -- ja testado e
+    # confirmado que temporada_por_ano() ja lida com isso sem mudanca de
+    # codigo, so passar o ano de 2 digitos.
+    "champions-league": (7, "UEFA Champions League"),
+    "europa-league": (679, "UEFA Europa League"),
+    "la-liga": (8, "LaLiga"),
+    "serie-a": (23, "Serie A"),
+    "bundesliga": (35, "Bundesliga"),
+    "ligue-1": (34, "Ligue 1"),
 }
 
 # Dois dominios servem a mesma API. Se um bloquear, o script cai no outro.
