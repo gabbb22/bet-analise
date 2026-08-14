@@ -1728,6 +1728,17 @@ limite de 100 req/hora da Odds-API (free tier, compartilhado com
 `fechamento.yml` — bateu o limite na primeira tentativa do lote
 completo sem janela).
 
+**Cadência decidida pelo Gabriel (13/08/2026): no máximo 1x por dia,
+idealmente mais perto de 1x por semana.** Motivo: `varredura_lote.py`
+compete pela mesma cota de 100 req/hora da Odds-API que `fechamento.yml`
+usa pra capturar odd de fechamento (CLV) — que é o dado mais importante
+do sistema hoje. Rodar o lote toda hora/dia sem necessidade arrisca
+sufocar a captura automática de CLV. Testado na prática: rodar de novo
+~30min depois da primeira vez já estourou o limite. **Sempre rodar sem
+`--registrar` primeiro, revisar os candidatos, só então registrar** —
+os 2 bugs reais do lote de 13/08 (lado invertido, escada redundante) só
+foram pegos porque o dry-run foi revisado antes de escrever no log.
+
 ## Como usar o Claude Code neste projeto
 
 Comece qualquer sessão pedindo que ele leia este arquivo. Ele contém as
