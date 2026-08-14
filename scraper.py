@@ -22,6 +22,7 @@ Uso:
 
 import argparse
 import csv
+import json
 import os
 import random
 import sys
@@ -61,6 +62,8 @@ BASES = [
 ]
 DIR_DADOS = "data"
 LOCK_PATH = os.path.join(DIR_DADOS, ".coleta.lock")
+STATUS_PATH = os.path.join(DIR_DADOS, ".coleta_status.json")
+LOCK_MAX_IDADE_SEGUNDOS = 3 * 3600  # bem acima de qualquer --campeonato/--temporada normal
 
 
 def adquirir_lock(timeout=600):
@@ -70,6 +73,17 @@ def adquirir_lock(timeout=600):
     um jogo ficou intercalada no meio da escrita de outro). gravar() nao
     reabre o arquivo inteiro, entao duas escritas simultaneas podem
     entrelacar bytes de chamadas write() diferentes.
+
+    Trava orfa se autoexpira (13-14/08/2026, ver CONTEXTO.md "Esquema de
+    seguranca"): antes, um processo que morria sem liberar o lock exigia
+    apagar o arquivo na mao -- foi o que aconteceu na coleta das ligas
+    europeias (~3h parada, so descoberta porque o Gabriel perguntou o
+    status). Agora, se o lock existente tem mais de
+    LOCK_MAX_IDADE_SEGUNDOS, trata como orfao (processo morto), remove
+    sozinho e segue -- nenhum --campeonato/--temporada individual deveria
+    legitimamente levar mais que isso. Pior caso do auto-clear: preemptar
+    um run genuinamente (e anormalmente) lento, mas o design incremental
+    do scraper nao perde dado nisso, so refaz trabalho.
     """
     os.makedirs(DIR_DADOS, exist_ok=True)
     inicio = time.time()
@@ -80,10 +94,23 @@ def adquirir_lock(timeout=600):
             os.close(fd)
             return
         except FileExistsError:
+            try:
+                idade = time.time() - os.path.getmtime(LOCK_PATH)
+            except FileNotFoundError:
+                continue  # liberou entre o EEXIST e agora -- tenta de novo
+            if idade > LOCK_MAX_IDADE_SEGUNDOS:
+                print(f"  ! lock com {idade / 3600:.1f}h (acima do limite de "
+                      f"{LOCK_MAX_IDADE_SEGUNDOS / 3600:.0f}h) -- tratando como orfao "
+                      "(processo morreu sem liberar), removendo e seguindo", file=sys.stderr)
+                try:
+                    os.remove(LOCK_PATH)
+                except FileNotFoundError:
+                    pass
+                continue
             if time.time() - inicio > timeout:
                 sys.exit(f"Nao consegui pegar o lock de coleta em {timeout}s -- outra coleta "
-                          f"parece estar rodando ({LOCK_PATH}). Espere terminar ou apague o "
-                          "arquivo de lock se tiver certeza que travou de um crash anterior.")
+                          f"parece estar rodando ({LOCK_PATH}, {idade / 60:.0f}min de idade). "
+                          "Espere terminar, ou rode 'python status.py' pra checar se travou.")
             print("  ! outra coleta em andamento, esperando o lock liberar...", file=sys.stderr)
             time.sleep(5)
 
@@ -93,6 +120,36 @@ def liberar_lock():
         os.remove(LOCK_PATH)
     except FileNotFoundError:
         pass
+
+
+def avisar_disputa_sofascore():
+    """Avisa (nao bloqueia) se uma coleta grande esta rodando agora --
+    ver CONTEXTO.md 'Esquema de seguranca' (13-14/08/2026): rodar
+    varredura_auto.py/varredura_lote.py em paralelo com uma coleta grande
+    ja piorou bloqueio 403 nos dois de uma vez. So avisa; a decisao de
+    prosseguir continua do Gabriel."""
+    if not os.path.exists(LOCK_PATH):
+        return
+    idade = time.time() - os.path.getmtime(LOCK_PATH)
+    if idade <= LOCK_MAX_IDADE_SEGUNDOS:
+        print(f"  ! aviso: coleta grande rodando ha {idade / 60:.0f}min (data/.coleta.lock) -- "
+              "isso pode competir pelo mesmo servidor do Sofascore e piorar bloqueio 403/429 "
+              "nos dois. Nao bloqueia, so avisa.", file=sys.stderr)
+
+
+def _escrever_status(campeonato, temporada, jogos_processados, concluido=False):
+    """Heartbeat de progresso (13-14/08/2026, ver CONTEXTO.md "Esquema de
+    seguranca") -- antes, saber se uma coleta longa estava travada ou so
+    lenta exigia cruzar mtime de CSV com lista de processo do SO na mao.
+    status.py le esse arquivo pra responder isso na hora."""
+    status = {
+        "campeonato": campeonato, "temporada": temporada, "jogos_processados": jogos_processados,
+        "concluido": concluido, "atualizado_em": time.time(), "pid": os.getpid(),
+    }
+    tmp = STATUS_PATH + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(status, f)
+    os.replace(tmp, STATUS_PATH)  # atomico -- nunca deixa status.py ler arquivo pela metade
 
 HEADERS = {
     "User-Agent": (
@@ -215,6 +272,7 @@ def buscar_evento_futuro(campeonato, mandante, visitante):
     o nome ja vem no MESMO formato que partidas.csv usa (mesma fonte,
     Sofascore) -- match exato (case-insensitive) basta.
     Retorna o dict do evento ou None se nao achar."""
+    avisar_disputa_sofascore()
     torneio_id, _ = COMPETICOES[campeonato]
     temporada_id, _ = temporada_atual(torneio_id)
     m, v = mandante.lower(), visitante.lower()
@@ -236,6 +294,7 @@ def desfalques(jogo_id):
     confirma ~1h antes do apito); False = ainda projecao baseada em
     lesao/suspensao conhecida, pode mudar ate la. jogador_id aqui e o
     MESMO usado em jogador_jogo.csv -- sem necessidade de match de nome."""
+    avisar_disputa_sofascore()
     lineups = buscar(f"/event/{jogo_id}/lineups")
     if not lineups:
         return None
@@ -427,6 +486,7 @@ def main():
 
         filtro_rodadas = set(args.rodadas) if args.rodadas else None
         novos = 0
+        _escrever_status(args.campeonato, ano, 0)
 
         for evento in eventos_temporada(torneio_id, temporada_id):
             if str(evento["id"]) in ja_tenho:
@@ -448,8 +508,10 @@ def main():
             gravar("eventos.csv", le)
             ja_tenho.add(str(partida["jogo_id"]))
             novos += 1
+            _escrever_status(args.campeonato, ano, novos)
 
         print(f"\nPronto. {novos} jogo(s) novo(s) gravado(s) em {DIR_DADOS}/")
+        _escrever_status(args.campeonato, ano, novos, concluido=True)
     finally:
         liberar_lock()
 

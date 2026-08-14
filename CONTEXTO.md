@@ -1739,6 +1739,94 @@ sufocar a captura automática de CLV. Testado na prática: rodar de novo
 os 2 bugs reais do lote de 13/08 (lado invertido, escada redundante) só
 foram pegos porque o dry-run foi revisado antes de escrever no log.
 
+## Esquema de segurança -- locks travados, corrupção de dado, visibilidade (13-14/08/2026)
+
+**O incidente que motivou isso**: uma coleta de background (ligas
+europeias, ver seção acima) ficou ~3h parecendo "travada" -- na real
+viva mas lenta, presa em bloqueio 403 repetido do Sofascore, agravado
+por um script concorrente (checagem de desfalques do critério 5) batendo
+no mesmo servidor ao mesmo tempo. Não havia como saber isso sem cruzar
+manualmente mtime de CSV com lista de processo do SO -- e no meio disso
+o Claude errou o diagnóstico e matou 2 processos que eram passos
+legítimos do loop (o loop sobreviveu porque cada `--campeonato` é uma
+chamada independente sem `set -e`; nenhum dado foi perdido só porque o
+design incremental já protegia contra isso, mas foi minuto perdido à
+toa). Já existia também UM incidente real de corrupção (03/08: escrita
+concorrente sem lock intercalou bytes de dois jogos numa linha só,
+corrigido manualmente removendo as 2 linhas).
+
+**Decisão do Gabriel**: pra corrupção de dado que bate um padrão já
+conhecido/visto antes, o sistema tenta reparar sozinho -- não só travar e
+avisar. Corrupção nunca vista antes trava e avisa, nunca tenta adivinhar
+reparo.
+
+**1. Trava órfã se autoexpira** (`scraper.py::adquirir_lock()`). Se
+`data/.coleta.lock` já existe e tem mtime com mais de
+`LOCK_MAX_IDADE_SEGUNDOS` (3h -- bem acima de qualquer
+`--campeonato/--temporada` normal), é tratado como órfão (processo
+morreu sem liberar), removido, e a coleta segue. Corrige direto a causa
+raiz de precisar apagar o lock na mão.
+
+**2. Heartbeat de progresso** (`scraper.py` escreve
+`data/.coleta_status.json` -- liga, temporada, jogos processados nessa
+rodada, timestamp, pid -- a cada jogo gravado; novo `status.py` lê os
+dois arquivos e responde na hora "rodando/parado/trava órfã" numa tela
+só). Substitui a investigação manual cruzando mtime de CSV com processo
+do SO que levou ~15min no incidente.
+
+**3. `verificar_integridade.py`** (novo) roda depois do scraper, antes
+de qualquer commit. Lê `partidas.csv`, `time_jogo.csv`,
+`jogador_jogo.csv`, `eventos.csv` linha a linha (via `csv.reader` puro,
+não pandas -- pandas pode mascarar linha malformada em vez de sinalizar
+com erro). Checa: contagem de campo bate com o cabeçalho, `jogo_id`
+(quando a coluna existe) parseia como inteiro, sem `jogo_id` duplicado
+em `partidas.csv` (chave única lá; nos outros 3 arquivos várias linhas
+por jogo é normal), e a contagem de linha nunca diminui vs. a última
+coleta boa conhecida (baseline em `data/.integridade_baseline.json`,
+committado junto com os dados pra persistir entre execuções do
+workflow). **Padrão conhecido** (linha com contagem de campo errada ou
+`jogo_id` não-numérico -- exatamente a assinatura do incidente de
+03/08, bytes de dois jogos intercalados por escrita concorrente) remove
+só a(s) linha(s) afetada(s), loga o que foi removido e por quê, e
+CONTINUA sem travar. **Qualquer outro problema** (`jogo_id` duplicado,
+contagem de linha caindo, arquivo que não abre) não tenta reparo --
+sai com erro e trava a etapa.
+
+Rodado com `--strict` (dry-run) contra os dados reais no dia da
+implementação: achou e confirmou reais (não falso-positivo) 2 linhas
+corrompidas pré-existentes nunca antes detectadas -- 1 em
+`jogador_jogo.csv` (contagem de campo 8 em vez de 22) e 1 em
+`eventos.csv` (`jogo_id` vazio), ambas mesma assinatura do incidente de
+03/08. Reparadas na primeira execução real (não-strict), que também
+criou o baseline inicial. Testado com 5 cenários sintéticos isolados
+(não tocam no `data/` real nem no lock real de uma coleta ao vivo):
+padrão conhecido repara e retorna sucesso; padrão desconhecido
+(duplicado) trava sem mexer no arquivo nem salvar baseline; contagem de
+linha caindo trava; lock fresco não é removido (só espera e desiste no
+timeout); lock com mtime antigo é tratado como órfão e removido. Todos
+passaram.
+
+**4. Ligado no `coleta.yml`**: novo step "Verificar integridade dos
+dados" entre o scraper e o commit. Corrupção conhecida reparada entra
+no commit normal. Problema desconhecido falha o step -- o job para ali,
+nada é commitado (GitHub já avisa por e-mail/UI em run que falha, não
+precisou construir alerta novo).
+
+**5. Aviso de disputa pelo Sofascore** (`scraper.py::avisar_disputa_sofascore()`,
+chamado no início de `buscar_evento_futuro()` e `desfalques()` -- as
+duas funções usadas por `varredura_auto.py`/`varredura_lote.py` pro
+critério 5/desfalques). Se `data/.coleta.lock` existe e está fresco
+(coleta grande rodando), imprime aviso claro antes de prosseguir. Não
+bloqueia -- só avisa, pra não repetir a auto-sabotagem do incidente sem
+tirar a opção do Gabriel de rodar mesmo assim.
+
+**O que ainda não é automático**: 403/429 do Sofascore em si (rate
+limit deles, não nosso) ainda causa lentidão real, só que agora é
+visível e diferenciável de trava de verdade. Erro de lógica/cálculo
+(diferente de corrupção de arquivo) não é coberto por esse esquema --
+continua dependendo de varredura de bugs manual/assistida (ver seção
+"Varredura de bugs" acima).
+
 ## Como usar o Claude Code neste projeto
 
 Comece qualquer sessão pedindo que ele leia este arquivo. Ele contém as

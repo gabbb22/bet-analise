@@ -46,6 +46,14 @@ jobs:
             python scraper.py --campeonato "$liga"
           done
 
+      - name: Verificar integridade dos dados
+        # Ver CONTEXTO.md "Esquema de seguranca" (13-14/08/2026). Corrupcao
+        # de padrao CONHECIDO (mesma assinatura do incidente de 03/08) e
+        # reparada sozinha e entra no commit normal. Problema NAO
+        # reconhecido falha esse step -- o job para aqui, nada e commitado
+        # (o GitHub ja avisa por e-mail/UI em run que falha).
+        run: python verificar_integridade.py
+
       - name: Commitar dados novos
         run: |
           git config user.name "github-actions[bot]"
