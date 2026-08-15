@@ -8291,3 +8291,601 @@ jogo_id,campeonato,rodada,data_utc,mandante,visitante,gols_mandante,gols_visitan
 11907971,Libertadores,1,1707870600,Defensor Sporting,Academia Puerto Cabello,3,4,1,0,Carlos P. Benitez,Estadio Centenario
 11907968,Libertadores,1,1707957000,Melgar,Club Aurora,1,1,1,1,Andres Merlos,Estadio de la UNSA
 11908990,Libertadores,1,1708043400,Nacional Asunción,Aucas,3,0,2,0,Anderson Daronco,Estadio Arsenio Erico
+14023948,Premier League,36,1778335200,Fulham,Bournemouth,0,1,0,0,Andy Madley,Craven Cottage
+14023935,Premier League,36,1778335200,Brighton & Hove Albion,Wolverhampton,3,0,2,0,John Brooks,American Express Stadium
+14023938,Premier League,36,1778335200,Sunderland,Manchester United,0,0,0,0,Stuart Attwell,Stadium of Light
+14023946,Premier League,36,1778344200,Manchester City,Brentford,3,0,0,0,Michael Salisbury,Etihad Stadium
+14023937,Premier League,36,1778418000,Crystal Palace,Everton,2,2,1,1,Thomas Bramall,Selhurst Park
+14023929,Premier League,36,1778418000,Burnley,Aston Villa,2,2,1,1,Anthony Taylor,Turf Moor
+14023943,Premier League,36,1778418000,Nottingham Forest,Newcastle United,1,1,0,0,Paul Tierney,City Ground
+14023942,Premier League,36,1778427000,West Ham United,Arsenal,0,1,0,0,Chris Kavanagh,London Stadium
+14023944,Premier League,36,1778526000,Tottenham Hotspur,Leeds United,1,1,0,0,Jarred Gillett,Tottenham Hotspur Stadium
+15999228,Premier League,31,1778698800,Manchester City,Crystal Palace,3,0,2,0,Stuart Attwell,Etihad Stadium
+14023928,Premier League,37,1778871600,Aston Villa,Liverpool FC,4,2,1,0,Chris Kavanagh,Villa Park
+14023956,Premier League,37,1779017400,Manchester United,Nottingham Forest,3,2,1,0,Michael Salisbury,Old Trafford
+14023958,Premier League,37,1779026400,Wolverhampton,Fulham,1,1,1,1,Thomas Kirk,Molineux Stadium
+14023955,Premier League,37,1779026400,Everton,Sunderland,1,3,1,0,John Brooks,Hill Dickinson Stadium
+14023954,Premier League,37,1779026400,Leeds United,Brighton & Hove Albion,1,0,0,0,Michael Oliver,Elland Road
+14023953,Premier League,37,1779026400,Brentford,Crystal Palace,2,2,1,1,Samuel Barrott,Brentford Community Stadium
+14023957,Premier League,37,1779035400,Newcastle United,West Ham United,3,1,2,0,Jarred Gillett,St James' Park
+14023950,Premier League,37,1779130800,Arsenal,Burnley,1,0,1,0,Paul Tierney,Emirates Stadium
+14023936,Premier League,37,1779215400,Bournemouth,Manchester City,1,1,1,0,Anthony Taylor,Vitality Stadium
+16087727,Premier League,37,1779218100,Chelsea,Tottenham Hotspur,2,1,1,0,Stuart Attwell,Stamford Bridge
+14023960,Premier League,38,1779634800,Burnley,Wolverhampton,1,1,0,1,Andrew Kitchen,Turf Moor
+14023964,Premier League,38,1779634800,Nottingham Forest,Bournemouth,1,1,1,0,Craig Pawson,City Ground
+14023968,Premier League,38,1779634800,West Ham United,Leeds United,3,0,0,0,Anthony Taylor,London Stadium
+14023965,Premier League,38,1779634800,Fulham,Newcastle United,2,0,1,0,Robert Jones,Craven Cottage
+14023967,Premier League,38,1779634800,Tottenham Hotspur,Everton,1,0,1,0,Michael Oliver,Tottenham Hotspur Stadium
+14023966,Premier League,38,1779634800,Sunderland,Chelsea,2,1,1,0,Chris Kavanagh,Stadium of Light
+14023959,Premier League,38,1779634800,Brighton & Hove Albion,Manchester United,0,3,0,2,Samuel Barrott,American Express Stadium
+14023963,Premier League,38,1779634800,Crystal Palace,Arsenal,1,2,0,1,Farai Hallam,Selhurst Park
+14023962,Premier League,38,1779634800,Liverpool FC,Brentford,1,1,0,0,Darren England,Anfield
+14023961,Premier League,38,1779634800,Manchester City,Aston Villa,1,2,1,0,Andy Madley,Etihad Stadium
+14025036,Premier League,33,1776520800,Leeds United,Wolverhampton,3,0,2,0,Tim Robinson,Elland Road
+14025040,Premier League,33,1776520800,Newcastle United,Bournemouth,1,2,0,1,Thomas Bramall,St James' Park
+14025042,Premier League,33,1776529800,Tottenham Hotspur,Brighton & Hove Albion,2,2,1,1,Stuart Attwell,Tottenham Hotspur Stadium
+14025032,Premier League,33,1776538800,Chelsea,Manchester United,0,1,0,1,Michael Oliver,Stamford Bridge
+14025041,Premier League,33,1776603600,Nottingham Forest,Burnley,4,1,0,1,Thomas Kirk,City Ground
+14025030,Premier League,33,1776603600,Aston Villa,Sunderland,4,3,2,1,Samuel Barrott,Villa Park
+14025035,Premier League,33,1776603600,Everton,Liverpool FC,1,2,0,1,Chris Kavanagh,Hill Dickinson Stadium
+14025039,Premier League,33,1776612600,Manchester City,Arsenal,2,1,1,1,Anthony Taylor,Etihad Stadium
+14025034,Premier League,33,1776711600,Crystal Palace,West Ham United,0,0,0,0,Darren England,Selhurst Park
+14024001,Premier League,34,1776798000,Brighton & Hove Albion,Chelsea,3,0,1,0,Craig Pawson,American Express Stadium
+14025044,Premier League,34,1776884400,Bournemouth,Leeds United,2,2,0,0,Michael Salisbury,Vitality Stadium
+14024003,Premier League,34,1776884400,Burnley,Manchester City,0,1,0,1,Andy Madley,Turf Moor
+14023932,Premier League,34,1777057200,Sunderland,Nottingham Forest,0,5,0,4,Darren England,Stadium of Light
+14024004,Premier League,34,1777116600,Fulham,Aston Villa,1,0,1,0,Michael Oliver,Craven Cottage
+14023934,Premier League,34,1777125600,West Ham United,Everton,2,1,0,0,Stuart Attwell,London Stadium
+14024022,Premier League,34,1777125600,Wolverhampton,Tottenham Hotspur,0,1,0,0,Anthony Taylor,Molineux Stadium
+14024005,Premier League,34,1777125600,Liverpool FC,Crystal Palace,3,1,2,0,Andy Madley,Anfield
+14025045,Premier League,34,1777134600,Arsenal,Newcastle United,1,0,1,0,Samuel Barrott,Emirates Stadium
+14023926,Premier League,34,1777316400,Manchester United,Brentford,2,1,2,0,Chris Kavanagh,Old Trafford
+14023940,Premier League,35,1777662000,Leeds United,Burnley,3,1,1,0,Thomas Bramall,Elland Road
+14023951,Premier League,35,1777730400,Wolverhampton,Sunderland,1,1,0,1,Paul Tierney,Molineux Stadium
+14023945,Premier League,35,1777730400,Brentford,West Ham United,3,0,1,0,Craig Pawson,Brentford Community Stadium
+14023949,Premier League,35,1777730400,Newcastle United,Brighton & Hove Albion,3,1,2,0,Chris Kavanagh,St James' Park
+14023931,Premier League,35,1777739400,Arsenal,Fulham,3,0,3,0,Jarred Gillett,Emirates Stadium
+14024023,Premier League,35,1777813200,Bournemouth,Crystal Palace,3,0,2,0,Robert Jones,Vitality Stadium
+14023939,Premier League,35,1777818600,Manchester United,Liverpool FC,3,2,2,0,Darren England,Old Trafford
+14023927,Premier League,35,1777831200,Aston Villa,Tottenham Hotspur,1,2,0,2,Samuel Barrott,Villa Park
+14023925,Premier League,35,1777903200,Chelsea,Nottingham Forest,1,3,0,2,Anthony Taylor,Stamford Bridge
+14023930,Premier League,35,1777921200,Everton,Manchester City,3,3,0,1,Michael Oliver,Hill Dickinson Stadium
+14024024,Premier League,36,1778326200,Liverpool FC,Chelsea,1,1,1,1,Craig Pawson,Anfield
+14023988,Premier League,30,1773500400,Burnley,Bournemouth,0,0,0,0,Peter Bankes,Turf Moor
+14023996,Premier League,30,1773500400,Sunderland,Brighton & Hove Albion,0,1,0,0,Thomas Kirk,Stadium of Light
+14023990,Premier League,30,1773509400,Chelsea,Newcastle United,0,1,0,1,Paul Tierney,Stamford Bridge
+14023987,Premier League,30,1773509400,Arsenal,Everton,2,0,0,0,Andy Madley,Emirates Stadium
+14023993,Premier League,30,1773518400,West Ham United,Manchester City,1,1,1,1,Michael Oliver,London Stadium
+14023991,Premier League,30,1773583200,Crystal Palace,Leeds United,0,0,0,0,Thomas Bramall,Selhurst Park
+14023995,Premier League,30,1773583200,Nottingham Forest,Fulham,0,0,0,0,Samuel Barrott,City Ground
+14023994,Premier League,30,1773583200,Manchester United,Aston Villa,3,1,0,0,Anthony Taylor,Old Trafford
+14023992,Premier League,30,1773592200,Liverpool FC,Tottenham Hotspur,1,1,1,0,Chris Kavanagh,Anfield
+15408501,Premier League,30,1773691200,Brentford,Wolverhampton,2,2,2,1,Stuart Attwell,Brentford Community Stadium
+14023997,Premier League,31,1774036800,Bournemouth,Manchester United,2,2,0,0,Stuart Attwell,Vitality Stadium
+14024015,Premier League,31,1774097100,Brighton & Hove Albion,Liverpool FC,2,1,1,1,Darren England,American Express Stadium
+14024016,Premier League,31,1774105200,Fulham,Burnley,3,1,0,0,Chris Kavanagh,Craven Cottage
+14024017,Premier League,31,1774114200,Everton,Chelsea,3,0,1,0,Samuel Barrott,Hill Dickinson Stadium
+14024018,Premier League,31,1774123200,Leeds United,Brentford,0,0,0,0,Jarred Gillett,Elland Road
+14024021,Premier League,31,1774180800,Newcastle United,Sunderland,1,2,1,0,Anthony Taylor,St James' Park
+14024014,Premier League,31,1774188900,Aston Villa,West Ham United,2,0,1,0,Paul Tierney,Villa Park
+14024020,Premier League,31,1774188900,Tottenham Hotspur,Nottingham Forest,0,3,0,1,Michael Oliver,Tottenham Hotspur Stadium
+14025029,Premier League,32,1775847600,West Ham United,Wolverhampton,4,0,1,0,Jarred Gillett,London Stadium
+14025021,Premier League,32,1775907000,Arsenal,Bournemouth,1,2,1,1,Michael Oliver,Emirates Stadium
+14024002,Premier League,32,1775916000,Burnley,Brighton & Hove Albion,0,2,0,1,Thomas Bramall,Turf Moor
+14025022,Premier League,32,1775916000,Brentford,Everton,2,2,1,1,Farai Hallam,Brentford Community Stadium
+14024000,Premier League,32,1775925000,Liverpool FC,Fulham,2,0,2,0,Anthony Taylor,Anfield
+14023999,Premier League,32,1775998800,Crystal Palace,Newcastle United,2,1,0,1,Andy Madley,Selhurst Park
+14025025,Premier League,32,1775998800,Nottingham Forest,Aston Villa,1,1,1,1,Michael Salisbury,City Ground
+14025026,Premier League,32,1775998800,Sunderland,Tottenham Hotspur,1,0,0,0,Robert Jones,Stadium of Light
+14023998,Premier League,32,1776007800,Chelsea,Manchester City,0,3,0,0,Chris Kavanagh,Stamford Bridge
+14025024,Premier League,32,1776106800,Manchester United,Leeds United,1,2,0,2,Paul Tierney,Old Trafford
+14025031,Premier League,33,1776511800,Brentford,Fulham,0,0,0,0,Paul Tierney,Brentford Community Stadium
+14024006,Premier League,27,1771686000,Brentford,Brighton & Hove Albion,0,2,0,2,Jarred Gillett,Brentford Community Stadium
+14025215,Premier League,27,1771686000,Aston Villa,Leeds United,1,1,0,1,Michael Oliver,Villa Park
+14024007,Premier League,27,1771686000,Chelsea,Burnley,1,1,1,0,Lewis Smith,Stamford Bridge
+14023969,Premier League,27,1771695000,West Ham United,Bournemouth,0,0,0,0,Samuel Barrott,London Stadium
+14024010,Premier League,27,1771704000,Manchester City,Newcastle United,2,1,2,1,Thomas Bramall,Etihad Stadium
+14024011,Premier League,27,1771768800,Sunderland,Fulham,1,3,0,0,Craig Pawson,Stadium of Light
+14024008,Premier League,27,1771768800,Crystal Palace,Wolverhampton,1,0,0,0,Thomas Kirk,Selhurst Park
+14024013,Premier League,27,1771768800,Nottingham Forest,Liverpool FC,0,1,0,0,Anthony Taylor,City Ground
+14024012,Premier League,27,1771777800,Tottenham Hotspur,Arsenal,1,4,1,1,Peter Bankes,Tottenham Hotspur Stadium
+15238290,Premier League,27,1771876800,Everton,Manchester United,0,1,0,0,Darren England,Hill Dickinson Stadium
+14023979,Premier League,28,1772222400,Wolverhampton,Aston Villa,2,0,0,0,Craig Pawson,Molineux Stadium
+14023970,Premier League,28,1772281800,Bournemouth,Sunderland,1,1,0,1,Jarred Gillett,Vitality Stadium
+14023975,Premier League,28,1772290800,Burnley,Brentford,3,4,1,3,Samuel Barrott,Turf Moor
+14023977,Premier League,28,1772290800,Newcastle United,Everton,2,3,1,2,Stuart Attwell,St James' Park
+14023976,Premier League,28,1772290800,Liverpool FC,West Ham United,5,2,3,0,Tim Robinson,Anfield
+14023974,Premier League,28,1772299800,Leeds United,Manchester City,0,1,0,1,Peter Bankes,Elland Road
+14023972,Premier League,28,1772373600,Brighton & Hove Albion,Nottingham Forest,2,1,2,1,Andy Madley,American Express Stadium
+14023973,Premier League,28,1772373600,Fulham,Tottenham Hotspur,2,1,2,0,Thomas Bramall,Craven Cottage
+14023978,Premier League,28,1772373600,Manchester United,Crystal Palace,2,1,0,1,Chris Kavanagh,Old Trafford
+14023971,Premier League,28,1772382600,Arsenal,Chelsea,2,1,1,1,Darren England,Emirates Stadium
+14023982,Premier League,29,1772566200,Leeds United,Sunderland,0,1,0,0,Stuart Attwell,Elland Road
+14023941,Premier League,29,1772566200,Everton,Burnley,2,0,1,0,Tim Robinson,Hill Dickinson Stadium
+14023980,Premier League,29,1772566200,Bournemouth,Brentford,0,0,0,0,Craig Pawson,Vitality Stadium
+14023985,Premier League,29,1772568900,Wolverhampton,Liverpool FC,2,1,0,0,Thomas Bramall,Molineux Stadium
+14023947,Premier League,29,1772652600,Fulham,West Ham United,0,1,0,0,Matt Donohue,Craven Cottage
+14023986,Premier League,29,1772652600,Aston Villa,Chelsea,1,4,1,2,Jarred Gillett,Villa Park
+14023933,Premier League,29,1772652600,Brighton & Hove Albion,Arsenal,0,1,0,1,Chris Kavanagh,American Express Stadium
+14023984,Premier League,29,1772652600,Manchester City,Nottingham Forest,2,2,1,0,Darren England,Etihad Stadium
+14023983,Premier League,29,1772655300,Newcastle United,Manchester United,2,1,1,1,Peter Bankes,St James' Park
+14023981,Premier League,29,1772740800,Tottenham Hotspur,Crystal Palace,1,3,1,3,Andy Madley,Tottenham Hotspur Stadium
+14025128,Premier League,24,1769871600,Brighton & Hove Albion,Everton,1,1,0,0,Chris Kavanagh,American Express Stadium
+14025134,Premier League,24,1769871600,Leeds United,Arsenal,0,4,0,2,Stuart Attwell,Elland Road
+14025131,Premier League,24,1769880600,Chelsea,West Ham United,3,2,0,2,Anthony Taylor,Stamford Bridge
+14025137,Premier League,24,1769889600,Liverpool FC,Newcastle United,4,1,2,1,Simon Hooper,Anfield
+14025143,Premier League,24,1769954400,Nottingham Forest,Crystal Palace,1,1,1,1,Michael Salisbury,City Ground
+14025125,Premier League,24,1769954400,Aston Villa,Brentford,0,1,0,1,Tim Robinson,Villa Park
+14025140,Premier League,24,1769954400,Manchester United,Fulham,3,2,1,0,John Brooks,Old Trafford
+14025149,Premier League,24,1769963400,Tottenham Hotspur,Manchester City,2,2,0,2,Robert Jones,Tottenham Hotspur Stadium
+15129444,Premier League,24,1770062400,Sunderland,Burnley,3,0,2,0,Paul Tierney,Stadium of Light
+14025170,Premier League,25,1770408000,Leeds United,Nottingham Forest,3,1,2,0,Peter Bankes,Elland Road
+14025176,Premier League,25,1770467400,Manchester United,Tottenham Hotspur,2,0,1,0,Michael Oliver,Old Trafford
+14025164,Premier League,25,1770476400,Burnley,West Ham United,0,2,0,2,Darren England,Turf Moor
+14025167,Premier League,25,1770476400,Fulham,Everton,1,2,1,0,Stuart Attwell,Craven Cottage
+14025155,Premier League,25,1770476400,Bournemouth,Aston Villa,1,1,0,1,Anthony Taylor,Vitality Stadium
+14025182,Premier League,25,1770476400,Wolverhampton,Chelsea,1,3,0,3,Jarred Gillett,Molineux Stadium
+14025158,Premier League,25,1770476400,Arsenal,Sunderland,3,0,1,0,Samuel Barrott,Emirates Stadium
+14025179,Premier League,25,1770485400,Newcastle United,Brentford,2,3,1,2,Andy Madley,St James' Park
+14025161,Premier League,25,1770559200,Brighton & Hove Albion,Crystal Palace,0,1,0,0,Thomas Bramall,American Express Stadium
+14025173,Premier League,25,1770568200,Liverpool FC,Manchester City,1,2,0,0,Craig Pawson,Anfield
+14025191,Premier League,26,1770751800,Everton,Bournemouth,1,2,1,0,Andy Madley,Hill Dickinson Stadium
+14025200,Premier League,26,1770751800,Tottenham Hotspur,Newcastle United,1,2,0,1,Anthony Taylor,Tottenham Hotspur Stadium
+14025188,Premier League,26,1770751800,Chelsea,Leeds United,2,2,1,0,Robert Jones,Stamford Bridge
+14025203,Premier League,26,1770754500,West Ham United,Manchester United,1,1,0,0,Simon Hooper,London Stadium
+14025209,Premier League,26,1770838200,Crystal Palace,Burnley,2,3,2,3,Farai Hallam,Selhurst Park
+14025194,Premier League,26,1770838200,Nottingham Forest,Wolverhampton,0,0,0,0,Tim Robinson,City Ground
+14025206,Premier League,26,1770838200,Aston Villa,Brighton & Hove Albion,1,0,0,0,Peter Bankes,Villa Park
+14025212,Premier League,26,1770838200,Manchester City,Fulham,3,0,3,0,Paul Tierney,Etihad Stadium
+14025197,Premier League,26,1770840900,Sunderland,Liverpool FC,0,1,0,0,Chris Kavanagh,Stadium of Light
+14025185,Premier League,26,1770926400,Brentford,Arsenal,1,1,0,0,John Brooks,Brentford Community Stadium
+14025018,Premier League,31,1771444800,Wolverhampton,Arsenal,2,2,0,1,Paul Tierney,Molineux Stadium
+14025027,Premier League,21,1767814200,Brentford,Sunderland,3,0,1,0,Matt Donohue,Brentford Community Stadium
+14025046,Premier League,21,1767814200,Everton,Wolverhampton,1,1,1,0,Thomas Kirk,Hill Dickinson Stadium
+14025058,Premier League,21,1767814200,Crystal Palace,Aston Villa,0,0,0,0,Andy Madley,Selhurst Park
+14025015,Premier League,21,1767814200,Bournemouth,Tottenham Hotspur,3,2,2,1,Darren England,Vitality Stadium
+14025049,Premier League,21,1767814200,Fulham,Chelsea,2,1,0,0,Peter Bankes,Craven Cottage
+14025061,Premier League,21,1767814200,Manchester City,Brighton & Hove Albion,1,1,1,0,Thomas Bramall,Etihad Stadium
+14025052,Premier League,21,1767816900,Newcastle United,Leeds United,4,3,1,2,Michael Salisbury,St James' Park
+14025037,Premier League,21,1767816900,Burnley,Manchester United,2,2,1,0,Stuart Attwell,Turf Moor
+14025019,Premier League,21,1767902400,Arsenal,Liverpool FC,0,0,0,0,Anthony Taylor,Emirates Stadium
+14025079,Premier League,22,1768653000,Manchester United,Manchester City,2,0,0,0,Anthony Taylor,Old Trafford
+14025073,Premier League,22,1768662000,Leeds United,Fulham,1,0,0,0,Chris Kavanagh,Elland Road
+14025085,Premier League,22,1768662000,Sunderland,Crystal Palace,2,1,1,1,Robert Jones,Stadium of Light
+14025089,Premier League,22,1768662000,Tottenham Hotspur,West Ham United,1,2,0,1,Jarred Gillett,Tottenham Hotspur Stadium
+14025070,Premier League,22,1768662000,Chelsea,Brentford,2,0,1,0,John Brooks,Stamford Bridge
+14025076,Premier League,22,1768662000,Liverpool FC,Burnley,1,1,1,0,Andy Madley,Anfield
+14025082,Premier League,22,1768671000,Nottingham Forest,Arsenal,0,0,0,0,Michael Oliver,City Ground
+14025092,Premier League,22,1768744800,Wolverhampton,Newcastle United,0,0,0,0,Samuel Barrott,Molineux Stadium
+14025064,Premier League,22,1768753800,Aston Villa,Everton,0,1,0,0,Tony Harrington,Villa Park
+15129445,Premier League,22,1768852800,Brighton & Hove Albion,Bournemouth,1,1,0,1,Paul Tierney,American Express Stadium
+14025122,Premier League,23,1769257800,West Ham United,Sunderland,3,1,3,0,Thomas Bramall,London Stadium
+14025113,Premier League,23,1769266800,Fulham,Brighton & Hove Albion,2,1,0,1,Michael Oliver,Craven Cottage
+14025104,Premier League,23,1769266800,Burnley,Tottenham Hotspur,2,2,1,1,Peter Bankes,Turf Moor
+14025116,Premier League,23,1769266800,Manchester City,Wolverhampton,2,0,2,0,Farai Hallam,Etihad Stadium
+14025095,Premier League,23,1769275800,Bournemouth,Liverpool FC,3,2,2,1,Michael Salisbury,Vitality Stadium
+14025101,Premier League,23,1769349600,Brentford,Nottingham Forest,0,2,0,1,Samuel Barrott,Brentford Community Stadium
+14025119,Premier League,23,1769349600,Newcastle United,Aston Villa,0,2,0,1,Jarred Gillett,St James' Park
+14025107,Premier League,23,1769349600,Crystal Palace,Chelsea,1,3,0,1,Darren England,Selhurst Park
+14025098,Premier League,23,1769358600,Arsenal,Manchester United,2,3,1,1,Craig Pawson,Emirates Stadium
+15129439,Premier League,23,1769457600,Everton,Leeds United,1,1,0,1,Simon Hooper,Hill Dickinson Stadium
+14025152,Premier League,24,1769871600,Wolverhampton,Bournemouth,0,2,0,1,Michael Oliver,Molineux Stadium
+14025248,Premier League,18,1766838600,Nottingham Forest,Manchester City,1,2,0,0,Robert Jones,City Ground
+14025238,Premier League,18,1766847600,Burnley,Everton,0,0,0,0,Craig Pawson,Turf Moor
+14025236,Premier League,18,1766847600,Brentford,Bournemouth,4,1,2,0,Peter Bankes,Brentford Community Stadium
+14025252,Premier League,18,1766847600,West Ham United,Fulham,0,1,0,0,Chris Kavanagh,London Stadium
+14025234,Premier League,18,1766847600,Arsenal,Brighton & Hove Albion,2,1,1,0,John Brooks,Emirates Stadium
+14025244,Premier League,18,1766847600,Liverpool FC,Wolverhampton,2,1,2,0,Simon Hooper,Anfield
+14025240,Premier League,18,1766856600,Chelsea,Aston Villa,1,2,1,0,Stuart Attwell,Stamford Bridge
+14025250,Premier League,18,1766930400,Sunderland,Leeds United,1,1,1,0,Tony Harrington,Stadium of Light
+14025242,Premier League,18,1766939400,Crystal Palace,Tottenham Hotspur,0,1,0,1,Jarred Gillett,Selhurst Park
+14025268,Premier League,19,1767123000,Nottingham Forest,Everton,0,2,0,1,Michael Oliver,City Ground
+14025272,Premier League,19,1767123000,West Ham United,Brighton & Hove Albion,2,2,2,1,Michael Salisbury,London Stadium
+14025258,Premier League,19,1767123000,Burnley,Newcastle United,1,3,1,2,Robert Jones,Turf Moor
+14025260,Premier League,19,1767123000,Chelsea,Bournemouth,2,2,2,2,Samuel Barrott,Stamford Bridge
+14025266,Premier League,19,1767125700,Manchester United,Wolverhampton,1,1,1,1,Thomas Bramall,Old Trafford
+14025254,Premier League,19,1767125700,Arsenal,Aston Villa,4,1,0,0,Darren England,Emirates Stadium
+14025262,Premier League,19,1767288600,Crystal Palace,Fulham,1,1,1,0,Tony Harrington,Selhurst Park
+14025264,Premier League,19,1767288600,Liverpool FC,Leeds United,0,0,0,0,Chris Kavanagh,Anfield
+14025256,Premier League,19,1767297600,Brentford,Tottenham Hotspur,0,0,0,0,Andy Madley,Brentford Community Stadium
+14025270,Premier League,19,1767297600,Sunderland,Manchester City,0,0,0,0,Jarred Gillett,Stadium of Light
+14025276,Premier League,20,1767443400,Aston Villa,Nottingham Forest,3,1,1,0,Simon Hooper,Villa Park
+14025278,Premier League,20,1767452400,Brighton & Hove Albion,Burnley,2,0,1,0,Tim Robinson,American Express Stadium
+14025292,Premier League,20,1767452400,Wolverhampton,West Ham United,3,0,3,0,Peter Bankes,Molineux Stadium
+14025274,Premier League,20,1767461400,Bournemouth,Arsenal,2,3,1,1,Chris Kavanagh,Vitality Stadium
+14025284,Premier League,20,1767529800,Leeds United,Manchester United,1,1,0,0,Jarred Gillett,Elland Road
+14025280,Premier League,20,1767538800,Everton,Brentford,2,4,0,1,Anthony Taylor,Hill Dickinson Stadium
+14025288,Premier League,20,1767538800,Newcastle United,Crystal Palace,2,0,0,0,John Brooks,St James' Park
+14025290,Premier League,20,1767538800,Tottenham Hotspur,Sunderland,1,1,1,0,Stuart Attwell,Tottenham Hotspur Stadium
+14025282,Premier League,20,1767539700,Fulham,Liverpool FC,2,2,1,0,Craig Pawson,Craven Cottage
+14025286,Premier League,20,1767547800,Manchester City,Chelsea,1,1,1,0,Michael Oliver,Etihad Stadium
+14025055,Premier League,21,1767729600,West Ham United,Nottingham Forest,1,2,1,0,Tony Harrington,London Stadium
+14025162,Premier League,15,1765033200,Everton,Nottingham Forest,3,0,2,0,Chris Kavanagh,Hill Dickinson Stadium
+14025174,Premier League,15,1765033200,Newcastle United,Burnley,2,1,2,0,Stuart Attwell,St James' Park
+14025177,Premier League,15,1765033200,Tottenham Hotspur,Brentford,2,0,2,0,Robert Jones,Tottenham Hotspur Stadium
+14025153,Premier League,15,1765033200,Bournemouth,Chelsea,0,0,0,0,Michael Oliver,Vitality Stadium
+14025171,Premier League,15,1765033200,Manchester City,Sunderland,3,0,2,0,Andy Madley,Etihad Stadium
+14025168,Premier League,15,1765042200,Leeds United,Liverpool FC,3,3,0,0,Anthony Taylor,Elland Road
+14025159,Premier League,15,1765116000,Brighton & Hove Albion,West Ham United,1,1,0,0,Simon Hooper,American Express Stadium
+14025165,Premier League,15,1765125000,Fulham,Crystal Palace,1,2,1,1,Samuel Barrott,Craven Cottage
+14912436,Premier League,15,1765224000,Wolverhampton,Manchester United,1,4,1,1,Michael Salisbury,Molineux Stadium
+14025192,Premier League,16,1765638000,Chelsea,Everton,2,0,2,0,Thomas Bramall,Stamford Bridge
+14025198,Premier League,16,1765638000,Liverpool FC,Brighton & Hove Albion,2,0,1,0,Craig Pawson,Anfield
+14025189,Premier League,16,1765647000,Burnley,Fulham,2,3,1,2,Michael Oliver,Turf Moor
+14025183,Premier League,16,1765656000,Arsenal,Wolverhampton,2,1,0,0,Robert Jones,Emirates Stadium
+14025207,Premier League,16,1765720800,Sunderland,Newcastle United,1,0,0,0,Peter Bankes,Stadium of Light
+14025210,Premier League,16,1765720800,West Ham United,Aston Villa,2,3,2,1,Anthony Taylor,London Stadium
+14025204,Premier League,16,1765720800,Nottingham Forest,Tottenham Hotspur,3,0,1,0,Samuel Barrott,City Ground
+14025195,Premier League,16,1765720800,Crystal Palace,Manchester City,0,3,0,1,Darren England,Selhurst Park
+14025186,Premier League,16,1765729800,Brentford,Leeds United,1,1,0,0,John Brooks,Brentford Community Stadium
+15035359,Premier League,16,1765828800,Manchester United,Bournemouth,4,4,2,1,Simon Hooper,Old Trafford
+14025228,Premier League,17,1766233800,Newcastle United,Chelsea,2,2,2,0,Andy Madley,St James' Park
+14025213,Premier League,17,1766242800,Bournemouth,Burnley,1,1,0,0,Chris Kavanagh,Vitality Stadium
+14025232,Premier League,17,1766242800,Wolverhampton,Brentford,0,2,0,0,Matt Donohue,Molineux Stadium
+14025218,Premier League,17,1766242800,Brighton & Hove Albion,Sunderland,0,0,0,0,Darren England,American Express Stadium
+14025226,Premier League,17,1766242800,Manchester City,West Ham United,3,0,2,0,Paul Tierney,Etihad Stadium
+14025230,Premier League,17,1766251800,Tottenham Hotspur,Liverpool FC,1,2,0,0,John Brooks,Tottenham Hotspur Stadium
+14025224,Premier League,17,1766260800,Leeds United,Crystal Palace,4,1,2,0,Thomas Bramall,Elland Road
+14025220,Premier League,17,1766260800,Everton,Arsenal,0,1,0,1,Samuel Barrott,Hill Dickinson Stadium
+14025216,Premier League,17,1766334600,Aston Villa,Manchester United,2,1,1,1,Michael Oliver,Villa Park
+14907281,Premier League,17,1766433600,Fulham,Nottingham Forest,1,0,1,0,Anthony Taylor,Craven Cottage
+14025246,Premier League,18,1766779200,Manchester United,Newcastle United,1,0,1,0,Anthony Taylor,Old Trafford
+14025075,Premier League,12,1763823600,Fulham,Sunderland,1,0,0,0,Darren England,Craven Cottage
+14025090,Premier League,12,1763823600,Wolverhampton,Crystal Palace,0,2,0,0,Anthony Taylor,Molineux Stadium
+14025069,Premier League,12,1763823600,Brighton & Hove Albion,Brentford,2,1,0,1,John Brooks,American Express Stadium
+14025063,Premier League,12,1763823600,Bournemouth,West Ham United,2,2,0,2,Thomas Bramall,Vitality Stadium
+14025081,Premier League,12,1763823600,Liverpool FC,Nottingham Forest,0,3,0,1,Andy Madley,Anfield
+14025087,Premier League,12,1763832600,Newcastle United,Manchester City,2,1,0,0,Samuel Barrott,St James' Park
+14025078,Premier League,12,1763906400,Leeds United,Aston Villa,1,2,1,0,Robert Jones,Elland Road
+14025066,Premier League,12,1763915400,Arsenal,Tottenham Hotspur,4,1,2,0,Michael Oliver,Emirates Stadium
+14723574,Premier League,12,1764014400,Manchester United,Everton,0,1,0,1,Tony Harrington,Old Trafford
+14025096,Premier League,13,1764428400,Brentford,Burnley,3,1,0,0,Samuel Barrott,Brentford Community Stadium
+14025114,Premier League,13,1764428400,Sunderland,Bournemouth,3,2,1,2,Tim Robinson,Stadium of Light
+14025108,Premier League,13,1764428400,Manchester City,Leeds United,3,2,2,0,Peter Bankes,Etihad Stadium
+14025105,Premier League,13,1764437400,Everton,Newcastle United,1,4,0,3,Craig Pawson,Hill Dickinson Stadium
+14025117,Premier League,13,1764446400,Tottenham Hotspur,Fulham,1,2,0,2,Stuart Attwell,Tottenham Hotspur Stadium
+14025102,Premier League,13,1764504000,Crystal Palace,Manchester United,1,2,1,0,Robert Jones,Selhurst Park
+14025111,Premier League,13,1764511500,Nottingham Forest,Brighton & Hove Albion,0,2,0,1,Michael Oliver,City Ground
+14025093,Premier League,13,1764511500,Aston Villa,Wolverhampton,1,0,0,0,Chris Kavanagh,Villa Park
+14025120,Premier League,13,1764511500,West Ham United,Liverpool FC,0,2,0,0,Darren England,London Stadium
+14025099,Premier League,13,1764520200,Chelsea,Arsenal,1,1,0,0,Anthony Taylor,Stamford Bridge
+14025123,Premier League,14,1764703800,Bournemouth,Everton,0,1,0,0,Michael Salisbury,Vitality Stadium
+14025135,Premier League,14,1764703800,Fulham,Manchester City,4,5,1,3,Craig Pawson,Craven Cottage
+14025141,Premier League,14,1764706500,Newcastle United,Tottenham Hotspur,2,2,0,0,Thomas Bramall,St James' Park
+14025132,Premier League,14,1764790200,Burnley,Crystal Palace,0,1,0,1,Thomas Kirk,Turf Moor
+14025144,Premier League,14,1764790200,Wolverhampton,Nottingham Forest,0,1,0,0,Tim Robinson,Molineux Stadium
+14025129,Premier League,14,1764790200,Brighton & Hove Albion,Aston Villa,3,4,2,2,Andy Madley,American Express Stadium
+14025126,Premier League,14,1764790200,Arsenal,Brentford,2,0,1,0,Tony Harrington,Emirates Stadium
+14025138,Premier League,14,1764792900,Leeds United,Chelsea,3,1,2,0,Darren England,Elland Road
+14025147,Premier League,14,1764792900,Liverpool FC,Sunderland,1,1,0,0,Stuart Attwell,Anfield
+14025150,Premier League,14,1764878400,Manchester United,West Ham United,1,1,0,0,Andrew Kitchen,Old Trafford
+14025156,Premier League,15,1765024200,Aston Villa,Arsenal,2,1,1,0,Peter Bankes,Villa Park
+14025269,Premier League,9,1761400800,Newcastle United,Fulham,2,1,1,0,Tony Harrington,St James' Park
+14025261,Premier League,9,1761400800,Chelsea,Sunderland,1,2,1,1,Andy Madley,Stamford Bridge
+14025267,Premier League,9,1761409800,Manchester United,Brighton & Hove Albion,4,2,2,0,Anthony Taylor,Old Trafford
+14025259,Premier League,9,1761418800,Brentford,Liverpool FC,3,2,2,1,Simon Hooper,Brentford Community Stadium
+14025271,Premier League,9,1761487200,Wolverhampton,Burnley,2,3,2,2,Peter Bankes,Molineux Stadium
+14025253,Premier League,9,1761487200,Bournemouth,Nottingham Forest,2,0,2,0,Samuel Barrott,Vitality Stadium
+14025255,Premier League,9,1761487200,Arsenal,Crystal Palace,1,0,1,0,Thomas Bramall,Emirates Stadium
+14025257,Premier League,9,1761487200,Aston Villa,Manchester City,1,0,1,0,Michael Oliver,Villa Park
+14025263,Premier League,9,1761496200,Everton,Tottenham Hotspur,0,3,0,2,Craig Pawson,Hill Dickinson Stadium
+14025279,Premier League,10,1762009200,Fulham,Wolverhampton,3,0,1,0,John Brooks,Craven Cottage
+14025277,Premier League,10,1762009200,Crystal Palace,Brentford,2,0,1,0,Peter Bankes,Selhurst Park
+14025273,Premier League,10,1762009200,Brighton & Hove Albion,Leeds United,3,0,1,0,Michael Oliver,American Express Stadium
+14025275,Premier League,10,1762009200,Burnley,Arsenal,0,2,0,2,Chris Kavanagh,Turf Moor
+14025285,Premier League,10,1762009200,Nottingham Forest,Manchester United,2,2,0,1,Darren England,City Ground
+14025289,Premier League,10,1762018200,Tottenham Hotspur,Chelsea,0,1,0,1,Jarred Gillett,Tottenham Hotspur Stadium
+14025281,Premier League,10,1762027200,Liverpool FC,Aston Villa,2,0,1,0,Stuart Attwell,Anfield
+14025291,Premier League,10,1762092000,West Ham United,Newcastle United,3,1,2,1,Robert Jones,London Stadium
+14025283,Premier League,10,1762101000,Manchester City,Bournemouth,3,1,2,1,Anthony Taylor,Etihad Stadium
+14723615,Premier League,10,1762200000,Sunderland,Everton,1,1,0,1,Thomas Bramall,Stadium of Light
+14025057,Premier League,11,1762605000,Tottenham Hotspur,Manchester United,2,2,0,1,Samuel Barrott,Tottenham Hotspur Stadium
+14025043,Premier League,11,1762614000,Everton,Fulham,2,0,1,0,Andy Madley,Hill Dickinson Stadium
+14025060,Premier League,11,1762614000,West Ham United,Burnley,3,2,1,1,Michael Salisbury,London Stadium
+14025054,Premier League,11,1762623000,Sunderland,Arsenal,2,2,1,0,Craig Pawson,Stadium of Light
+14025023,Premier League,11,1762632000,Chelsea,Wolverhampton,3,0,0,0,Andrew Kitchen,Stamford Bridge
+14025051,Premier League,11,1762696800,Nottingham Forest,Leeds United,3,1,1,1,Jarred Gillett,City Ground
+14025033,Premier League,11,1762696800,Crystal Palace,Brighton & Hove Albion,0,0,0,0,Tim Robinson,Selhurst Park
+14025014,Premier League,11,1762696800,Aston Villa,Bournemouth,4,0,2,0,John Brooks,Villa Park
+14025017,Premier League,11,1762696800,Brentford,Newcastle United,3,1,0,1,Stuart Attwell,Brentford Community Stadium
+14025048,Premier League,11,1762705800,Manchester City,Liverpool FC,3,0,2,0,Chris Kavanagh,Etihad Stadium
+14025072,Premier League,12,1763814600,Burnley,Chelsea,0,2,0,1,Peter Bankes,Turf Moor
+14025196,Premier League,6,1758981600,Leeds United,Bournemouth,2,2,1,1,Michael Oliver,Elland Road
+14025187,Premier League,6,1758981600,Chelsea,Brighton & Hove Albion,1,3,1,0,Simon Hooper,Stamford Bridge
+14025190,Premier League,6,1758981600,Crystal Palace,Liverpool FC,2,1,1,0,Chris Kavanagh,Selhurst Park
+14025199,Premier League,6,1758981600,Manchester City,Burnley,5,1,1,1,Robert Jones,Etihad Stadium
+14025205,Premier League,6,1758990600,Nottingham Forest,Sunderland,0,1,0,1,Tony Harrington,City Ground
+14025208,Premier League,6,1758999600,Tottenham Hotspur,Wolverhampton,1,1,0,0,Michael Salisbury,Tottenham Hotspur Stadium
+14025181,Premier League,6,1759064400,Aston Villa,Fulham,3,1,1,1,,Villa Park
+14025202,Premier League,6,1759073400,Newcastle United,Arsenal,1,2,1,0,,St James' Park
+14311407,Premier League,6,1759172400,Everton,West Ham United,1,1,1,0,,Hill Dickinson Stadium
+14025211,Premier League,7,1759518000,Bournemouth,Fulham,3,1,0,0,,Vitality Stadium
+14025225,Premier League,7,1759577400,Leeds United,Tottenham Hotspur,1,2,1,1,,Elland Road
+14025214,Premier League,7,1759586400,Arsenal,West Ham United,2,0,1,0,,Emirates Stadium
+14025227,Premier League,7,1759586400,Manchester United,Sunderland,2,0,2,0,,Old Trafford
+14025221,Premier League,7,1759595400,Chelsea,Liverpool FC,2,1,1,0,,Stamford Bridge
+14025223,Premier League,7,1759669200,Everton,Crystal Palace,2,1,0,1,,Hill Dickinson Stadium
+14025231,Premier League,7,1759669200,Wolverhampton,Brighton & Hove Albion,1,1,1,0,,Molineux Stadium
+14025217,Premier League,7,1759669200,Aston Villa,Burnley,2,1,1,0,,Villa Park
+14025229,Premier League,7,1759669200,Newcastle United,Nottingham Forest,2,0,0,0,,St James' Park
+14025219,Premier League,7,1759678200,Brentford,Manchester City,0,1,0,1,,Brentford Community Stadium
+14025245,Premier League,8,1760787000,Nottingham Forest,Chelsea,0,3,0,0,,City Ground
+14025235,Premier League,8,1760796000,Burnley,Leeds United,2,0,1,0,,Turf Moor
+14025247,Premier League,8,1760796000,Sunderland,Wolverhampton,2,0,1,0,,Stadium of Light
+14025237,Premier League,8,1760796000,Crystal Palace,Bournemouth,3,3,0,2,,Selhurst Park
+14025233,Premier League,8,1760796000,Brighton & Hove Albion,Newcastle United,2,1,1,0,,American Express Stadium
+14025243,Premier League,8,1760796000,Manchester City,Everton,2,0,0,0,,Etihad Stadium
+14025239,Premier League,8,1760805000,Fulham,Arsenal,0,1,0,0,,Craven Cottage
+14025249,Premier League,8,1760878800,Tottenham Hotspur,Aston Villa,1,2,1,1,,Tottenham Hotspur Stadium
+14025241,Premier League,8,1760887800,Liverpool FC,Manchester United,1,2,0,1,,Anfield
+14504827,Premier League,8,1760986800,West Ham United,Brentford,0,2,0,1,,London Stadium
+14025265,Premier League,9,1761332400,Leeds United,West Ham United,2,1,2,0,,Elland Road
+12436564,Premier League,36,1746885600,Ipswich Town,Brentford,0,1,0,1,Samuel Barrott,Portman Road Stadium
+12436566,Premier League,36,1746885600,Fulham,Everton,1,3,1,1,Darren England,Craven Cottage
+12436581,Premier League,36,1746885600,Wolverhampton,Brighton & Hove Albion,0,2,0,1,Michael Oliver,Molineux Stadium
+12436575,Premier League,36,1746885600,Southampton,Manchester City,0,0,0,0,Tim Robinson,St. Mary's Stadium
+12436570,Premier League,36,1746894600,Bournemouth,Aston Villa,0,1,0,1,Stuart Attwell,Vitality Stadium
+12436573,Premier League,36,1746961200,Newcastle United,Chelsea,2,0,1,0,John Brooks,St James' Park
+12436574,Premier League,36,1746969300,Nottingham Forest,Leicester City,2,2,1,1,Tony Harrington,City Ground
+12436583,Premier League,36,1746969300,Tottenham Hotspur,Crystal Palace,0,2,0,1,Chris Kavanagh,Tottenham Hotspur Stadium
+12436569,Premier League,36,1746969300,Manchester United,West Ham United,0,2,0,1,Jarred Gillett,Old Trafford
+12436568,Premier League,36,1746977400,Liverpool FC,Arsenal,2,2,2,0,Anthony Taylor,Anfield
+12436577,Premier League,37,1747420200,Aston Villa,Tottenham Hotspur,2,0,0,0,Peter Bankes,Villa Park
+12436582,Premier League,37,1747422900,Chelsea,Manchester United,1,0,0,0,Chris Kavanagh,Stamford Bridge
+12436579,Premier League,37,1747566000,Everton,Southampton,2,0,2,0,Michael Oliver,Goodison Park
+12436533,Premier League,37,1747574100,West Ham United,Nottingham Forest,1,2,0,1,Samuel Barrott,London Stadium
+12436586,Premier League,37,1747576800,Brentford,Fulham,2,3,2,1,Jarred Gillett,Brentford Community Stadium
+12436534,Premier League,37,1747576800,Leicester City,Ipswich Town,2,0,1,0,Andrew Kitchen,King Power Stadium
+12436585,Premier League,37,1747582200,Arsenal,Newcastle United,1,0,0,0,Simon Hooper,Emirates Stadium
+12436590,Premier League,37,1747681200,Brighton & Hove Albion,Liverpool FC,3,2,1,2,Andy Madley,American Express Stadium
+12436592,Premier League,37,1747767600,Crystal Palace,Wolverhampton,4,2,2,1,David Webb,Selhurst Park
+13854588,Premier League,37,1747767600,Manchester City,Bournemouth,3,1,2,0,Thomas Bramall,Etihad Stadium
+12436542,Premier League,38,1748185200,Wolverhampton,Brentford,1,1,0,1,Craig Pawson,Molineux Stadium
+12436536,Premier League,38,1748185200,Bournemouth,Leicester City,2,0,0,0,Lewis Smith,Vitality Stadium
+12436538,Premier League,38,1748185200,Ipswich Town,West Ham United,1,3,0,1,Tim Robinson,Portman Road Stadium
+12436541,Premier League,38,1748185200,Newcastle United,Everton,0,1,0,0,Tony Harrington,St James' Park
+12436557,Premier League,38,1748185200,Tottenham Hotspur,Brighton & Hove Albion,1,4,1,0,Robert Jones,Tottenham Hotspur Stadium
+12436556,Premier League,38,1748185200,Nottingham Forest,Chelsea,0,1,0,0,Anthony Taylor,City Ground
+12436549,Premier League,38,1748185200,Southampton,Arsenal,1,2,0,1,Darren Bond,St. Mary's Stadium
+12436548,Premier League,38,1748185200,Liverpool FC,Crystal Palace,1,1,0,1,Darren England,Anfield
+12436540,Premier League,38,1748185200,Manchester United,Aston Villa,2,0,0,0,Thomas Bramall,Old Trafford
+12436559,Premier League,38,1748185200,Fulham,Manchester City,0,2,0,1,Andy Madley,Craven Cottage
+12436616,Premier League,33,1745071200,Crystal Palace,Bournemouth,0,0,0,0,Samuel Barrott,Selhurst Park
+12436554,Premier League,33,1745071200,West Ham United,Southampton,1,1,0,0,Andrew Kitchen,London Stadium
+12436619,Premier League,33,1745071200,Brentford,Brighton & Hove Albion,4,2,1,1,Tim Robinson,Brentford Community Stadium
+12436628,Premier League,33,1745071200,Everton,Manchester City,0,2,0,0,Simon Hooper,Goodison Park
+12436615,Premier League,33,1745080200,Aston Villa,Newcastle United,4,1,1,1,Jarred Gillett,Villa Park
+12436618,Premier League,33,1745154000,Fulham,Chelsea,1,2,1,0,Anthony Taylor,Craven Cottage
+12436620,Premier League,33,1745154000,Ipswich Town,Arsenal,0,4,0,2,Chris Kavanagh,Portman Road Stadium
+12436622,Premier League,33,1745154000,Manchester United,Wolverhampton,0,1,0,0,Robert Jones,Old Trafford
+12436626,Premier League,33,1745163000,Leicester City,Liverpool FC,0,1,0,0,Stuart Attwell,King Power Stadium
+12436537,Premier League,33,1745262000,Tottenham Hotspur,Nottingham Forest,1,2,0,2,Peter Bankes,Tottenham Hotspur Stadium
+12436551,Premier League,34,1745348400,Manchester City,Aston Villa,2,1,1,1,Craig Pawson,Etihad Stadium
+12436547,Premier League,34,1745434800,Arsenal,Crystal Palace,2,2,2,1,Michael Salisbury,Emirates Stadium
+12436550,Premier League,34,1745667000,Chelsea,Everton,1,0,1,0,Chris Kavanagh,Stamford Bridge
+12436539,Premier League,34,1745676000,Southampton,Fulham,1,2,1,0,Tony Harrington,St. Mary's Stadium
+12436558,Premier League,34,1745676000,Wolverhampton,Leicester City,3,0,1,0,Samuel Barrott,Molineux Stadium
+12436546,Premier League,34,1745676000,Brighton & Hove Albion,West Ham United,3,2,1,0,Darren England,American Express Stadium
+12436545,Premier League,34,1745676000,Newcastle United,Ipswich Town,3,0,1,0,Michael Salisbury,St James' Park
+12436535,Premier League,34,1745758800,Bournemouth,Manchester United,1,1,1,0,Peter Bankes,Vitality Stadium
+12436544,Premier League,34,1745767800,Liverpool FC,Tottenham Hotspur,5,1,3,1,Thomas Bramall,Anfield
+12436552,Premier League,34,1746124200,Nottingham Forest,Brentford,0,2,0,1,Darren England,City Ground
+12436562,Premier League,35,1746212400,Manchester City,Wolverhampton,1,0,1,0,Peter Bankes,Etihad Stadium
+12436553,Premier League,35,1746271800,Aston Villa,Fulham,1,0,1,0,Robert Jones,Villa Park
+12436572,Premier League,35,1746280800,Everton,Ipswich Town,2,2,2,1,Lewis Smith,Goodison Park
+12436571,Premier League,35,1746280800,Leicester City,Southampton,2,0,2,0,David Webb,King Power Stadium
+12436543,Premier League,35,1746289800,Arsenal,Bournemouth,1,2,1,0,Jarred Gillett,Emirates Stadium
+12436567,Premier League,35,1746363600,Brighton & Hove Albion,Newcastle United,1,1,1,0,Craig Pawson,American Express Stadium
+12436565,Premier League,35,1746363600,West Ham United,Tottenham Hotspur,1,1,1,1,Michael Oliver,London Stadium
+12436560,Premier League,35,1746363600,Brentford,Manchester United,4,3,2,1,Anthony Taylor,Brentford Community Stadium
+12436563,Premier League,35,1746372600,Chelsea,Liverpool FC,3,1,1,0,Simon Hooper,Stamford Bridge
+12436561,Premier League,35,1746471600,Crystal Palace,Nottingham Forest,1,1,0,0,Andy Madley,Selhurst Park
+12436580,Premier League,30,1743533100,Arsenal,Fulham,2,1,1,0,John Brooks,Emirates Stadium
+12436591,Premier League,30,1743534000,Nottingham Forest,Manchester United,1,0,1,0,Jarred Gillett,City Ground
+12436576,Premier League,30,1743619500,Bournemouth,Ipswich Town,1,2,0,1,Robert Jones,Vitality Stadium
+12436588,Premier League,30,1743619500,Southampton,Crystal Palace,1,1,1,0,Andy Madley,St. Mary's Stadium
+12436600,Premier League,30,1743619500,Newcastle United,Brentford,2,1,1,0,Peter Bankes,St James' Park
+12436584,Premier League,30,1743619500,Brighton & Hove Albion,Aston Villa,0,3,0,0,Stuart Attwell,American Express Stadium
+12436594,Premier League,30,1743619500,Manchester City,Leicester City,2,0,2,0,Darren England,Etihad Stadium
+12436593,Premier League,30,1743620400,Liverpool FC,Everton,1,0,0,0,Samuel Barrott,Anfield
+12436587,Premier League,30,1743706800,Chelsea,Tottenham Hotspur,1,0,0,0,Craig Pawson,Stamford Bridge
+12436596,Premier League,31,1743852600,Everton,Arsenal,1,1,0,1,Darren England,Goodison Park
+12436601,Premier League,31,1743861600,Ipswich Town,Wolverhampton,1,2,1,0,Peter Bankes,Portman Road Stadium
+12436595,Premier League,31,1743861600,Crystal Palace,Brighton & Hove Albion,2,1,1,1,Anthony Taylor,Selhurst Park
+12436604,Premier League,31,1743861600,West Ham United,Bournemouth,2,2,0,1,Tim Robinson,London Stadium
+12436597,Premier League,31,1743870600,Aston Villa,Nottingham Forest,2,1,2,0,Simon Hooper,Villa Park
+12436606,Premier League,31,1743944400,Tottenham Hotspur,Southampton,3,1,2,0,Michael Salisbury,Tottenham Hotspur Stadium
+12436589,Premier League,31,1743944400,Brentford,Chelsea,0,0,0,0,Michael Oliver,Brentford Community Stadium
+12436598,Premier League,31,1743944400,Fulham,Liverpool FC,3,2,3,1,Chris Kavanagh,Craven Cottage
+12436602,Premier League,31,1743953400,Manchester United,Manchester City,0,0,0,0,John Brooks,Old Trafford
+13560219,Premier League,31,1744052400,Leicester City,Newcastle United,0,3,0,3,Robert Jones,King Power Stadium
+12436610,Premier League,32,1744457400,Manchester City,Crystal Palace,5,2,2,2,Jarred Gillett,Etihad Stadium
+12436613,Premier League,32,1744466400,Nottingham Forest,Everton,0,1,0,0,Craig Pawson,City Ground
+12436607,Premier League,32,1744466400,Brighton & Hove Albion,Leicester City,2,2,1,1,Darren Bond,American Express Stadium
+12436614,Premier League,32,1744466400,Southampton,Aston Villa,0,3,0,0,Thomas Bramall,St. Mary's Stadium
+12436608,Premier League,32,1744475400,Arsenal,Brentford,1,1,0,0,Simon Hooper,Emirates Stadium
+12436617,Premier League,32,1744549200,Wolverhampton,Tottenham Hotspur,4,2,2,0,Anthony Taylor,Molineux Stadium
+12436609,Premier League,32,1744549200,Chelsea,Ipswich Town,2,2,0,2,Stuart Attwell,Stamford Bridge
+12436612,Premier League,32,1744549200,Liverpool FC,West Ham United,2,1,1,0,Andy Madley,Anfield
+12436611,Premier League,32,1744558200,Newcastle United,Manchester United,4,1,1,1,Chris Kavanagh,St James' Park
+13560222,Premier League,32,1744657200,Bournemouth,Fulham,1,0,1,0,Michael Oliver,Vitality Stadium
+12437031,Premier League,29,1744828200,Newcastle United,Crystal Palace,5,0,4,0,Darren England,St James' Park
+12436627,Premier League,26,1740328200,Manchester City,Liverpool FC,0,2,0,2,Anthony Taylor,Etihad Stadium
+12436981,Premier League,27,1740511800,Wolverhampton,Fulham,1,2,1,1,Peter Bankes,Molineux Stadium
+12436970,Premier League,27,1740511800,Brighton & Hove Albion,Bournemouth,2,1,1,0,Michael Oliver,American Express Stadium
+12436983,Premier League,27,1740511800,Crystal Palace,Aston Villa,4,1,1,0,Samuel Barrott,Selhurst Park
+12436986,Premier League,27,1740514500,Chelsea,Southampton,4,0,3,0,Thomas Bramall,Stamford Bridge
+12436968,Premier League,27,1740598200,Brentford,Everton,1,1,1,0,Simon Hooper,Brentford Community Stadium
+12436974,Premier League,27,1740598200,Nottingham Forest,Arsenal,0,0,0,0,Andy Madley,City Ground
+12436991,Premier League,27,1740598200,Manchester United,Ipswich Town,3,2,2,2,Darren England,Old Trafford
+12436975,Premier League,27,1740598200,Tottenham Hotspur,Manchester City,0,1,0,1,Jarred Gillett,Tottenham Hotspur Stadium
+12436988,Premier League,27,1740600900,Liverpool FC,Newcastle United,2,0,1,0,Stuart Attwell,Anfield
+13365051,Premier League,27,1740686400,West Ham United,Leicester City,2,0,2,0,Anthony Taylor,London Stadium
+12437007,Premier League,28,1741437000,Nottingham Forest,Manchester City,1,0,0,0,Chris Kavanagh,City Ground
+12437000,Premier League,28,1741446000,Crystal Palace,Ipswich Town,1,0,0,0,Simon Hooper,Selhurst Park
+12436996,Premier League,28,1741446000,Brighton & Hove Albion,Fulham,2,1,1,1,Samuel Barrott,American Express Stadium
+12437003,Premier League,28,1741446000,Liverpool FC,Southampton,3,1,0,1,Lewis Smith,Anfield
+12436994,Premier League,28,1741455000,Brentford,Aston Villa,0,1,0,0,Jarred Gillett,Brentford Community Stadium
+12437012,Premier League,28,1741464000,Wolverhampton,Everton,1,1,1,1,Stuart Attwell,Molineux Stadium
+12437009,Premier League,28,1741528800,Tottenham Hotspur,Bournemouth,2,2,0,1,John Brooks,Tottenham Hotspur Stadium
+12436998,Premier League,28,1741528800,Chelsea,Leicester City,1,0,0,0,Tim Robinson,Stamford Bridge
+12437005,Premier League,28,1741537800,Manchester United,Arsenal,1,1,1,0,Anthony Taylor,Old Trafford
+12437010,Premier League,28,1741636800,West Ham United,Newcastle United,0,1,0,0,Michael Salisbury,London Stadium
+12436578,Premier League,29,1742050800,Southampton,Wolverhampton,1,2,0,1,Robert Jones,St. Mary's Stadium
+12437025,Premier League,29,1742050800,Ipswich Town,Nottingham Forest,2,4,0,3,Michael Salisbury,Portman Road Stadium
+12437021,Premier League,29,1742050800,Everton,West Ham United,1,1,0,0,Darren Bond,Goodison Park
+12437029,Premier League,29,1742050800,Manchester City,Brighton & Hove Albion,2,2,2,1,Simon Hooper,Etihad Stadium
+12437014,Premier League,29,1742059800,Bournemouth,Brentford,1,2,1,1,Craig Pawson,Vitality Stadium
+12437023,Premier League,29,1742131800,Fulham,Tottenham Hotspur,2,0,0,0,Andy Madley,Craven Cottage
+12437017,Premier League,29,1742131800,Arsenal,Chelsea,1,0,1,0,Chris Kavanagh,Emirates Stadium
+12437027,Premier League,29,1742151600,Leicester City,Manchester United,0,3,0,1,Thomas Bramall,King Power Stadium
+12436599,Premier League,30,1743533100,Wolverhampton,West Ham United,1,0,1,0,Tony Harrington,Molineux Stadium
+12436924,Premier League,24,1738422000,Ipswich Town,Southampton,1,2,1,1,Michael Oliver,Portman Road Stadium
+12436921,Premier League,24,1738422000,Everton,Leicester City,4,0,3,0,Darren Bond,Goodison Park
+12436928,Premier League,24,1738422000,Newcastle United,Fulham,1,2,1,0,Chris Kavanagh,St James' Park
+12436911,Premier League,24,1738422000,Bournemouth,Liverpool FC,0,2,0,1,Darren England,Vitality Stadium
+12436932,Premier League,24,1738431000,Wolverhampton,Aston Villa,2,0,1,0,Andy Madley,Molineux Stadium
+12436916,Premier League,24,1738504800,Brentford,Tottenham Hotspur,0,2,0,1,Jarred Gillett,Brentford Community Stadium
+12436925,Premier League,24,1738504800,Manchester United,Crystal Palace,0,2,0,0,John Brooks,Old Trafford
+12436913,Premier League,24,1738513800,Arsenal,Manchester City,5,1,1,0,Peter Bankes,Emirates Stadium
+12436919,Premier League,24,1738612800,Chelsea,West Ham United,2,1,0,1,Stuart Attwell,Stamford Bridge
+13344418,Premier League,15,1739388600,Everton,Liverpool FC,2,2,1,1,Michael Oliver,Goodison Park
+12436937,Premier League,25,1739563200,Brighton & Hove Albion,Chelsea,3,0,2,0,Chris Kavanagh,American Express Stadium
+12436943,Premier League,25,1739622600,Leicester City,Arsenal,0,2,0,0,Samuel Barrott,King Power Stadium
+12436950,Premier League,25,1739631600,Southampton,Bournemouth,1,3,0,2,Jarred Gillett,St. Mary's Stadium
+12436940,Premier League,25,1739631600,Fulham,Nottingham Forest,2,1,1,1,Thomas Bramall,Craven Cottage
+12436956,Premier League,25,1739631600,West Ham United,Brentford,0,1,0,1,Darren England,London Stadium
+12436934,Premier League,25,1739631600,Aston Villa,Ipswich Town,1,1,0,0,Robert Jones,Villa Park
+12436948,Premier League,25,1739631600,Manchester City,Newcastle United,4,0,3,0,Andy Madley,Etihad Stadium
+12436939,Premier League,25,1739640600,Crystal Palace,Everton,1,2,0,1,Anthony Taylor,Selhurst Park
+12436945,Premier League,25,1739714400,Liverpool FC,Wolverhampton,2,1,2,0,Simon Hooper,Anfield
+12436952,Premier League,25,1739723400,Tottenham Hotspur,Manchester United,1,0,1,0,Peter Bankes,Tottenham Hotspur Stadium
+12437019,Premier League,29,1739993400,Aston Villa,Liverpool FC,2,2,2,1,Craig Pawson,Villa Park
+12436623,Premier League,26,1740168000,Leicester City,Brentford,0,4,0,3,Tony Harrington,King Power Stadium
+12436625,Premier League,26,1740227400,Everton,Manchester United,2,2,2,0,Andy Madley,Goodison Park
+12436958,Premier League,26,1740236400,Bournemouth,Wolverhampton,0,1,0,1,Michael Salisbury,Vitality Stadium
+12436624,Premier League,26,1740236400,Fulham,Crystal Palace,0,2,0,1,Robert Jones,Craven Cottage
+12436965,Premier League,26,1740236400,Southampton,Brighton & Hove Albion,0,4,0,1,Darren Bond,St. Mary's Stadium
+12436629,Premier League,26,1740236400,Ipswich Town,Tottenham Hotspur,1,4,1,2,Tim Robinson,Portman Road Stadium
+12436960,Premier League,26,1740236400,Arsenal,West Ham United,0,1,0,1,Craig Pawson,Emirates Stadium
+12436621,Premier League,26,1740245400,Aston Villa,Chelsea,2,1,0,1,Michael Oliver,Villa Park
+12436963,Premier League,26,1740319200,Newcastle United,Nottingham Forest,4,3,4,1,Jarred Gillett,St James' Park
+12436531,Premier League,21,1736883000,Chelsea,Bournemouth,2,2,1,0,Robert Jones,Stamford Bridge
+12436436,Premier League,21,1736883000,Brentford,Manchester City,2,2,0,0,Anthony Taylor,Brentford Community Stadium
+12436526,Premier League,21,1736884800,Nottingham Forest,Liverpool FC,1,1,1,0,Chris Kavanagh,City Ground
+12436527,Premier League,21,1736969400,Leicester City,Crystal Palace,0,2,0,0,Andy Madley,King Power Stadium
+12436434,Premier League,21,1736969400,Everton,Aston Villa,0,1,0,0,Samuel Barrott,Goodison Park
+12436529,Premier League,21,1736969400,Newcastle United,Wolverhampton,3,0,1,0,Darren England,St James' Park
+12436511,Premier League,21,1736971200,Arsenal,Tottenham Hotspur,2,1,2,1,Simon Hooper,Emirates Stadium
+12436524,Premier League,21,1737055800,Ipswich Town,Brighton & Hove Albion,0,2,0,0,Tony Harrington,Portman Road Stadium
+12436516,Premier League,21,1737057600,Manchester United,Southampton,3,1,0,1,John Brooks,Old Trafford
+12436885,Premier League,22,1737203400,Newcastle United,Bournemouth,1,4,1,2,Stuart Attwell,St James' Park
+12436442,Premier League,22,1737212400,Leicester City,Fulham,0,2,0,0,Michael Salisbury,King Power Stadium
+12436889,Premier League,22,1737212400,West Ham United,Crystal Palace,0,2,0,0,Thomas Bramall,London Stadium
+12436440,Premier League,22,1737212400,Brentford,Liverpool FC,0,2,0,0,Andy Madley,Brentford Community Stadium
+12436443,Premier League,22,1737221400,Arsenal,Aston Villa,2,2,1,0,Chris Kavanagh,Emirates Stadium
+12436887,Premier League,22,1737295200,Nottingham Forest,Southampton,3,2,3,0,Anthony Taylor,City Ground
+12436448,Premier League,22,1737295200,Everton,Tottenham Hotspur,3,2,3,0,Darren England,Goodison Park
+12436883,Premier League,22,1737295200,Manchester United,Brighton & Hove Albion,1,3,1,1,Peter Bankes,Old Trafford
+12436439,Premier League,22,1737304200,Ipswich Town,Manchester City,0,6,0,3,Samuel Barrott,Portman Road Stadium
+12436455,Premier League,22,1737403200,Chelsea,Wolverhampton,3,1,1,1,Simon Hooper,Stamford Bridge
+12436891,Premier League,23,1737817200,Bournemouth,Nottingham Forest,5,0,1,0,Craig Pawson,Vitality Stadium
+12436895,Premier League,23,1737817200,Brighton & Hove Albion,Everton,0,1,0,1,Tim Robinson,American Express Stadium
+12436905,Premier League,23,1737817200,Southampton,Newcastle United,1,3,1,2,Samuel Barrott,St. Mary's Stadium
+12436909,Premier League,23,1737817200,Wolverhampton,Arsenal,0,1,0,0,Michael Oliver,Molineux Stadium
+12436901,Premier League,23,1737817200,Liverpool FC,Ipswich Town,4,1,3,0,Michael Salisbury,Anfield
+12436903,Premier League,23,1737826200,Manchester City,Chelsea,3,1,1,1,John Brooks,Etihad Stadium
+12436897,Premier League,23,1737900000,Crystal Palace,Brentford,1,2,0,0,Tony Harrington,Selhurst Park
+12436907,Premier League,23,1737900000,Tottenham Hotspur,Leicester City,1,2,1,0,Robert Jones,Tottenham Hotspur Stadium
+12436893,Premier League,23,1737909000,Aston Villa,West Ham United,1,1,1,0,Peter Bankes,Villa Park
+12436899,Premier League,23,1737918000,Fulham,Manchester United,0,1,0,0,Anthony Taylor,Craven Cottage
+12436930,Premier League,24,1738413000,Nottingham Forest,Brighton & Hove Albion,7,0,3,0,Simon Hooper,City Ground
+12436476,Premier League,18,1735225200,Bournemouth,Crystal Palace,0,0,0,0,Thomas Bramall,Vitality Stadium
+12436480,Premier League,18,1735225200,Southampton,West Ham United,0,1,0,0,Lewis Smith,St. Mary's Stadium
+12436477,Premier League,18,1735225200,Newcastle United,Aston Villa,3,0,1,0,Anthony Taylor,St James' Park
+12436479,Premier League,18,1735225200,Nottingham Forest,Tottenham Hotspur,1,0,1,0,Craig Pawson,City Ground
+12436473,Premier League,18,1735225200,Chelsea,Fulham,1,2,1,0,Samuel Barrott,Stamford Bridge
+12436482,Premier League,18,1735234200,Wolverhampton,Manchester United,2,0,0,0,Tony Harrington,Molineux Stadium
+12436474,Premier League,18,1735243200,Liverpool FC,Leicester City,3,1,1,1,Darren Bond,Anfield
+12436475,Premier League,18,1735327800,Brighton & Hove Albion,Brentford,0,0,0,0,Andy Madley,American Express Stadium
+12436472,Premier League,18,1735330500,Arsenal,Ipswich Town,1,0,1,0,Darren England,Emirates Stadium
+12436512,Premier League,19,1735482600,Leicester City,Manchester City,0,2,0,1,Michael Oliver,King Power Stadium
+12436532,Premier League,19,1735484400,Crystal Palace,Southampton,2,1,1,1,Michael Salisbury,Selhurst Park
+12436515,Premier League,19,1735484400,Fulham,Bournemouth,2,2,1,0,Robert Jones,Craven Cottage
+12436517,Premier League,19,1735484400,Everton,Nottingham Forest,0,2,0,1,Tony Harrington,Goodison Park
+12436521,Premier League,19,1735484400,Tottenham Hotspur,Wolverhampton,2,2,2,1,Chris Kavanagh,Tottenham Hotspur Stadium
+12436513,Premier League,19,1735492500,West Ham United,Liverpool FC,0,5,0,3,Anthony Taylor,London Stadium
+12436530,Premier League,19,1735587900,Aston Villa,Brighton & Hove Albion,2,2,1,1,Craig Pawson,Villa Park
+12436510,Premier League,19,1735587900,Ipswich Town,Chelsea,2,0,1,0,John Brooks,Portman Road Stadium
+12436522,Premier League,19,1735588800,Manchester United,Newcastle United,0,2,0,2,Simon Hooper,Old Trafford
+12436410,Premier League,19,1735752600,Brentford,Arsenal,1,3,1,1,Peter Bankes,Brentford Community Stadium
+12436519,Premier League,20,1735993800,Tottenham Hotspur,Newcastle United,1,2,1,2,Andy Madley,Tottenham Hotspur Stadium
+12436520,Premier League,20,1736002800,Southampton,Brentford,0,5,0,1,Stuart Attwell,St. Mary's Stadium
+12436518,Premier League,20,1736002800,Bournemouth,Everton,1,0,0,0,John Brooks,Vitality Stadium
+12436523,Premier League,20,1736002800,Aston Villa,Leicester City,2,1,0,0,Jarred Gillett,Villa Park
+12436419,Premier League,20,1736002800,Crystal Palace,Chelsea,1,1,0,1,Tim Robinson,Selhurst Park
+12436508,Premier League,20,1736002800,Manchester City,West Ham United,4,1,2,0,Michael Salisbury,Etihad Stadium
+12436528,Premier League,20,1736011800,Brighton & Hove Albion,Arsenal,1,1,0,1,Anthony Taylor,American Express Stadium
+12436525,Premier League,20,1736085600,Fulham,Ipswich Town,2,2,0,1,Darren Bond,Craven Cottage
+12436514,Premier League,20,1736094600,Liverpool FC,Manchester United,2,2,0,0,Michael Oliver,Anfield
+12436437,Premier League,20,1736193600,Wolverhampton,Nottingham Forest,0,3,0,2,Peter Bankes,Molineux Stadium
+12436509,Premier League,21,1736883000,West Ham United,Fulham,3,2,2,0,Craig Pawson,London Stadium
+12436990,Premier League,15,1733583600,Aston Villa,Southampton,1,0,1,0,Darren Bond,Villa Park
+12436450,Premier League,15,1733583600,Brentford,Newcastle United,4,2,2,2,Simon Hooper,Brentford Community Stadium
+12436445,Premier League,15,1733583600,Crystal Palace,Manchester City,2,2,1,1,Robert Jones,Selhurst Park
+12436449,Premier League,15,1733592600,Manchester United,Nottingham Forest,2,3,1,1,Darren England,Old Trafford
+12436462,Premier League,15,1733666400,Ipswich Town,Bournemouth,1,2,1,0,Michael Salisbury,Portman Road Stadium
+12436444,Premier League,15,1733666400,Leicester City,Brighton & Hove Albion,2,2,0,1,Stuart Attwell,King Power Stadium
+12436459,Premier League,15,1733666400,Fulham,Arsenal,1,1,1,0,Chris Kavanagh,Craven Cottage
+12436441,Premier League,15,1733675400,Tottenham Hotspur,Chelsea,3,4,2,1,Anthony Taylor,Tottenham Hotspur Stadium
+12436454,Premier League,15,1733774400,West Ham United,Wolverhampton,2,1,0,0,John Brooks,London Stadium
+12436456,Premier League,16,1734188400,Wolverhampton,Ipswich Town,1,2,0,1,Simon Hooper,Molineux Stadium
+12436460,Premier League,16,1734188400,Newcastle United,Leicester City,4,0,1,0,Thomas Bramall,St James' Park
+12436438,Premier League,16,1734188400,Arsenal,Everton,0,0,0,0,Craig Pawson,Emirates Stadium
+12436446,Premier League,16,1734188400,Liverpool FC,Fulham,2,2,0,1,Tony Harrington,Anfield
+12436447,Premier League,16,1734197400,Nottingham Forest,Aston Villa,2,1,0,0,Samuel Barrott,City Ground
+12436457,Premier League,16,1734271200,Brighton & Hove Albion,Crystal Palace,1,3,0,2,Michael Oliver,American Express Stadium
+12436451,Premier League,16,1734280200,Manchester City,Manchester United,1,2,1,0,Anthony Taylor,Etihad Stadium
+12436458,Premier League,16,1734289200,Southampton,Tottenham Hotspur,0,5,0,5,Darren England,St. Mary's Stadium
+12436461,Premier League,16,1734289200,Chelsea,Brentford,2,1,1,0,Peter Bankes,Stamford Bridge
+12436465,Premier League,16,1734379200,Bournemouth,West Ham United,1,1,0,0,Chris Kavanagh,Vitality Stadium
+12436453,Premier League,17,1734784200,Aston Villa,Manchester City,2,1,1,0,Peter Bankes,Villa Park
+12436463,Premier League,17,1734793200,Brentford,Nottingham Forest,0,2,0,1,Michael Oliver,Brentford Community Stadium
+12436478,Premier League,17,1734793200,West Ham United,Brighton & Hove Albion,1,1,0,0,Robert Jones,London Stadium
+12436467,Premier League,17,1734793200,Ipswich Town,Newcastle United,0,4,0,3,Stuart Attwell,Portman Road Stadium
+12436464,Premier League,17,1734802200,Crystal Palace,Arsenal,1,5,1,3,Simon Hooper,Selhurst Park
+12436468,Premier League,17,1734876000,Fulham,Southampton,0,0,0,0,Tim Robinson,Craven Cottage
+12436469,Premier League,17,1734876000,Leicester City,Wolverhampton,0,3,0,3,Anthony Taylor,King Power Stadium
+12436466,Premier League,17,1734876000,Everton,Chelsea,0,0,0,0,Chris Kavanagh,Goodison Park
+12436470,Premier League,17,1734876000,Manchester United,Bournemouth,0,3,0,1,Craig Pawson,Old Trafford
+12436471,Premier League,17,1734885000,Tottenham Hotspur,Liverpool FC,3,6,1,3,Samuel Barrott,Tottenham Hotspur Stadium
+12436481,Premier League,18,1735216200,Manchester City,Everton,1,1,1,1,Simon Hooper,Etihad Stadium
+12436490,Premier League,12,1732374000,Fulham,Wolverhampton,1,4,1,1,Robert Jones,Craven Cottage
+12436488,Premier League,12,1732374000,Everton,Brentford,0,0,0,0,Chris Kavanagh,Goodison Park
+12436491,Premier League,12,1732374000,Bournemouth,Brighton & Hove Albion,1,2,0,1,Stuart Attwell,Vitality Stadium
+12436493,Premier League,12,1732374000,Aston Villa,Crystal Palace,2,2,1,2,Tim Robinson,Villa Park
+12436489,Premier League,12,1732374000,Arsenal,Nottingham Forest,3,0,1,0,Simon Hooper,Emirates Stadium
+12436499,Premier League,12,1732383000,Manchester City,Tottenham Hotspur,0,4,0,2,John Brooks,Etihad Stadium
+12436506,Premier League,12,1732456800,Southampton,Liverpool FC,2,3,1,1,Samuel Barrott,St. Mary's Stadium
+12436497,Premier League,12,1732465800,Ipswich Town,Manchester United,1,1,1,1,Anthony Taylor,Portman Road Stadium
+12436496,Premier League,12,1732564800,Newcastle United,West Ham United,0,2,0,1,Craig Pawson,St James' Park
+12436501,Premier League,13,1732910400,Brighton & Hove Albion,Southampton,1,1,1,0,Robert Jones,American Express Stadium
+12436503,Premier League,13,1732978800,Nottingham Forest,Ipswich Town,1,0,0,0,Tony Harrington,City Ground
+12436922,Premier League,13,1732978800,Wolverhampton,Bournemouth,2,4,1,3,Peter Bankes,Molineux Stadium
+12436500,Premier League,13,1732978800,Brentford,Leicester City,4,1,3,1,Michael Oliver,Brentford Community Stadium
+12436502,Premier League,13,1732978800,Crystal Palace,Newcastle United,1,1,0,0,Darren England,Selhurst Park
+12436914,Premier League,13,1732987800,West Ham United,Arsenal,2,5,2,5,Anthony Taylor,London Stadium
+12436507,Premier League,13,1733059800,Tottenham Hotspur,Fulham,1,1,0,0,Darren Bond,Tottenham Hotspur Stadium
+12436498,Premier League,13,1733059800,Chelsea,Aston Villa,3,0,2,0,Stuart Attwell,Stamford Bridge
+12436505,Premier League,13,1733059800,Manchester United,Everton,4,0,2,0,John Brooks,Old Trafford
+12436504,Premier League,13,1733068800,Liverpool FC,Manchester City,2,0,1,0,Chris Kavanagh,Anfield
+12436961,Premier League,14,1733254200,Ipswich Town,Crystal Palace,0,1,0,0,Craig Pawson,Portman Road Stadium
+12436966,Premier League,14,1733256900,Leicester City,West Ham United,3,1,1,0,Josh Smith,King Power Stadium
+12436947,Premier League,14,1733340600,Everton,Wolverhampton,4,0,2,0,Michael Salisbury,Goodison Park
+12436984,Premier League,14,1733340600,Southampton,Chelsea,1,5,1,3,Tony Harrington,St. Mary's Stadium
+12436978,Premier League,14,1733340600,Newcastle United,Liverpool FC,3,3,1,0,Andy Madley,St James' Park
+12436972,Premier League,14,1733340600,Manchester City,Nottingham Forest,3,0,2,0,,Etihad Stadium
+12436942,Premier League,14,1733343300,Aston Villa,Brentford,3,1,3,0,,Villa Park
+12436935,Premier League,14,1733343300,Arsenal,Manchester United,2,0,0,0,,Emirates Stadium
+12436955,Premier League,14,1733427000,Fulham,Brighton & Hove Albion,3,1,1,0,,Craven Cottage
+13015216,Premier League,14,1733429700,Bournemouth,Tottenham Hotspur,1,0,1,0,,Vitality Stadium
