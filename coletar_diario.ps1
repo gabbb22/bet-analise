@@ -47,28 +47,39 @@ $ligas = @(
     "la-liga", "serie-a", "bundesliga", "ligue-1"
 )
 
-"=== coleta diaria local iniciada em $(Get-Date) ===" | Tee-Object -FilePath $log -Append
+# Start-Transcript em vez de "2>&1 | Tee-Object" -- redirecionar stderr
+# de um processo nativo (python.exe) com "2>&1" faz o PowerShell 5.1
+# embrulhar cada linha de stderr num NativeCommandError (aparece em
+# vermelho, parece erro fatal mesmo sendo so o aviso normal de retry
+# "! 403, tentando de novo..." do scraper). Transcript captura a tela
+# inteira sem mexer nos streams do processo -- acharam esse bug ao vivo
+# em 15/08/2026 (o aviso normal de 403 aparecia como "NativeCommandError").
+Start-Transcript -Path $log -Append | Out-Null
+
+"=== coleta diaria local iniciada em $(Get-Date) ==="
 
 foreach ($liga in $ligas) {
-    "=== $liga ===" | Tee-Object -FilePath $log -Append
-    python scraper.py --campeonato $liga 2>&1 | Tee-Object -FilePath $log -Append
+    "=== $liga ==="
+    python scraper.py --campeonato $liga
 }
 
-"=== verificando integridade ===" | Tee-Object -FilePath $log -Append
-python verificar_integridade.py 2>&1 | Tee-Object -FilePath $log -Append
+"=== verificando integridade ==="
+python verificar_integridade.py
 
 if ($LASTEXITCODE -ne 0) {
-    "FALHOU: integridade encontrou problema nao reconhecido -- NAO commitando. Ver $log e investigar manualmente." | Tee-Object -FilePath $log -Append
+    "FALHOU: integridade encontrou problema nao reconhecido -- NAO commitando. Ver $log e investigar manualmente."
+    Stop-Transcript | Out-Null
     exit 1
 }
 
 git add data/
 git diff --staged --quiet
 if ($LASTEXITCODE -eq 0) {
-    "Nada novo hoje." | Tee-Object -FilePath $log -Append
+    "Nada novo hoje."
 } else {
-    git commit -m "dados: coleta local $(Get-Date -Format 'yyyy-MM-dd')" | Tee-Object -FilePath $log -Append
-    git push 2>&1 | Tee-Object -FilePath $log -Append
+    git commit -m "dados: coleta local $(Get-Date -Format 'yyyy-MM-dd')"
+    git push
 }
 
-"=== coleta diaria local terminada em $(Get-Date) ===" | Tee-Object -FilePath $log -Append
+"=== coleta diaria local terminada em $(Get-Date) ==="
+Stop-Transcript | Out-Null
