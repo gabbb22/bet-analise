@@ -2,3 +2,4 @@
 __pycache__/
 *.pyc
 data_footverse/
+logs_coleta_local/
