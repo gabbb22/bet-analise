@@ -225,6 +225,8 @@ def temporada_por_ano(torneio_id, ano):
     que ja usam ano cheio ali (Brasileirao, Copa do Brasil).
     """
     dados = buscar(f"/unique-tournament/{torneio_id}/seasons")
+    if not dados:
+        raise SystemExit("Nao consegui listar as temporadas.")
     for s in dados.get("seasons", []):
         if str(ano) in str(s.get("name", "")) or str(ano) in str(s.get("year", "")):
             return s["id"], s["year"]
