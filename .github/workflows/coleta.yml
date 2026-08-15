@@ -37,13 +37,20 @@ jobs:
         # COMPETICOES. Ligas europeias (Premier League, Champions League,
         # Europa League, LaLiga, Serie A, Bundesliga, Ligue 1) adicionadas
         # em 12/08/2026, temporada 26/27 comecando em breve.
+        # GitHub Actions roda "run:" com "bash -e" por padrao (para no
+        # primeiro comando que falha) -- diferente de um terminal comum.
+        # Sem o "|| echo" abaixo, um 403 do Sofascore numa liga SO (ex:
+        # brasileirao, a primeira da lista) matava o step inteiro e
+        # nenhuma das outras 14 ligas era sequer tentada -- foi assim
+        # desde a criacao do workflow, nunca chegou no commit (achado
+        # 15/08/2026 revisando os logs do Actions com o Gabriel).
         run: |
           for liga in brasileirao copa-do-brasil libertadores sul-americana \
                       liga-argentina liga-mx-apertura liga-mx-clausura mls \
                       premier-league champions-league europa-league \
                       la-liga serie-a bundesliga ligue-1; do
             echo "=== $liga ==="
-            python scraper.py --campeonato "$liga"
+            python scraper.py --campeonato "$liga" || echo "  ! $liga falhou, seguindo pra proxima"
           done
 
       - name: Verificar integridade dos dados
