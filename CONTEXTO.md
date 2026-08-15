@@ -1827,6 +1827,58 @@ visível e diferenciável de trava de verdade. Erro de lógica/cálculo
 continua dependendo de varredura de bugs manual/assistida (ver seção
 "Varredura de bugs" acima).
 
+## Bloqueio do Sofascore + bug do coleta.yml + plano B local (15/08/2026)
+
+Depois do resume da coleta europeia (seção acima), o Sofascore começou a
+devolver 403 `{"reason": "challenge"}` em toda chamada, dos dois domínios
+(`api.sofascore.com` e `www.sofascore.com/api/v1`), a partir de
+~22:34 de 13/08 -- durou mais de 40h seguidas até a escrita disto,
+sobrevivendo a probes isolados de hora em hora (parou de insistir depois
+que ficou claro que provar de hora em hora podia estar *reiniciando* uma
+janela de reputação deslizante em vez de deixar decair -- decisão do
+Gabriel, ver conversa: ficar 12h em silêncio total antes do próximo
+teste).
+
+**Descoberto no meio disso, bug sério e antigo**: revisando os logs do
+GitHub Actions com o Gabriel, achamos que `coleta.yml` **nunca tinha
+commitado nada sozinho** -- 6+ execuções diárias seguidas (10-15/08)
+falhavam todas em ~2min idênticos. Causa: passos `run:` do GitHub Actions
+rodam com `bash -e` por padrão (diferente de terminal comum) -- um 403
+numa liga só (a primeira da lista, brasileirão) abortava o step inteiro
+sem tentar as outras 14 e sem nunca chegar no commit. Corrigido com
+`|| echo` depois de cada chamada do scraper (commit `09d9f4b`) -- rodando
+de novo, o step "Rodar scraper" passou a tentar as 15 (confirmado, 26min
+de duração batendo com 15 ciclos de retry), só que **todas as 15
+bateram o mesmo 403 "challenge"** -- o bloqueio também vale pro IP do
+GitHub Actions (datacenter Azure), não só o residencial.
+
+**Também achado no meio disso**: dados de Premier League (25/26 + 24/25,
+598 jogos) coletados localmente ao longo da sessão nunca tinham sido
+commitados (só código/config) -- isso deixou o `data/.integridade_baseline.json`
+descompassado do que estava de fato no repo, e `verificar_integridade.py`
+travou certo (funcionando como desenhado) achando que a contagem de
+linha tinha "caído". Corrigido sincronizando os dados locais pro repo
+(commit `8684a11`).
+
+**Teste de fingerprint** (Gabriel pediu pra investigar antes de assumir
+bloqueio de IP): 4 perfis de impersonation do `curl_cffi` bem diferentes
+entre si (chrome99, edge101, firefox147, safari184) contra o mesmo
+endpoint -- todos deram o **mesmo** 403 "challenge". Descarta fingerprint
+como causa (se fosse assinatura de cliente, pelo menos algum perfil
+deveria passar). Aponta de volta pra bloqueio de IP/rede -- possivelmente
+**estrutural pra faixas de datacenter** (Azure/AWS/GCP costumam ser
+banidas por padrão por sistemas antibot, independente de comportamento),
+o que significa que `coleta.yml` rodando no GitHub Actions pode nunca
+funcionar pro Sofascore, mesmo com o bloqueio do IP residencial resolvido.
+
+**Plano B**: `coletar_diario.ps1` (novo, commit `648e03e`) replica a
+mesma lógica do `coleta.yml` (scraper por liga + `verificar_integridade.py`
++ commit) mas rodando do IP residencial via Agendador de Tarefas do
+Windows, não do runner do Actions. Instruções de configuração no topo do
+próprio script. Ainda não confirmado se funciona (o IP residencial
+também está bloqueado no momento desta escrita) -- só confirma quando o
+bloqueio local liberar e um teste real rodar sem 403.
+
 ## Como usar o Claude Code neste projeto
 
 Comece qualquer sessão pedindo que ele leia este arquivo. Ele contém as
