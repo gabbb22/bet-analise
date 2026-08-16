@@ -171,12 +171,20 @@ _base_atual = 0  # indice da BASES em uso
 
 
 def buscar(caminho, tentativas=3):
-    """GET com pausa educada, retry e troca de dominio. None se nao existir."""
+    """GET com pausa educada, retry e troca de dominio. None se nao existir.
+
+    Pausa subida de 1,5-3,0s pra 3,5-6,5s em 16/08/2026: o bloqueio de
+    ~50h (403 "challenge", ver CONTEXTO.md) liberou e voltou horas
+    depois, batido de novo so com o volume normal de UMA temporada
+    grande (Premier League 23/24, ~380 jogos = varias centenas de
+    chamadas em sequencia). Pausa maior nao garante nao travar de novo
+    (mecanismo exato do "challenge" nao e conhecido), mas reduz o
+    volume de requisicao por minuto, que e a unica alavanca que temos."""
     global _base_atual
 
     for tentativa in range(tentativas):
         base = BASES[_base_atual]
-        time.sleep(random.uniform(1.5, 3.0))
+        time.sleep(random.uniform(3.5, 6.5))
         try:
             r = sessao.get(f"{base}{caminho}", timeout=25)
         except (CurlError, OSError) as e:
