@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
 """
-Barra de progresso pro resume da coleta europeia (14/08/2026): Premier
-League (temporadas passadas 24-21) + Champions League, Europa League,
-LaLiga, Serie A, Bundesliga, Ligue 1 (temporadas 25-21 cada, zeradas
-antes desse resume -- ver CONTEXTO.md "Ligas europeias adicionadas").
+Barra de progresso pro resume da coleta europeia. Atualizado em
+16/08/2026 depois que o bloqueio do Sofascore liberou (~50h, ver
+CONTEXTO.md): Premier League 24/25 e Champions League 25/26 ja tinham
+sido coletadas antes do bloqueio, entao a fila atual e so o que ainda
+falta -- Premier League (23-21), Champions League (24-21), Europa
+League/LaLiga/Serie A/Bundesliga/Ligue 1 (25-21 cada).
 
 FILA abaixo é a ordem EXATA do loop bash que disparou essa coleta --
 se a fila mudar (outro resume, outras ligas/temporadas), atualizar aqui
@@ -45,11 +47,11 @@ import time
 from scraper import STATUS_PATH
 
 FILA = (
-    [("premier-league", t) for t in (24, 23, 22, 21)]
+    [("premier-league", t) for t in (23, 22, 21)]
+    + [("champions-league", t) for t in (24, 23, 22, 21)]
     + [
         (liga, t)
-        for liga in ("champions-league", "europa-league", "la-liga",
-                     "serie-a", "bundesliga", "ligue-1")
+        for liga in ("europa-league", "la-liga", "serie-a", "bundesliga", "ligue-1")
         for t in (25, 24, 23, 22, 21)
     ]
 )
