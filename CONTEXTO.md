@@ -1879,6 +1879,28 @@ próprio script. Ainda não confirmado se funciona (o IP residencial
 também está bloqueado no momento desta escrita) -- só confirma quando o
 bloqueio local liberar e um teste real rodar sem 403.
 
+**O bloqueio liberou e voltou horas depois (16/08/2026)** -- confirmado
+por volta de 00:15 UTC (teste isolado de 1 temporada passou, Champions
+League 25/26 coletada com sucesso, 251 jogos). Relançada a fila
+completa das 32 temporadas faltantes de uma vez -- Premier League
+23/24 coletou 188 jogos e então **travou nervosamente igual**, 403
+"challenge" de novo, confirmado com teste isolado horas depois ainda
+bloqueado. Ou seja: o bloqueio de ~50h não foi um evento único que
+"passou" -- é um **gatilho por volume de requisição**, e o volume
+normal de UMA temporada grande (~380 jogos, centenas de chamadas
+seguidas) já é suficiente pra acionar de novo.
+
+**Mudança de estratégia**: bater muitas temporadas seguidas de uma vez
+é a causa provável, não a solução. Duas correções (commit `492a17f`):
+pausa educada em `scraper.py::buscar()` subiu de 1,5-3,0s pra 3,5-6,5s
+entre toda chamada; novo `coletar_pausado.py` processa só 2 temporadas
+por execução (configurável via `--lote`), com pausa de 30min entre elas
+dentro da mesma execução, e para -- precisa rodar de novo periodicamente
+pra completar o backfill aos poucos, em vez de tentar tudo de uma vez.
+Mesmo espírito já estabelecido pro `varredura_lote.py` (cadência de no
+máximo 1x/dia). Ainda não confirmado se essa pausa maior é suficiente
+pra evitar o gatilho -- só o próximo teste real dirá.
+
 ## Como usar o Claude Code neste projeto
 
 Comece qualquer sessão pedindo que ele leia este arquivo. Ele contém as
