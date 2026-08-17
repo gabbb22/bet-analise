@@ -66,7 +66,7 @@ def main():
 
     for i, (liga, temporada) in enumerate(lote):
         print(f"=== {liga} {temporada} ({i + 1}/{len(lote)} desse lote) ===")
-        r = subprocess.run([sys.executable, "scraper.py", "--campeonato", liga, "--temporada", str(temporada)])
+        r = subprocess.run([sys.executable, "futebol/scraper.py", "--campeonato", liga, "--temporada", str(temporada)])
         if r.returncode != 0:
             print(f"  ! {liga} {temporada} falhou (bloqueio ou outro erro) -- seguindo mesmo assim")
         if i < len(lote) - 1:

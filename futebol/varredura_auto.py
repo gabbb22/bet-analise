@@ -33,20 +33,25 @@ Uso:
     python varredura_auto.py brasileirao "Gremio" "Sao Paulo"
 """
 import argparse
+import os
 import sys
 
 import pandas as pd
 
-from odds_api import (buscar_evento, odds_evento, escanteios_time, escanteios_1t_combinado,
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+
+from _shared.odds_api import (buscar_evento, odds_evento, escanteios_time, escanteios_1t_combinado,
                        cartoes_combinado, cartoes_time_estimado, defesas_goleiro,
                        gols_time, ambos_marcam,
                        _time_do_jogador, _normalizar)
 from scraper import buscar_evento_futuro, desfalques, COMPETICOES
-from varredura import avaliar_2way, p0_populacao, devig_2way
+from _shared.varredura import avaliar_2way, p0_populacao, devig_2way
 from modelo_gols import ajustar_modelo, prever_jogo, prob_time, prob_ambos_marcam
+from analise import _linhas_destaque, _print_destaques, _jogos_confronto
 
-P = pd.read_csv("data/partidas.csv")
-TJ = pd.read_csv("data/time_jogo.csv")
+P = pd.read_csv("futebol/data/partidas.csv")
+P["data"] = pd.to_datetime(P["data_utc"], unit="s", errors="coerce")  # exigido por _jogos_confronto (analise.py)
+TJ = pd.read_csv("futebol/data/time_jogo.csv")
 
 
 def serie(estatistica, time, lado, periodo, campeonato):
@@ -88,6 +93,92 @@ def serie_combinada(estatistica, periodo, time, lado, campeonato):
     return sub[["valor"]].dropna()
 
 
+def _ultimos_jogos(time_nome, n=5):
+    """Ultimos N jogos do time (qualquer campeonato, qualquer mando) --
+    mesma janela do analise.momento(), mas sem sys.exit (a varredura nao
+    pode travar o relatorio inteiro so porque um time nao bate 100% com a
+    grafia do historico local -- nesse caso melhor avisar "sem dado" e
+    seguir pros outros mercados). Retorna DataFrame vazio se nao achar."""
+    jogos = P[(P["mandante"] == time_nome) | (P["visitante"] == time_nome)]
+    return jogos.sort_values("data_utc", ascending=False).head(n).copy()
+
+
+def _momento_linha(time_nome, estatistica, periodo, linha, n=5):
+    """Frequencia com que `time_nome` bateu a linha EXATA do mercado sendo
+    avaliado (normalmente X.5) nos ultimos N jogos, qualquer campeonato --
+    complementa `_linhas_destaque` (que so classifica contra LINHAS_MOMENTO,
+    inteiras fixas) com a linha real que a casa esta oferecendo. Retorna
+    (acertos, total) ou None se nao ha jogo suficiente na base.
+
+    Criado 17/08/2026 depois do bilhete "Corinthians +4,5 escanteios"
+    perder com o time ja vindo de 3,6 escanteios/jogo nos 5 anteriores --
+    dado que existia na base e nao foi consultado porque o lote automatico
+    nunca chamava momento(). Ver CONTEXTO.md, "Diagnostico pos-bilhete" e
+    "Criterios de recomendacao combinados" (regra dura, momento obrigatorio)."""
+    jogos = _ultimos_jogos(time_nome, n)
+    if jogos.empty:
+        return None
+    valores = []
+    for _, jg in jogos.iterrows():
+        lado_col = "mandante" if jg["mandante"] == time_nome else "visitante"
+        sub = TJ[(TJ["jogo_id"] == jg["jogo_id"]) & (TJ["estatistica"] == estatistica) & (TJ["periodo"] == periodo)]
+        if sub.empty:
+            continue
+        val = pd.to_numeric(sub.iloc[0][lado_col], errors="coerce")
+        if pd.notna(val):
+            valores.append(val)
+    if not valores:
+        return None
+    acertos = sum(1 for v in valores if v > linha)
+    return acertos, len(valores)
+
+
+def _print_momento_linha(time_nome, estatistica, periodo, linha, resultado_avaliacao, n=5):
+    """Imprime a checagem de momento pra linha exata logo abaixo do
+    avaliar_2way correspondente, e avisa alto quando diverge muito do
+    numero historico/shrinkage que a avaliacao usou -- ver _momento_linha."""
+    momento = _momento_linha(time_nome, estatistica, periodo, linha, n)
+    if momento is None:
+        print(f"    [MOMENTO ULTIMOS {n}] {time_nome}: sem jogo suficiente na base pra checar essa linha")
+        return
+    acertos, total = momento
+    pct = acertos / total * 100
+    aviso = ""
+    if resultado_avaliacao and resultado_avaliacao.get("marcou"):
+        hist_pct = resultado_avaliacao["emp"] * 100
+        if abs(pct - hist_pct) >= 25:
+            aviso = (f" -- ATENCAO: diverge {abs(pct - hist_pct):.0f}pp do numero historico usado na "
+                     f"avaliacao acima (regra dura CONTEXTO.md 17/08/2026: momento atual pesa mais)")
+    print(f"    [MOMENTO ULTIMOS {total}] {time_nome}: {acertos}/{total} > {linha} ({pct:.0f}%){aviso}")
+
+
+def _secao_momento_confronto(mandante, visitante, n=5):
+    print(f"\n========== MOMENTO / CONFRONTO DIRETO (checagem OBRIGATORIA -- CONTEXTO.md 17/08/2026) ==========")
+    for time_nome in (mandante, visitante):
+        jogos_t = _ultimos_jogos(time_nome, n)
+        print(f"--- momento (ultimos {len(jogos_t)} jogos, qualquer campeonato): {time_nome} ---")
+        if jogos_t.empty:
+            print("  sem jogo encontrado na base pra esse time -- checar grafia")
+            continue
+        destaques = _linhas_destaque(jogos_t, TJ, time_nome)
+        _print_destaques(time_nome, destaques, rotulo="ultimos jogos")
+
+    jogos_h2h = _jogos_confronto(P, mandante, visitante, n)
+    print(f"--- confronto direto (ultimos {len(jogos_h2h)} jogos entre os dois) ---")
+    if jogos_h2h.empty:
+        print("  nenhum confronto direto encontrado na base")
+    else:
+        for time_nome in (mandante, visitante):
+            destaques = _linhas_destaque(jogos_h2h, TJ, time_nome)
+            print(f"  {time_nome}:")
+            _print_destaques(time_nome, destaques, rotulo="confrontos diretos")
+
+    print("\nAVISO: momento/confronto direto sao o sinal PRIMARIO do funil (CONTEXTO.md, criterio 1). "
+          "Se contradizerem a varredura estatistica abaixo (media historica ampla alta mas momento "
+          "recente baixo, por exemplo), o momento atual pesa mais -- nao ignorar essa secao antes de "
+          "considerar qualquer bilhete dos mercados abaixo.")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("liga", choices=["brasileirao", "liga-argentina", "liga-mx-apertura", "libertadores"])
@@ -124,9 +215,11 @@ def main():
                 else:
                     print(f"  {nome_time}: sem desfalque listado")
 
+    _secao_momento_confronto(args.mandante, args.visitante)
+
     mercados = odds_evento(evento["id"])
 
-    print("========== ESCANTEIO POR TIME (mercado direto) ==========")
+    print("\n========== ESCANTEIO POR TIME (mercado direto) ==========")
     esc = escanteios_time(mercados)
     for lado, time_nome in [("mandante", args.mandante), ("visitante", args.visitante)]:
         if lado not in esc:
@@ -135,8 +228,9 @@ def main():
         linha, o_mais, o_menos = esc[lado]
         s = serie("Corner kicks", time_nome, lado, "ALL", campeonato)
         p0_mais, _ = p0_populacao(TJ, P, "Corner kicks", "ALL", linha)
-        avaliar_2way(f"{time_nome}-ESC", s, linha, float(o_mais), float(o_menos),
+        resultado = avaliar_2way(f"{time_nome}-ESC", s, linha, float(o_mais), float(o_menos),
                      n_linhas_escada=1, estatistica="Corner kicks", periodo="ALL", p0_mais=p0_mais)
+        _print_momento_linha(time_nome, "Corner kicks", "ALL", linha, resultado)
 
     print("\n========== ESCANTEIO 1T COMBINADO (mercado direto, nao separa time -- serie combinada nao validada em backtest) ==========")
     esc_1t = escanteios_1t_combinado(mercados)

@@ -50,8 +50,8 @@ M_GRID = [0, 3, 5, 8, 12, 18, 25, 35, 50, 75, 100, 150, 250]
 
 
 def carregar():
-    p = pd.read_csv("data/partidas.csv")
-    tj = pd.read_csv("data/time_jogo.csv")
+    p = pd.read_csv("futebol/data/partidas.csv")
+    tj = pd.read_csv("futebol/data/time_jogo.csv")
     p["data_utc"] = pd.to_datetime(p["data_utc"], unit="s")
     return p, tj
 
@@ -205,7 +205,7 @@ if __name__ == "__main__":
 
     print("############## MODO CRONOLOGICO (1a metade -> 2a metade) ##############\n")
     res_cron = rodar(p, tj, modo="cronologico")
-    res_cron.to_csv("data/backtest_calibracao.csv", index=False, encoding="utf-8")
+    res_cron.to_csv("futebol/data/backtest_calibracao.csv", index=False, encoding="utf-8")
     relatorio_bruto(res_cron)
     tab_m_cron, res_cron_p0 = ajustar_shrinkage(res_cron)
     print("\n=== m otimo por mercado (cronologico) ===")
@@ -224,7 +224,7 @@ if __name__ == "__main__":
         on=["estatistica", "periodo"], suffixes=("_cron", "_int"))
     print(comp.to_string(index=False, float_format=lambda x: f"{x:.2f}"))
 
-    tab_m_cron.to_csv("data/backtest_shrinkage.csv", index=False, encoding="utf-8")
+    tab_m_cron.to_csv("futebol/data/backtest_shrinkage.csv", index=False, encoding="utf-8")
 
     print("\n\n############## VALIDACAO FINAL: m JA FIXADO (M_SHRINKAGE) contra split NOVO (fold3) ##############\n")
     print("Esse split (indice%3==2 vira teste) nunca participou da escolha do m -- e o teste honesto de generalizacao.\n")
@@ -250,4 +250,4 @@ if __name__ == "__main__":
     print("\n=== calibracao (fold3): p_shrunk medio x p_real medio (SHRUNK, m fixo) ===")
     print(tab_shrunk.to_string(float_format=lambda x: f"{x:.3f}"))
 
-    res_fold3_shrunk.to_csv("data/backtest_validacao_shrinkage.csv", index=False, encoding="utf-8")
+    res_fold3_shrunk.to_csv("futebol/data/backtest_validacao_shrinkage.csv", index=False, encoding="utf-8")

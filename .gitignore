@@ -1,5 +1,8 @@
 .env
 __pycache__/
 *.pyc
-data_footverse/
+futebol/data_footverse/
+esports/*/data/
+esports/previsoes_esports.csv
+esports/handicaps_brutos.csv
 logs_coleta_local/

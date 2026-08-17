@@ -43,9 +43,11 @@ limiar de 20% em vez de recalibrar pra pegar os dois -- ajustar um limiar
 pra bater exatamente 2 pontos de dado e overfitting, o mesmo erro que o
 projeto evita em outros lugares.
 
-Uso tipico num script de analise de jogo:
+Uso tipico num script de analise de jogo (varredura.py mora em _shared/,
+compartilhado entre futebol e esports -- ver sys.path.insert no topo de
+quem importa daqui):
 
-    from varredura import devig_3way, devig_2way, avaliar_3way, avaliar_2way, p0_populacao
+    from _shared.varredura import devig_3way, devig_2way, avaliar_3way, avaliar_2way, p0_populacao
 
     s = serie("Corner kicks", "Time", "mandante", "1ST")
     p0_mais, p0_menos = p0_populacao(tj, p, "Corner kicks", "1ST", 3)

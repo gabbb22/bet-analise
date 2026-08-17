@@ -19,7 +19,7 @@ import sys
 
 import pandas as pd
 
-DIR = "data"
+DIR = "futebol/data"
 
 # mercados de time escaneados pelo comando "momento" -- todos vem de time_jogo.csv,
 # nenhum depende de julgamento do arbitro (ver CONTEXTO.md, tabela de criterio por mercado)

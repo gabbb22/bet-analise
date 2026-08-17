@@ -29,13 +29,13 @@ jobs:
       - name: Capturar odd de fechamento
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-        run: python fechamento.py
+        run: python futebol/fechamento.py
 
       - name: Commitar log atualizado
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/log_apostas.csv
+          git add futebol/data/log_apostas.csv
           if git diff --staged --quiet; then
             echo "Nenhum fechamento novo capturado."
           else

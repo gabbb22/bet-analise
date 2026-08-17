@@ -50,7 +50,7 @@ jobs:
                       premier-league champions-league europa-league \
                       la-liga serie-a bundesliga ligue-1; do
             echo "=== $liga ==="
-            python scraper.py --campeonato "$liga" || echo "  ! $liga falhou, seguindo pra proxima"
+            python futebol/scraper.py --campeonato "$liga" || echo "  ! $liga falhou, seguindo pra proxima"
           done
 
       - name: Verificar integridade dos dados
@@ -59,13 +59,13 @@ jobs:
         # reparada sozinha e entra no commit normal. Problema NAO
         # reconhecido falha esse step -- o job para aqui, nada e commitado
         # (o GitHub ja avisa por e-mail/UI em run que falha).
-        run: python verificar_integridade.py
+        run: python futebol/verificar_integridade.py
 
       - name: Commitar dados novos
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/
+          git add futebol/data/
           if git diff --staged --quiet; then
             echo "Nada novo hoje."
           else

@@ -60,7 +60,7 @@ BASES = [
     "https://api.sofascore.com/api/v1",
     "https://www.sofascore.com/api/v1",
 ]
-DIR_DADOS = "data"
+DIR_DADOS = "futebol/data"
 LOCK_PATH = os.path.join(DIR_DADOS, ".coleta.lock")
 STATUS_PATH = os.path.join(DIR_DADOS, ".coleta_status.json")
 LOCK_MAX_IDADE_SEGUNDOS = 3 * 3600  # bem acima de qualquer --campeonato/--temporada normal

@@ -30,7 +30,9 @@ import sys
 
 import pandas as pd
 
-from odds_api import buscar_evento, odds_evento, escanteios_time
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+
+from _shared.odds_api import buscar_evento, odds_evento, escanteios_time
 
 CAMPEONATO_TO_LIGA = {
     "Brasileirão": "brasileirao",

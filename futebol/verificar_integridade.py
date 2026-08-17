@@ -32,7 +32,7 @@ import json
 import os
 import sys
 
-DIR = "data"
+DIR = "futebol/data"
 BASELINE_PATH = os.path.join(DIR, ".integridade_baseline.json")
 
 ARQUIVOS = {

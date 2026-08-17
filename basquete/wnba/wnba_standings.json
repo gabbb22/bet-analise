@@ -1,0 +1,1950 @@
+{
+  "standings": [
+    {
+      "id": 246237,
+      "type": "total",
+      "tournament": {
+        "name": "WNBA",
+        "slug": "wnba",
+        "category": {
+          "name": "USA",
+          "slug": "usa",
+          "sport": {
+            "name": "Basketball",
+            "slug": "basketball",
+            "id": 2
+          },
+          "priority": 10,
+          "country": {
+            "alpha2": "US",
+            "alpha3": "USA",
+            "name": "USA",
+            "slug": "usa"
+          },
+          "id": 15,
+          "flag": "usa",
+          "alpha2": "US",
+          "fieldTranslations": {
+            "nameTranslation": {
+              "ar": "الولايات المتحدة",
+              "hi": "संयुक्त राज्य अमेरिका",
+              "bn": "যুক্তরাষ্ট্র",
+              "ru": "Соединенные Штаты"
+            },
+            "shortNameTranslation": {}
+          }
+        },
+        "uniqueTournament": {
+          "name": "WNBA",
+          "slug": "wnba",
+          "primaryColorHex": "#ea6a24",
+          "secondaryColorHex": "#bf5221",
+          "category": {
+            "name": "USA",
+            "slug": "usa",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "priority": 10,
+            "country": {
+              "alpha2": "US",
+              "alpha3": "USA",
+              "name": "USA",
+              "slug": "usa"
+            },
+            "id": 15,
+            "flag": "usa",
+            "alpha2": "US",
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "الولايات المتحدة",
+                "hi": "संयुक्त राज्य अमेरिका",
+                "bn": "যুক্তরাষ্ট্র",
+                "ru": "Соединенные Штаты"
+              },
+              "shortNameTranslation": {}
+            }
+          },
+          "userCount": 14156,
+          "hasPerformanceGraphFeature": false,
+          "country": {},
+          "id": 486,
+          "displayInverseHomeAwayTeams": true,
+          "fieldTranslations": {
+            "nameTranslation": {
+              "ar": "الدوري الأميركي لكرة السلة للسيدات",
+              "hi": "डब्ल्यूएनबीए",
+              "bn": "ডব্লিউএনবিএ",
+              "ru": "Женская НБА"
+            },
+            "shortNameTranslation": {}
+          }
+        },
+        "priority": 78,
+        "isGroup": false,
+        "isLive": false,
+        "id": 591,
+        "fieldTranslations": {
+          "nameTranslation": {
+            "hi": "डब्ल्यूएनबीए",
+            "ar": "الدوري الاميركي للمحترفين (نساء)",
+            "bn": "ডব্লিউএনবিএ",
+            "ru": "Женская НБА"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "name": "WNBA 2026, Eastern Conference",
+      "descriptions": [],
+      "tieBreakingRule": {
+        "id": 17762,
+        "text": "If teams are tied the following rules break the tie:\n1. Percentage\n2. Head-to-head"
+      },
+      "rows": [
+        {
+          "id": 2110946,
+          "team": {
+            "name": "Atlanta Dream",
+            "slug": "atlanta-dream",
+            "shortName": "Dream",
+            "gender": "F",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "userCount": 5513,
+            "nameCode": "ATL",
+            "disabled": false,
+            "national": false,
+            "type": 0,
+            "country": {
+              "alpha2": "US",
+              "alpha3": "USA",
+              "name": "USA",
+              "slug": "usa"
+            },
+            "id": 35545,
+            "teamColors": {
+              "primary": "#e3173e",
+              "secondary": "#4891ce",
+              "text": "#4891ce"
+            },
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "اتلانتا دريم",
+                "ru": "Атланта Дрим"
+              },
+              "shortNameTranslation": {
+                "ar": "أتلانتا",
+                "bn": "আটলান্টা",
+                "hi": "अटलांटा"
+              }
+            }
+          },
+          "descriptions": [],
+          "promotion": {
+            "id": 6,
+            "text": "Playoffs"
+          },
+          "position": 1,
+          "matches": 28,
+          "wins": 18,
+          "losses": 10,
+          "scoresFor": 2503,
+          "scoresAgainst": 2387,
+          "points": 24,
+          "percentage": 0.643,
+          "gamesBehind": 0,
+          "streak": 5,
+          "scoreDiffFormatted": "+116"
+        },
+        {
+          "id": 2110952,
+          "team": {
+            "name": "Indiana Fever",
+            "slug": "indiana-fever",
+            "shortName": "Fever",
+            "gender": "F",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "userCount": 15956,
+            "nameCode": "IND",
+            "national": false,
+            "type": 0,
+            "country": {
+              "alpha2": "US",
+              "alpha3": "USA",
+              "name": "USA",
+              "slug": "usa"
+            },
+            "id": 3452,
+            "teamColors": {
+              "primary": "#002d62",
+              "secondary": "#e03a3e",
+              "text": "#e03a3e"
+            },
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "اينديانا فيڢر",
+                "ru": "Индиана Февер"
+              },
+              "shortNameTranslation": {
+                "ar": "فيفر",
+                "bn": "ফিভার",
+                "hi": "फीवर"
+              }
+            }
+          },
+          "descriptions": [],
+          "promotion": {
+            "id": 6,
+            "text": "Playoffs"
+          },
+          "position": 2,
+          "matches": 30,
+          "wins": 19,
+          "losses": 11,
+          "scoresFor": 2895,
+          "scoresAgainst": 2720,
+          "points": 22,
+          "percentage": 0.633,
+          "gamesBehind": 0,
+          "streak": -1,
+          "scoreDiffFormatted": "+175"
+        },
+        {
+          "id": 2110956,
+          "team": {
+            "name": "Washington Mystics",
+            "slug": "washington-mystics",
+            "shortName": "Mystics",
+            "gender": "F",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "userCount": 3860,
+            "nameCode": "WAS",
+            "national": false,
+            "type": 0,
+            "country": {
+              "alpha2": "US",
+              "alpha3": "USA",
+              "name": "USA",
+              "slug": "usa"
+            },
+            "id": 3454,
+            "teamColors": {
+              "primary": "#e03a3e",
+              "secondary": "#01295c",
+              "text": "#01295c"
+            },
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "واشنطن ميستيكس",
+                "ru": "Вашингтон Мистикс"
+              },
+              "shortNameTranslation": {
+                "ar": "ميستيكس",
+                "bn": "ওয়াশিংটন",
+                "hi": "मिस्टिक्स"
+              }
+            }
+          },
+          "descriptions": [],
+          "promotion": {
+            "id": 6,
+            "text": "Playoffs"
+          },
+          "position": 3,
+          "matches": 28,
+          "wins": 16,
+          "losses": 12,
+          "scoresFor": 2273,
+          "scoresAgainst": 2320,
+          "points": 18,
+          "percentage": 0.571,
+          "gamesBehind": 0,
+          "streak": 4,
+          "scoreDiffFormatted": "-47"
+        },
+        {
+          "id": 2110954,
+          "team": {
+            "name": "New York Liberty",
+            "slug": "new-york-liberty",
+            "shortName": "Liberty",
+            "gender": "F",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "userCount": 9272,
+            "nameCode": "NYL",
+            "national": false,
+            "type": 0,
+            "country": {
+              "alpha2": "US",
+              "alpha3": "USA",
+              "name": "USA",
+              "slug": "usa"
+            },
+            "id": 3446,
+            "teamColors": {
+              "primary": "#86cebc",
+              "secondary": "#000000",
+              "text": "#000000"
+            },
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "نيويورك ليبرتي",
+                "ru": "Нью-Йорк Либерти"
+              },
+              "shortNameTranslation": {
+                "ar": "الحرية",
+                "bn": "লিবার্টি",
+                "hi": "लिबर्टी"
+              }
+            }
+          },
+          "descriptions": [],
+          "promotion": {
+            "id": 6,
+            "text": "Playoffs"
+          },
+          "position": 4,
+          "matches": 30,
+          "wins": 17,
+          "losses": 13,
+          "scoresFor": 2696,
+          "scoresAgainst": 2632,
+          "points": 24,
+          "percentage": 0.567,
+          "gamesBehind": 0,
+          "streak": 1,
+          "scoreDiffFormatted": "+64"
+        },
+        {
+          "id": 2110948,
+          "team": {
+            "name": "Chicago Sky",
+            "slug": "chicago-sky",
+            "shortName": "Sky",
+            "gender": "F",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "userCount": 7091,
+            "nameCode": "CHI",
+            "disabled": false,
+            "national": false,
+            "type": 0,
+            "country": {
+              "alpha2": "US",
+              "alpha3": "USA",
+              "name": "USA",
+              "slug": "usa"
+            },
+            "id": 35546,
+            "teamColors": {
+              "primary": "#5091cd",
+              "secondary": "#ffd520",
+              "text": "#ffd520"
+            },
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "شيكاغو سكاي",
+                "ru": "Чикаго Скай"
+              },
+              "shortNameTranslation": {
+                "ar": "شيكاغو",
+                "bn": "শিকাগো",
+                "hi": "शिकागो"
+              }
+            }
+          },
+          "descriptions": [],
+          "position": 5,
+          "matches": 29,
+          "wins": 11,
+          "losses": 18,
+          "scoresFor": 2541,
+          "scoresAgainst": 2594,
+          "points": 12,
+          "percentage": 0.379,
+          "gamesBehind": 0,
+          "streak": 2,
+          "scoreDiffFormatted": "-53"
+        },
+        {
+          "id": 2258290,
+          "team": {
+            "name": "Toronto Tempo",
+            "slug": "toronto-tempo",
+            "shortName": "Tempo",
+            "gender": "F",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "userCount": 1799,
+            "nameCode": "TOR",
+            "disabled": false,
+            "national": false,
+            "type": 0,
+            "country": {
+              "alpha2": "CA",
+              "alpha3": "CAN",
+              "name": "Canada",
+              "slug": "canada"
+            },
+            "id": 1166445,
+            "teamColors": {
+              "primary": "#374df5",
+              "secondary": "#374df5",
+              "text": "#ffffff"
+            },
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "تورونتو تيمبو",
+                "ru": "Торонто Темпо"
+              },
+              "shortNameTranslation": {
+                "ar": "تيمبو",
+                "ru": "Темпо"
+              }
+            }
+          },
+          "descriptions": [],
+          "position": 6,
+          "matches": 28,
+          "wins": 10,
+          "losses": 18,
+          "scoresFor": 2466,
+          "scoresAgainst": 2620,
+          "points": 18,
+          "percentage": 0.357,
+          "gamesBehind": 0,
+          "streak": -5,
+          "scoreDiffFormatted": "-154"
+        },
+        {
+          "id": 2110950,
+          "team": {
+            "name": "Connecticut Sun",
+            "slug": "connecticut-sun",
+            "shortName": "Sun",
+            "gender": "F",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "userCount": 4438,
+            "nameCode": "CON",
+            "disabled": false,
+            "national": false,
+            "type": 0,
+            "country": {
+              "alpha2": "US",
+              "alpha3": "USA",
+              "name": "USA",
+              "slug": "usa"
+            },
+            "id": 35547,
+            "teamColors": {
+              "primary": "#f3703a",
+              "secondary": "#002d62",
+              "text": "#002d62"
+            },
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "كونيكتيكوت سانز",
+                "ru": "Коннектикут Санс"
+              },
+              "shortNameTranslation": {
+                "ar": "كونيتيكت",
+                "bn": "কানেকটিকাট",
+                "hi": "कनेक्टिकट"
+              }
+            }
+          },
+          "descriptions": [],
+          "position": 7,
+          "matches": 29,
+          "wins": 7,
+          "losses": 22,
+          "scoresFor": 2332,
+          "scoresAgainst": 2537,
+          "points": 8,
+          "percentage": 0.241,
+          "gamesBehind": 0,
+          "streak": -4,
+          "scoreDiffFormatted": "-205"
+        }
+      ],
+      "updatedAtTimestamp": 1785698342
+    },
+    {
+      "id": 246241,
+      "type": "total",
+      "tournament": {
+        "name": "WNBA",
+        "slug": "wnba",
+        "category": {
+          "name": "USA",
+          "slug": "usa",
+          "sport": {
+            "name": "Basketball",
+            "slug": "basketball",
+            "id": 2
+          },
+          "priority": 10,
+          "country": {
+            "alpha2": "US",
+            "alpha3": "USA",
+            "name": "USA",
+            "slug": "usa"
+          },
+          "id": 15,
+          "flag": "usa",
+          "alpha2": "US",
+          "fieldTranslations": {
+            "nameTranslation": {
+              "ar": "الولايات المتحدة",
+              "hi": "संयुक्त राज्य अमेरिका",
+              "bn": "যুক্তরাষ্ট্র",
+              "ru": "Соединенные Штаты"
+            },
+            "shortNameTranslation": {}
+          }
+        },
+        "uniqueTournament": {
+          "name": "WNBA",
+          "slug": "wnba",
+          "primaryColorHex": "#ea6a24",
+          "secondaryColorHex": "#bf5221",
+          "category": {
+            "name": "USA",
+            "slug": "usa",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "priority": 10,
+            "country": {
+              "alpha2": "US",
+              "alpha3": "USA",
+              "name": "USA",
+              "slug": "usa"
+            },
+            "id": 15,
+            "flag": "usa",
+            "alpha2": "US",
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "الولايات المتحدة",
+                "hi": "संयुक्त राज्य अमेरिका",
+                "bn": "যুক্তরাষ্ট্র",
+                "ru": "Соединенные Штаты"
+              },
+              "shortNameTranslation": {}
+            }
+          },
+          "userCount": 14156,
+          "hasPerformanceGraphFeature": false,
+          "country": {},
+          "id": 486,
+          "displayInverseHomeAwayTeams": true,
+          "fieldTranslations": {
+            "nameTranslation": {
+              "ar": "الدوري الأميركي لكرة السلة للسيدات",
+              "hi": "डब्ल्यूएनबीए",
+              "bn": "ডব্লিউএনবিএ",
+              "ru": "Женская НБА"
+            },
+            "shortNameTranslation": {}
+          }
+        },
+        "priority": 78,
+        "isGroup": false,
+        "isLive": false,
+        "id": 591,
+        "fieldTranslations": {
+          "nameTranslation": {
+            "hi": "डब्ल्यूएनबीए",
+            "ar": "الدوري الاميركي للمحترفين (نساء)",
+            "bn": "ডব্লিউএনবিএ",
+            "ru": "Женская НБА"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "name": "WNBA 2026, Western Conference",
+      "descriptions": [],
+      "tieBreakingRule": {
+        "id": 17762,
+        "text": "If teams are tied the following rules break the tie:\n1. Percentage\n2. Head-to-head"
+      },
+      "rows": [
+        {
+          "id": 2111000,
+          "team": {
+            "name": "Minnesota Lynx",
+            "slug": "minnesota-lynx",
+            "shortName": "Lynx",
+            "gender": "F",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "userCount": 7850,
+            "nameCode": "MIN",
+            "national": false,
+            "type": 0,
+            "country": {
+              "alpha2": "US",
+              "alpha3": "USA",
+              "name": "USA",
+              "slug": "usa"
+            },
+            "id": 3440,
+            "teamColors": {
+              "primary": "#0c2340",
+              "secondary": "#236192",
+              "text": "#236192"
+            },
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "مينيسوتا لينكس",
+                "ru": "Миннесота Линкс"
+              },
+              "shortNameTranslation": {
+                "ar": "لينكس",
+                "bn": "লিংকস",
+                "hi": "लिंक्स"
+              }
+            }
+          },
+          "descriptions": [],
+          "promotion": {
+            "id": 6,
+            "text": "Playoffs"
+          },
+          "position": 1,
+          "matches": 31,
+          "wins": 25,
+          "losses": 6,
+          "scoresFor": 2874,
+          "scoresAgainst": 2584,
+          "points": 30,
+          "percentage": 0.806,
+          "gamesBehind": 0,
+          "streak": 10,
+          "scoreDiffFormatted": "+290"
+        },
+        {
+          "id": 2110996,
+          "team": {
+            "name": "Las Vegas Aces",
+            "slug": "las-vegas-aces",
+            "shortName": "Aces",
+            "gender": "F",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "userCount": 8566,
+            "nameCode": "LVA",
+            "disabled": false,
+            "national": false,
+            "type": 0,
+            "country": {
+              "alpha2": "US",
+              "alpha3": "USA",
+              "name": "USA",
+              "slug": "usa"
+            },
+            "id": 35550,
+            "teamColors": {
+              "primary": "#ce1141",
+              "secondary": "#b4975a",
+              "text": "#b4975a"
+            },
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "لاس فيغاس اسيس",
+                "ru": "Лас-Вегас Эйсес"
+              },
+              "shortNameTranslation": {
+                "ar": "لاس فيجاس",
+                "bn": "লাস ভেগাস",
+                "hi": "लास वेगास"
+              }
+            }
+          },
+          "descriptions": [],
+          "promotion": {
+            "id": 6,
+            "text": "Playoffs"
+          },
+          "position": 2,
+          "matches": 29,
+          "wins": 20,
+          "losses": 9,
+          "scoresFor": 2651,
+          "scoresAgainst": 2511,
+          "points": 28,
+          "percentage": 0.69,
+          "gamesBehind": 0,
+          "streak": -1,
+          "scoreDiffFormatted": "+140"
+        },
+        {
+          "id": 2110994,
+          "team": {
+            "name": "Golden State Valkyries",
+            "slug": "golden-state-valkyries",
+            "shortName": "Valkyries",
+            "gender": "F",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "userCount": 4547,
+            "nameCode": "GOL",
+            "disabled": false,
+            "national": false,
+            "type": 0,
+            "country": {
+              "alpha2": "US",
+              "alpha3": "USA",
+              "name": "USA",
+              "slug": "usa"
+            },
+            "id": 1041936,
+            "teamColors": {
+              "primary": "#374df5",
+              "secondary": "#374df5",
+              "text": "#ffffff"
+            },
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "فالكيريز ولاية الذهب",
+                "ru": "Голден Стэйт Валькирии"
+              },
+              "shortNameTranslation": {
+                "ar": "فالكيريز"
+              }
+            }
+          },
+          "descriptions": [],
+          "promotion": {
+            "id": 6,
+            "text": "Playoffs"
+          },
+          "position": 3,
+          "matches": 28,
+          "wins": 19,
+          "losses": 9,
+          "scoresFor": 2300,
+          "scoresAgainst": 2153,
+          "points": 24,
+          "percentage": 0.679,
+          "gamesBehind": 0,
+          "streak": -2,
+          "scoreDiffFormatted": "+147"
+        },
+        {
+          "id": 2110992,
+          "team": {
+            "name": "Dallas Wings",
+            "slug": "dallas-wings",
+            "shortName": "Wings",
+            "gender": "F",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "userCount": 7488,
+            "nameCode": "DAL",
+            "national": false,
+            "type": 0,
+            "country": {
+              "alpha2": "US",
+              "alpha3": "USA",
+              "name": "USA",
+              "slug": "usa"
+            },
+            "id": 3450,
+            "teamColors": {
+              "primary": "#002b5c",
+              "secondary": "#c1d32f",
+              "text": "#c1d32f"
+            },
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "أجنحة دالاس",
+                "ru": "Даллас Уингз"
+              },
+              "shortNameTranslation": {
+                "ar": "وينجز",
+                "bn": "ওয়িংস",
+                "hi": "विंग्स"
+              }
+            }
+          },
+          "descriptions": [],
+          "promotion": {
+            "id": 6,
+            "text": "Playoffs"
+          },
+          "position": 4,
+          "matches": 29,
+          "wins": 18,
+          "losses": 11,
+          "scoresFor": 2592,
+          "scoresAgainst": 2490,
+          "points": 22,
+          "percentage": 0.621,
+          "gamesBehind": 0,
+          "streak": -2,
+          "scoreDiffFormatted": "+102"
+        },
+        {
+          "id": 2258291,
+          "team": {
+            "name": "Portland Fire",
+            "slug": "portland-fire",
+            "shortName": "Fire",
+            "gender": "F",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "userCount": 1351,
+            "nameCode": "POR",
+            "disabled": false,
+            "national": false,
+            "type": 0,
+            "country": {
+              "alpha2": "US",
+              "alpha3": "USA",
+              "name": "USA",
+              "slug": "usa"
+            },
+            "id": 1166446,
+            "teamColors": {
+              "primary": "#374df5",
+              "secondary": "#374df5",
+              "text": "#ffffff"
+            },
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "بورتلاند فاير",
+                "ru": "Портленд Файр"
+              },
+              "shortNameTranslation": {
+                "ar": "فاير",
+                "ru": "Файр"
+              }
+            }
+          },
+          "descriptions": [],
+          "position": 5,
+          "matches": 29,
+          "wins": 11,
+          "losses": 18,
+          "scoresFor": 2485,
+          "scoresAgainst": 2656,
+          "points": 16,
+          "percentage": 0.379,
+          "gamesBehind": 0,
+          "streak": -4,
+          "scoreDiffFormatted": "-171"
+        },
+        {
+          "id": 2110998,
+          "team": {
+            "name": "Los Angeles Sparks",
+            "slug": "los-angeles-sparks",
+            "shortName": "Sparks",
+            "gender": "F",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "userCount": 5781,
+            "nameCode": "LAS",
+            "national": false,
+            "type": 0,
+            "country": {
+              "alpha2": "US",
+              "alpha3": "USA",
+              "name": "USA",
+              "slug": "usa"
+            },
+            "id": 3447,
+            "teamColors": {
+              "primary": "#552583",
+              "secondary": "#fdb927",
+              "text": "#fdb927"
+            },
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "لوس انجلس سپاركس",
+                "ru": "Лос-Анджелес Спаркс"
+              },
+              "shortNameTranslation": {
+                "ar": "سباركس",
+                "bn": "স্পার্কস",
+                "hi": "स्पार्क्स"
+              }
+            }
+          },
+          "descriptions": [],
+          "position": 6,
+          "matches": 27,
+          "wins": 10,
+          "losses": 17,
+          "scoresFor": 2404,
+          "scoresAgainst": 2540,
+          "points": 16,
+          "percentage": 0.37,
+          "gamesBehind": 0,
+          "streak": -6,
+          "scoreDiffFormatted": "-136"
+        },
+        {
+          "id": 2111002,
+          "team": {
+            "name": "Phoenix Mercury",
+            "slug": "phoenix-mercury",
+            "shortName": "Mercury",
+            "gender": "F",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "userCount": 4529,
+            "nameCode": "PHO",
+            "national": false,
+            "type": 0,
+            "country": {
+              "alpha2": "US",
+              "alpha3": "USA",
+              "name": "USA",
+              "slug": "usa"
+            },
+            "id": 3444,
+            "teamColors": {
+              "primary": "#1d1160",
+              "secondary": "#e56020",
+              "text": "#e56020"
+            },
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "فونيكس ميركوري",
+                "ru": "Финикс Меркури"
+              },
+              "shortNameTranslation": {
+                "ar": "ميركوري",
+                "bn": "মার্কারি",
+                "hi": "मर्करी"
+              }
+            }
+          },
+          "descriptions": [],
+          "position": 7,
+          "matches": 30,
+          "wins": 11,
+          "losses": 19,
+          "scoresFor": 2506,
+          "scoresAgainst": 2606,
+          "points": 14,
+          "percentage": 0.367,
+          "gamesBehind": 0,
+          "streak": -1,
+          "scoreDiffFormatted": "-100"
+        },
+        {
+          "id": 2111004,
+          "team": {
+            "name": "Seattle Storm",
+            "slug": "seattle-storm",
+            "shortName": "Storm",
+            "gender": "F",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "userCount": 4689,
+            "nameCode": "SEA",
+            "national": false,
+            "type": 0,
+            "country": {
+              "alpha2": "US",
+              "alpha3": "USA",
+              "name": "USA",
+              "slug": "usa"
+            },
+            "id": 3448,
+            "teamColors": {
+              "primary": "#395136",
+              "secondary": "#fee11a",
+              "text": "#fee11a"
+            },
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "سياتل ستورم",
+                "ru": "Сиэтл Сторм"
+              },
+              "shortNameTranslation": {
+                "ar": "ستورم",
+                "bn": "স্টর্ম",
+                "hi": "स्टॉर्म"
+              }
+            }
+          },
+          "descriptions": [],
+          "position": 8,
+          "matches": 31,
+          "wins": 6,
+          "losses": 25,
+          "scoresFor": 2559,
+          "scoresAgainst": 2727,
+          "points": 10,
+          "percentage": 0.194,
+          "gamesBehind": 0,
+          "streak": -8,
+          "scoreDiffFormatted": "-168"
+        }
+      ],
+      "updatedAtTimestamp": 1785698342
+    },
+    {
+      "id": 246232,
+      "type": "total",
+      "tournament": {
+        "name": "WNBA",
+        "slug": "wnba",
+        "category": {
+          "name": "USA",
+          "slug": "usa",
+          "sport": {
+            "name": "Basketball",
+            "slug": "basketball",
+            "id": 2
+          },
+          "priority": 10,
+          "country": {
+            "alpha2": "US",
+            "alpha3": "USA",
+            "name": "USA",
+            "slug": "usa"
+          },
+          "id": 15,
+          "flag": "usa",
+          "alpha2": "US",
+          "fieldTranslations": {
+            "nameTranslation": {
+              "ar": "الولايات المتحدة",
+              "hi": "संयुक्त राज्य अमेरिका",
+              "bn": "যুক্তরাষ্ট্র",
+              "ru": "Соединенные Штаты"
+            },
+            "shortNameTranslation": {}
+          }
+        },
+        "uniqueTournament": {
+          "name": "WNBA",
+          "slug": "wnba",
+          "primaryColorHex": "#ea6a24",
+          "secondaryColorHex": "#bf5221",
+          "category": {
+            "name": "USA",
+            "slug": "usa",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "priority": 10,
+            "country": {
+              "alpha2": "US",
+              "alpha3": "USA",
+              "name": "USA",
+              "slug": "usa"
+            },
+            "id": 15,
+            "flag": "usa",
+            "alpha2": "US",
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "الولايات المتحدة",
+                "hi": "संयुक्त राज्य अमेरिका",
+                "bn": "যুক্তরাষ্ট্র",
+                "ru": "Соединенные Штаты"
+              },
+              "shortNameTranslation": {}
+            }
+          },
+          "userCount": 14156,
+          "hasPerformanceGraphFeature": false,
+          "country": {},
+          "id": 486,
+          "displayInverseHomeAwayTeams": true,
+          "fieldTranslations": {
+            "nameTranslation": {
+              "ar": "الدوري الأميركي لكرة السلة للسيدات",
+              "hi": "डब्ल्यूएनबीए",
+              "bn": "ডব্লিউএনবিএ",
+              "ru": "Женская НБА"
+            },
+            "shortNameTranslation": {}
+          }
+        },
+        "priority": 78,
+        "isGroup": false,
+        "isLive": false,
+        "id": 591,
+        "fieldTranslations": {
+          "nameTranslation": {
+            "hi": "डब्ल्यूएनबीए",
+            "ar": "الدوري الاميركي للمحترفين (نساء)",
+            "bn": "ডব্লিউএনবিএ",
+            "ru": "Женская НБА"
+          },
+          "shortNameTranslation": {}
+        }
+      },
+      "name": "WNBA 2026",
+      "descriptions": [],
+      "tieBreakingRule": {
+        "id": 17762,
+        "text": "If teams are tied the following rules break the tie:\n1. Percentage\n2. Head-to-head"
+      },
+      "rows": [
+        {
+          "id": 2110885,
+          "team": {
+            "name": "Minnesota Lynx",
+            "slug": "minnesota-lynx",
+            "shortName": "Lynx",
+            "gender": "F",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "userCount": 7850,
+            "nameCode": "MIN",
+            "national": false,
+            "type": 0,
+            "country": {
+              "alpha2": "US",
+              "alpha3": "USA",
+              "name": "USA",
+              "slug": "usa"
+            },
+            "id": 3440,
+            "teamColors": {
+              "primary": "#0c2340",
+              "secondary": "#236192",
+              "text": "#236192"
+            },
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "مينيسوتا لينكس",
+                "ru": "Миннесота Линкс"
+              },
+              "shortNameTranslation": {
+                "ar": "لينكس",
+                "bn": "লিংকস",
+                "hi": "लिंक्स"
+              }
+            }
+          },
+          "descriptions": [],
+          "position": 1,
+          "matches": 31,
+          "wins": 25,
+          "losses": 6,
+          "scoresFor": 2874,
+          "scoresAgainst": 2584,
+          "points": 30,
+          "percentage": 0.806,
+          "gamesBehind": 0,
+          "streak": 10,
+          "scoreDiffFormatted": "+290"
+        },
+        {
+          "id": 2110883,
+          "team": {
+            "name": "Las Vegas Aces",
+            "slug": "las-vegas-aces",
+            "shortName": "Aces",
+            "gender": "F",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "userCount": 8566,
+            "nameCode": "LVA",
+            "disabled": false,
+            "national": false,
+            "type": 0,
+            "country": {
+              "alpha2": "US",
+              "alpha3": "USA",
+              "name": "USA",
+              "slug": "usa"
+            },
+            "id": 35550,
+            "teamColors": {
+              "primary": "#ce1141",
+              "secondary": "#b4975a",
+              "text": "#b4975a"
+            },
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "لاس فيغاس اسيس",
+                "ru": "Лас-Вегас Эйсес"
+              },
+              "shortNameTranslation": {
+                "ar": "لاس فيجاس",
+                "bn": "লাস ভেগাস",
+                "hi": "लास वेगास"
+              }
+            }
+          },
+          "descriptions": [],
+          "position": 2,
+          "matches": 29,
+          "wins": 20,
+          "losses": 9,
+          "scoresFor": 2651,
+          "scoresAgainst": 2511,
+          "points": 28,
+          "percentage": 0.69,
+          "gamesBehind": 0,
+          "streak": -1,
+          "scoreDiffFormatted": "+140"
+        },
+        {
+          "id": 2110881,
+          "team": {
+            "name": "Golden State Valkyries",
+            "slug": "golden-state-valkyries",
+            "shortName": "Valkyries",
+            "gender": "F",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "userCount": 4547,
+            "nameCode": "GOL",
+            "disabled": false,
+            "national": false,
+            "type": 0,
+            "country": {
+              "alpha2": "US",
+              "alpha3": "USA",
+              "name": "USA",
+              "slug": "usa"
+            },
+            "id": 1041936,
+            "teamColors": {
+              "primary": "#374df5",
+              "secondary": "#374df5",
+              "text": "#ffffff"
+            },
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "فالكيريز ولاية الذهب",
+                "ru": "Голден Стэйт Валькирии"
+              },
+              "shortNameTranslation": {
+                "ar": "فالكيريز"
+              }
+            }
+          },
+          "descriptions": [],
+          "position": 3,
+          "matches": 28,
+          "wins": 19,
+          "losses": 9,
+          "scoresFor": 2300,
+          "scoresAgainst": 2153,
+          "points": 24,
+          "percentage": 0.679,
+          "gamesBehind": 0,
+          "streak": -2,
+          "scoreDiffFormatted": "+147"
+        },
+        {
+          "id": 2110877,
+          "team": {
+            "name": "Atlanta Dream",
+            "slug": "atlanta-dream",
+            "shortName": "Dream",
+            "gender": "F",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "userCount": 5513,
+            "nameCode": "ATL",
+            "disabled": false,
+            "national": false,
+            "type": 0,
+            "country": {
+              "alpha2": "US",
+              "alpha3": "USA",
+              "name": "USA",
+              "slug": "usa"
+            },
+            "id": 35545,
+            "teamColors": {
+              "primary": "#e3173e",
+              "secondary": "#4891ce",
+              "text": "#4891ce"
+            },
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "اتلانتا دريم",
+                "ru": "Атланта Дрим"
+              },
+              "shortNameTranslation": {
+                "ar": "أتلانتا",
+                "bn": "আটলান্টা",
+                "hi": "अटलांटा"
+              }
+            }
+          },
+          "descriptions": [],
+          "position": 4,
+          "matches": 28,
+          "wins": 18,
+          "losses": 10,
+          "scoresFor": 2503,
+          "scoresAgainst": 2387,
+          "points": 24,
+          "percentage": 0.643,
+          "gamesBehind": 0,
+          "streak": 5,
+          "scoreDiffFormatted": "+116"
+        },
+        {
+          "id": 2110882,
+          "team": {
+            "name": "Indiana Fever",
+            "slug": "indiana-fever",
+            "shortName": "Fever",
+            "gender": "F",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "userCount": 15956,
+            "nameCode": "IND",
+            "national": false,
+            "type": 0,
+            "country": {
+              "alpha2": "US",
+              "alpha3": "USA",
+              "name": "USA",
+              "slug": "usa"
+            },
+            "id": 3452,
+            "teamColors": {
+              "primary": "#002d62",
+              "secondary": "#e03a3e",
+              "text": "#e03a3e"
+            },
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "اينديانا فيڢر",
+                "ru": "Индиана Февер"
+              },
+              "shortNameTranslation": {
+                "ar": "فيفر",
+                "bn": "ফিভার",
+                "hi": "फीवर"
+              }
+            }
+          },
+          "descriptions": [],
+          "position": 5,
+          "matches": 30,
+          "wins": 19,
+          "losses": 11,
+          "scoresFor": 2895,
+          "scoresAgainst": 2720,
+          "points": 22,
+          "percentage": 0.633,
+          "gamesBehind": 0,
+          "streak": -1,
+          "scoreDiffFormatted": "+175"
+        },
+        {
+          "id": 2110880,
+          "team": {
+            "name": "Dallas Wings",
+            "slug": "dallas-wings",
+            "shortName": "Wings",
+            "gender": "F",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "userCount": 7488,
+            "nameCode": "DAL",
+            "national": false,
+            "type": 0,
+            "country": {
+              "alpha2": "US",
+              "alpha3": "USA",
+              "name": "USA",
+              "slug": "usa"
+            },
+            "id": 3450,
+            "teamColors": {
+              "primary": "#002b5c",
+              "secondary": "#c1d32f",
+              "text": "#c1d32f"
+            },
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "أجنحة دالاس",
+                "ru": "Даллас Уингз"
+              },
+              "shortNameTranslation": {
+                "ar": "وينجز",
+                "bn": "ওয়িংস",
+                "hi": "विंग्स"
+              }
+            }
+          },
+          "descriptions": [],
+          "position": 6,
+          "matches": 29,
+          "wins": 18,
+          "losses": 11,
+          "scoresFor": 2592,
+          "scoresAgainst": 2490,
+          "points": 22,
+          "percentage": 0.621,
+          "gamesBehind": 0,
+          "streak": -2,
+          "scoreDiffFormatted": "+102"
+        },
+        {
+          "id": 2110890,
+          "team": {
+            "name": "Washington Mystics",
+            "slug": "washington-mystics",
+            "shortName": "Mystics",
+            "gender": "F",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "userCount": 3860,
+            "nameCode": "WAS",
+            "national": false,
+            "type": 0,
+            "country": {
+              "alpha2": "US",
+              "alpha3": "USA",
+              "name": "USA",
+              "slug": "usa"
+            },
+            "id": 3454,
+            "teamColors": {
+              "primary": "#e03a3e",
+              "secondary": "#01295c",
+              "text": "#01295c"
+            },
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "واشنطن ميستيكس",
+                "ru": "Вашингтон Мистикс"
+              },
+              "shortNameTranslation": {
+                "ar": "ميستيكس",
+                "bn": "ওয়াশিংটন",
+                "hi": "मिस्टिक्स"
+              }
+            }
+          },
+          "descriptions": [],
+          "position": 7,
+          "matches": 28,
+          "wins": 16,
+          "losses": 12,
+          "scoresFor": 2273,
+          "scoresAgainst": 2320,
+          "points": 18,
+          "percentage": 0.571,
+          "gamesBehind": 0,
+          "streak": 4,
+          "scoreDiffFormatted": "-47"
+        },
+        {
+          "id": 2110886,
+          "team": {
+            "name": "New York Liberty",
+            "slug": "new-york-liberty",
+            "shortName": "Liberty",
+            "gender": "F",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "userCount": 9272,
+            "nameCode": "NYL",
+            "national": false,
+            "type": 0,
+            "country": {
+              "alpha2": "US",
+              "alpha3": "USA",
+              "name": "USA",
+              "slug": "usa"
+            },
+            "id": 3446,
+            "teamColors": {
+              "primary": "#86cebc",
+              "secondary": "#000000",
+              "text": "#000000"
+            },
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "نيويورك ليبرتي",
+                "ru": "Нью-Йорк Либерти"
+              },
+              "shortNameTranslation": {
+                "ar": "الحرية",
+                "bn": "লিবার্টি",
+                "hi": "लिबर्टी"
+              }
+            }
+          },
+          "descriptions": [],
+          "position": 8,
+          "matches": 30,
+          "wins": 17,
+          "losses": 13,
+          "scoresFor": 2696,
+          "scoresAgainst": 2632,
+          "points": 24,
+          "percentage": 0.567,
+          "gamesBehind": 0,
+          "streak": 1,
+          "scoreDiffFormatted": "+64"
+        },
+        {
+          "id": 2110878,
+          "team": {
+            "name": "Chicago Sky",
+            "slug": "chicago-sky",
+            "shortName": "Sky",
+            "gender": "F",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "userCount": 7091,
+            "nameCode": "CHI",
+            "disabled": false,
+            "national": false,
+            "type": 0,
+            "country": {
+              "alpha2": "US",
+              "alpha3": "USA",
+              "name": "USA",
+              "slug": "usa"
+            },
+            "id": 35546,
+            "teamColors": {
+              "primary": "#5091cd",
+              "secondary": "#ffd520",
+              "text": "#ffd520"
+            },
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "شيكاغو سكاي",
+                "ru": "Чикаго Скай"
+              },
+              "shortNameTranslation": {
+                "ar": "شيكاغو",
+                "bn": "শিকাগো",
+                "hi": "शिकागो"
+              }
+            }
+          },
+          "descriptions": [],
+          "position": 9,
+          "matches": 29,
+          "wins": 11,
+          "losses": 18,
+          "scoresFor": 2541,
+          "scoresAgainst": 2594,
+          "points": 12,
+          "percentage": 0.379,
+          "gamesBehind": 0,
+          "streak": 2,
+          "scoreDiffFormatted": "-53"
+        },
+        {
+          "id": 2110888,
+          "team": {
+            "name": "Portland Fire",
+            "slug": "portland-fire",
+            "shortName": "Fire",
+            "gender": "F",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "userCount": 1351,
+            "nameCode": "POR",
+            "disabled": false,
+            "national": false,
+            "type": 0,
+            "country": {
+              "alpha2": "US",
+              "alpha3": "USA",
+              "name": "USA",
+              "slug": "usa"
+            },
+            "id": 1166446,
+            "teamColors": {
+              "primary": "#374df5",
+              "secondary": "#374df5",
+              "text": "#ffffff"
+            },
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "بورتلاند فاير",
+                "ru": "Портленд Файр"
+              },
+              "shortNameTranslation": {
+                "ar": "فاير",
+                "ru": "Файр"
+              }
+            }
+          },
+          "descriptions": [],
+          "position": 10,
+          "matches": 29,
+          "wins": 11,
+          "losses": 18,
+          "scoresFor": 2485,
+          "scoresAgainst": 2656,
+          "points": 16,
+          "percentage": 0.379,
+          "gamesBehind": 0,
+          "streak": -4,
+          "scoreDiffFormatted": "-171"
+        },
+        {
+          "id": 2110884,
+          "team": {
+            "name": "Los Angeles Sparks",
+            "slug": "los-angeles-sparks",
+            "shortName": "Sparks",
+            "gender": "F",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "userCount": 5781,
+            "nameCode": "LAS",
+            "national": false,
+            "type": 0,
+            "country": {
+              "alpha2": "US",
+              "alpha3": "USA",
+              "name": "USA",
+              "slug": "usa"
+            },
+            "id": 3447,
+            "teamColors": {
+              "primary": "#552583",
+              "secondary": "#fdb927",
+              "text": "#fdb927"
+            },
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "لوس انجلس سپاركس",
+                "ru": "Лос-Анджелес Спаркс"
+              },
+              "shortNameTranslation": {
+                "ar": "سباركس",
+                "bn": "স্পার্কস",
+                "hi": "स्पार्क्स"
+              }
+            }
+          },
+          "descriptions": [],
+          "position": 11,
+          "matches": 27,
+          "wins": 10,
+          "losses": 17,
+          "scoresFor": 2404,
+          "scoresAgainst": 2540,
+          "points": 16,
+          "percentage": 0.37,
+          "gamesBehind": 0,
+          "streak": -6,
+          "scoreDiffFormatted": "-136"
+        },
+        {
+          "id": 2110887,
+          "team": {
+            "name": "Phoenix Mercury",
+            "slug": "phoenix-mercury",
+            "shortName": "Mercury",
+            "gender": "F",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "userCount": 4529,
+            "nameCode": "PHO",
+            "national": false,
+            "type": 0,
+            "country": {
+              "alpha2": "US",
+              "alpha3": "USA",
+              "name": "USA",
+              "slug": "usa"
+            },
+            "id": 3444,
+            "teamColors": {
+              "primary": "#1d1160",
+              "secondary": "#e56020",
+              "text": "#e56020"
+            },
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "فونيكس ميركوري",
+                "ru": "Финикс Меркури"
+              },
+              "shortNameTranslation": {
+                "ar": "ميركوري",
+                "bn": "মার্কারি",
+                "hi": "मर्करी"
+              }
+            }
+          },
+          "descriptions": [],
+          "position": 12,
+          "matches": 30,
+          "wins": 11,
+          "losses": 19,
+          "scoresFor": 2506,
+          "scoresAgainst": 2606,
+          "points": 14,
+          "percentage": 0.367,
+          "gamesBehind": 0,
+          "streak": -1,
+          "scoreDiffFormatted": "-100"
+        },
+        {
+          "id": 2110876,
+          "team": {
+            "name": "Toronto Tempo",
+            "slug": "toronto-tempo",
+            "shortName": "Tempo",
+            "gender": "F",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "userCount": 1799,
+            "nameCode": "TOR",
+            "disabled": false,
+            "national": false,
+            "type": 0,
+            "country": {
+              "alpha2": "CA",
+              "alpha3": "CAN",
+              "name": "Canada",
+              "slug": "canada"
+            },
+            "id": 1166445,
+            "teamColors": {
+              "primary": "#374df5",
+              "secondary": "#374df5",
+              "text": "#ffffff"
+            },
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "تورونتو تيمبو",
+                "ru": "Торонто Темпо"
+              },
+              "shortNameTranslation": {
+                "ar": "تيمبو",
+                "ru": "Темпо"
+              }
+            }
+          },
+          "descriptions": [],
+          "position": 13,
+          "matches": 28,
+          "wins": 10,
+          "losses": 18,
+          "scoresFor": 2466,
+          "scoresAgainst": 2620,
+          "points": 18,
+          "percentage": 0.357,
+          "gamesBehind": 0,
+          "streak": -5,
+          "scoreDiffFormatted": "-154"
+        },
+        {
+          "id": 2110879,
+          "team": {
+            "name": "Connecticut Sun",
+            "slug": "connecticut-sun",
+            "shortName": "Sun",
+            "gender": "F",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "userCount": 4438,
+            "nameCode": "CON",
+            "disabled": false,
+            "national": false,
+            "type": 0,
+            "country": {
+              "alpha2": "US",
+              "alpha3": "USA",
+              "name": "USA",
+              "slug": "usa"
+            },
+            "id": 35547,
+            "teamColors": {
+              "primary": "#f3703a",
+              "secondary": "#002d62",
+              "text": "#002d62"
+            },
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "كونيكتيكوت سانز",
+                "ru": "Коннектикут Санс"
+              },
+              "shortNameTranslation": {
+                "ar": "كونيتيكت",
+                "bn": "কানেকটিকাট",
+                "hi": "कनेक्टिकट"
+              }
+            }
+          },
+          "descriptions": [],
+          "position": 14,
+          "matches": 29,
+          "wins": 7,
+          "losses": 22,
+          "scoresFor": 2332,
+          "scoresAgainst": 2537,
+          "points": 8,
+          "percentage": 0.241,
+          "gamesBehind": 0,
+          "streak": -4,
+          "scoreDiffFormatted": "-205"
+        },
+        {
+          "id": 2110889,
+          "team": {
+            "name": "Seattle Storm",
+            "slug": "seattle-storm",
+            "shortName": "Storm",
+            "gender": "F",
+            "sport": {
+              "name": "Basketball",
+              "slug": "basketball",
+              "id": 2
+            },
+            "userCount": 4689,
+            "nameCode": "SEA",
+            "national": false,
+            "type": 0,
+            "country": {
+              "alpha2": "US",
+              "alpha3": "USA",
+              "name": "USA",
+              "slug": "usa"
+            },
+            "id": 3448,
+            "teamColors": {
+              "primary": "#395136",
+              "secondary": "#fee11a",
+              "text": "#fee11a"
+            },
+            "fieldTranslations": {
+              "nameTranslation": {
+                "ar": "سياتل ستورم",
+                "ru": "Сиэтл Сторм"
+              },
+              "shortNameTranslation": {
+                "ar": "ستورم",
+                "bn": "স্টর্ম",
+                "hi": "स्टॉर्म"
+              }
+            }
+          },
+          "descriptions": [],
+          "position": 15,
+          "matches": 31,
+          "wins": 6,
+          "losses": 25,
+          "scoresFor": 2559,
+          "scoresAgainst": 2727,
+          "points": 10,
+          "percentage": 0.194,
+          "gamesBehind": 0,
+          "streak": -8,
+          "scoreDiffFormatted": "-168"
+        }
+      ],
+      "updatedAtTimestamp": 1785698342
+    }
+  ]
+}

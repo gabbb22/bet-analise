@@ -8889,3 +8889,470 @@ jogo_id,campeonato,rodada,data_utc,mandante,visitante,gols_mandante,gols_visitan
 12436935,Premier League,14,1733343300,Arsenal,Manchester United,2,0,0,0,,Emirates Stadium
 12436955,Premier League,14,1733427000,Fulham,Brighton & Hove Albion,3,1,1,0,,Craven Cottage
 13015216,Premier League,14,1733429700,Bournemouth,Tottenham Hotspur,1,0,1,0,,Vitality Stadium
+15452752,UEFA Champions League,636,1772049600,Real Madrid,Benfica,2,1,1,1,Slavko Vinčić,Bernabéu
+15631351,UEFA Champions League,5,1773164700,Galatasaray,Liverpool FC,1,0,1,0,Jesus Gil Manzano,Rams Park Stadyumu
+15631361,UEFA Champions League,5,1773172800,Atalanta,FC Bayern München,1,6,0,3,Espen Eskas,New Balance Arena
+15631356,UEFA Champions League,5,1773172800,Atlético Madrid,Tottenham Hotspur,5,2,4,1,Serdar Gozubuyuk,Riyadh Air Metropolitano
+15631347,UEFA Champions League,5,1773172800,Newcastle United,FC Barcelona,1,1,0,0,Marco Guida,St James' Park
+15631363,UEFA Champions League,5,1773251100,Bayer 04 Leverkusen,Arsenal,1,1,0,0,Halil Umut Meler,BayArena
+15631335,UEFA Champions League,5,1773259200,Bodø/Glimt,Sporting CP,3,0,2,0,Ivan Kružliak,Aspmyra Stadion
+15631341,UEFA Champions League,5,1773259200,Paris Saint-Germain,Chelsea,5,2,2,1,Alejandro Hernandez,Parc des Princes
+15631329,UEFA Champions League,5,1773259200,Real Madrid,Manchester City,3,0,3,0,Maurizio Mariani,Bernabéu
+15631366,UEFA Champions League,5,1773769500,Sporting CP,Bodø/Glimt,5,0,1,0,Sandro Schärer,Estádio José Alvalade
+15631372,UEFA Champions League,5,1773777600,Arsenal,Bayer 04 Leverkusen,2,0,1,0,Danny Makkelie,Emirates Stadium
+15631367,UEFA Champions League,5,1773777600,Chelsea,Paris Saint-Germain,0,3,0,2,Slavko Vinčić,Stamford Bridge
+15631365,UEFA Champions League,5,1773777600,Manchester City,Real Madrid,1,2,1,1,Clement Turpin,Etihad Stadium
+15631368,UEFA Champions League,5,1773855900,FC Barcelona,Newcastle United,7,2,3,2,François Letexier,Spotify Camp Nou
+15631371,UEFA Champions League,5,1773864000,FC Bayern München,Atalanta,4,1,1,0,Benoît Bastien,Allianz Arena
+15631370,UEFA Champions League,5,1773864000,Tottenham Hotspur,Atlético Madrid,3,2,1,0,Daniel Siebert,Tottenham Hotspur Stadium
+15631369,UEFA Champions League,5,1773864000,Liverpool FC,Galatasaray,4,0,1,0,Paweł Raczkowski,Anfield
+15632086,UEFA Champions League,27,1775588400,Sporting CP,Arsenal,0,1,0,0,Daniel Siebert,Estádio José Alvalade
+15632084,UEFA Champions League,27,1775588400,Real Madrid,FC Bayern München,1,2,0,1,Michael Oliver,Bernabéu
+15632083,UEFA Champions League,27,1775674800,Paris Saint-Germain,Liverpool FC,2,0,1,0,José María Sánchez Martínez,Parc des Princes
+15632085,UEFA Champions League,27,1775674800,FC Barcelona,Atlético Madrid,0,2,0,1,Istvan Kovacs,Spotify Camp Nou
+15632087,UEFA Champions League,27,1776193200,Liverpool FC,Paris Saint-Germain,0,2,0,0,Maurizio Mariani,Anfield
+15632089,UEFA Champions League,27,1776193200,Atlético Madrid,FC Barcelona,1,2,1,2,Clement Turpin,Riyadh Air Metropolitano
+15632631,UEFA Champions League,27,1776279600,Arsenal,Sporting CP,0,0,0,0,François Letexier,Emirates Stadium
+15632088,UEFA Champions League,27,1776279600,FC Bayern München,Real Madrid,4,3,2,3,Slavko Vinčić,Allianz Arena
+15632632,UEFA Champions League,28,1777402800,Paris Saint-Germain,FC Bayern München,5,4,3,2,Sandro Schärer,Parc des Princes
+15632633,UEFA Champions League,28,1777489200,Atlético Madrid,Arsenal,1,1,0,1,Danny Makkelie,Riyadh Air Metropolitano
+15632635,UEFA Champions League,28,1778007600,Arsenal,Atlético Madrid,1,0,1,0,Daniel Siebert,Emirates Stadium
+15632634,UEFA Champions League,28,1778094000,FC Bayern München,Paris Saint-Germain,1,1,0,1,Joao Pedro Pinheiro,Allianz Arena
+15632636,UEFA Champions League,29,1780156800,Paris Saint-Germain,Arsenal,5,4,0,1,Daniel Siebert,Ferenc Puskás Stadium
+14566747,UEFA Champions League,8,1769630400,Club Brugge KV,Olympique de Marseille,3,0,2,0,Marco Guida,Jan Breydel Stadium
+14566910,UEFA Champions League,8,1769630400,Athletic Club,Sporting CP,2,3,2,1,Felix Zwayer,San Mamés
+14566705,UEFA Champions League,8,1769630400,Bayer 04 Leverkusen,Villarreal,3,0,2,0,Espen Eskas,BayArena
+14566756,UEFA Champions League,8,1769630400,Eintracht Frankfurt,Tottenham Hotspur,0,2,0,0,Jesus Gil Manzano,Deutsche Bank Park
+14566926,UEFA Champions League,8,1769630400,AS Monaco,Juventus,0,0,0,0,José María Sánchez Martínez,Stade Louis II
+14566776,UEFA Champions League,8,1769630400,Atlético Madrid,Bodø/Glimt,1,2,1,1,Maurizio Mariani,Riyadh Air Metropolitano
+14566619,UEFA Champions League,8,1769630400,Borussia Dortmund,Inter,0,2,0,0,Istvan Kovacs,Signal Iduna Park
+14566891,UEFA Champions League,8,1769630400,PSV Eindhoven,FC Bayern München,1,2,0,0,Joao Pedro Pinheiro,Philips Stadion
+14566720,UEFA Champions League,8,1769630400,Arsenal,Kairat Almaty,3,2,3,1,Urs Schnyder,Emirates Stadium
+14566659,UEFA Champions League,8,1769630400,Paris Saint-Germain,Newcastle United,1,1,1,1,Slavko Vinčić,Parc des Princes
+14566899,UEFA Champions League,8,1769630400,SSC Napoli,Chelsea,2,3,2,1,Clement Turpin,Stadio Diego Armando Maradona
+14566665,UEFA Champions League,8,1769630400,Manchester City,Galatasaray,2,0,2,0,Alejandro Hernandez,Etihad Stadium
+14566653,UEFA Champions League,8,1769630400,FC Barcelona,FC København,4,1,0,1,Benoît Bastien,Spotify Camp Nou
+14566735,UEFA Champions League,8,1769630400,Benfica,Real Madrid,4,2,2,1,Davide Massa,Estádio da Luz
+15452736,UEFA Champions League,636,1771350300,Galatasaray,Juventus,5,2,1,2,Danny Makkelie,Rams Park Stadyumu
+15452739,UEFA Champions League,636,1771358400,AS Monaco,Paris Saint-Germain,2,3,2,2,Jesus Gil Manzano,Stade Louis II
+15452742,UEFA Champions League,636,1771358400,Benfica,Real Madrid,0,1,0,0,François Letexier,Estádio da Luz
+15452731,UEFA Champions League,636,1771359300,Borussia Dortmund,Atalanta,2,0,2,0,Serdar Gozubuyuk,Signal Iduna Park
+15452735,UEFA Champions League,636,1771444800,Olympiacos FC,Bayer 04 Leverkusen,0,2,0,0,Joao Pedro Pinheiro,Georgios Karaiskakis Stadium
+15452744,UEFA Champions League,636,1771444800,Bodø/Glimt,Inter,3,1,1,1,Daniel Siebert,Aspmyra Stadion
+15452738,UEFA Champions League,636,1771444800,Club Brugge KV,Atlético Madrid,3,3,0,2,Glenn Nyberg,Jan Breydel Stadium
+15452779,UEFA Champions League,636,1771955100,Atlético Madrid,Club Brugge KV,4,1,1,1,Clement Turpin,Riyadh Air Metropolitano
+15452786,UEFA Champions League,636,1771963200,Bayer 04 Leverkusen,Olympiacos FC,0,0,0,0,Michael Oliver,BayArena
+15452764,UEFA Champions League,636,1771963200,Inter,Bodø/Glimt,1,2,0,0,Alejandro Hernandez,San Siro/Giuseppe Meazza
+15452774,UEFA Champions League,636,1772041500,Atalanta,Borussia Dortmund,4,1,2,0,José María Sánchez Martínez,New Balance Arena
+15452770,UEFA Champions League,636,1772049600,Juventus,Galatasaray,3,2,1,0,Joao Pedro Pinheiro,Allianz Stadium
+15452749,UEFA Champions League,636,1772049600,Paris Saint-Germain,AS Monaco,2,2,0,1,Istvan Kovacs,Parc des Princes
+14566784,UEFA Champions League,6,1765388700,Villarreal,FC København,2,3,0,1,Ivan Kružliak,Estadio de la Ceramica
+14566707,UEFA Champions League,6,1765396800,Bayer 04 Leverkusen,Newcastle United,2,2,1,0,Serdar Gozubuyuk,BayArena
+14566621,UEFA Champions League,6,1765396800,Borussia Dortmund,Bodø/Glimt,2,2,1,1,Eric Lambrechts,Signal Iduna Park
+14566737,UEFA Champions League,6,1765396800,Benfica,SSC Napoli,2,0,1,0,Slavko Vinčić,Estádio da Luz
+14566767,UEFA Champions League,6,1765396800,Juventus,Pafos FC,2,0,0,0,Jesus Gil Manzano,Allianz Stadium
+14566908,UEFA Champions League,6,1765396800,Athletic Club,Paris Saint-Germain,0,0,0,0,Daniel Siebert,San Mamés
+14566746,UEFA Champions League,6,1765396800,Club Brugge KV,Arsenal,0,3,0,1,Sven Jablonski,Jan Breydel Stadium
+14566595,UEFA Champions League,6,1765396800,Real Madrid,Manchester City,1,2,1,2,Clement Turpin,Bernabéu
+14566984,UEFA Champions League,7,1768923000,Kairat Almaty,Club Brugge KV,1,4,0,2,Donatas Rumsas,Astana Arena
+14566841,UEFA Champions League,7,1768931100,Bodø/Glimt,Manchester City,3,1,2,0,Sven Jablonski,Aspmyra Stadion
+14566783,UEFA Champions League,7,1768939200,Villarreal,AFC Ajax,1,2,0,0,Nick Walsh,Estadio de la Ceramica
+14566973,UEFA Champions League,7,1768939200,FC København,SSC Napoli,1,1,0,1,Irfan Peljto,Parken
+14566866,UEFA Champions League,7,1768939200,Olympiacos FC,Bayer 04 Leverkusen,2,0,2,0,Maurizio Mariani,Georgios Karaiskakis Stadium
+14566826,UEFA Champions League,7,1768939200,Tottenham Hotspur,Borussia Dortmund,2,0,2,0,Glenn Nyberg,Tottenham Hotspur Stadium
+14566854,UEFA Champions League,7,1768939200,Sporting CP,Paris Saint-Germain,2,1,0,0,Anthony Taylor,Estádio José Alvalade
+14566612,UEFA Champions League,7,1768939200,Inter,Arsenal,1,3,1,2,Joao Pedro Pinheiro,San Siro/Giuseppe Meazza
+14566598,UEFA Champions League,7,1768939200,Real Madrid,AS Monaco,6,1,2,0,Espen Eskas,Bernabéu
+14566935,UEFA Champions League,7,1769017500,Galatasaray,Atlético Madrid,1,1,1,1,Istvan Kovacs,Rams Park Stadyumu
+14566729,UEFA Champions League,7,1769025600,Atalanta,Athletic Club,2,3,1,0,Danny Makkelie,New Balance Arena
+14566957,UEFA Champions League,7,1769025600,Newcastle United,PSV Eindhoven,3,0,2,0,Daniel Siebert,St James' Park
+14566765,UEFA Champions League,7,1769025600,Juventus,Benfica,2,0,0,0,Serdar Gozubuyuk,Allianz Stadium
+14566573,UEFA Champions League,7,1769025600,FC Bayern München,Royale Union Saint-Gilloise,2,0,0,0,Rade Obrenovič,Allianz Arena
+14566583,UEFA Champions League,7,1769025600,Chelsea,Pafos FC,1,0,0,0,Eric Lambrechts,Stamford Bridge
+14566821,UEFA Champions League,7,1769025600,Olympique de Marseille,Liverpool FC,0,3,0,1,Slavko Vinčić,CEPAC Vélodrome
+14566882,UEFA Champions League,7,1769025600,SK Slavia Praha,FC Barcelona,2,4,2,2,Chris Kavanagh,Fortuna Arena
+14566967,UEFA Champions League,8,1769630400,Pafos FC,SK Slavia Praha,4,1,1,1,Tobias Stieler,Alphamega Stadium
+14566875,UEFA Champions League,8,1769630400,AFC Ajax,Olympiacos FC,1,2,0,0,François Letexier,Johan Cruijff Arena
+14566950,UEFA Champions League,8,1769630400,Royale Union Saint-Gilloise,Atalanta,1,0,0,0,Michael Oliver,Lotto Park
+14566614,UEFA Champions League,4,1762372800,Inter,Kairat Almaty,2,1,1,0,Luís Godinho,San Siro/Giuseppe Meazza
+14566662,UEFA Champions League,4,1762372800,Manchester City,Borussia Dortmund,4,1,2,0,Szymon Marciniak,Etihad Stadium
+14566745,UEFA Champions League,4,1762372800,Club Brugge KV,FC Barcelona,3,3,2,1,Anthony Taylor,Jan Breydel Stadium
+14566937,UEFA Champions League,5,1764092700,Galatasaray,Royale Union Saint-Gilloise,0,1,0,0,José María Sánchez Martínez,Rams Park Stadyumu
+14566874,UEFA Champions League,5,1764092700,AFC Ajax,Benfica,0,2,0,1,Sven Jablonski,Johan Cruijff Arena
+14566885,UEFA Champions League,5,1764100800,SK Slavia Praha,Athletic Club,0,0,0,0,Donatas Rumsas,Fortuna Arena
+14566835,UEFA Champions League,5,1764100800,Olympique de Marseille,Newcastle United,2,1,0,1,Maurizio Mariani,CEPAC Vélodrome
+14566620,UEFA Champions League,5,1764100800,Borussia Dortmund,Villarreal,4,0,1,0,Davide Massa,Signal Iduna Park
+14566842,UEFA Champions League,5,1764100800,Bodø/Glimt,Juventus,2,3,1,0,Danny Makkelie,Aspmyra Stadion
+14566663,UEFA Champions League,5,1764100800,Manchester City,Bayer 04 Leverkusen,0,2,0,1,Joao Pedro Pinheiro,Etihad Stadium
+14566580,UEFA Champions League,5,1764100800,Chelsea,FC Barcelona,3,0,1,0,Slavko Vinčić,Stamford Bridge
+14566974,UEFA Champions League,5,1764179100,FC København,Kairat Almaty,3,2,1,0,Nick Walsh,Parken
+14566968,UEFA Champions League,5,1764179100,Pafos FC,AS Monaco,2,2,1,2,Ivan Kružliak,Alphamega Stadium
+14566755,UEFA Champions League,5,1764187200,Eintracht Frankfurt,Atalanta,0,3,0,0,Chris Kavanagh,Deutsche Bank Park
+14566855,UEFA Champions League,5,1764187200,Sporting CP,Club Brugge KV,3,0,2,0,Tobias Stieler,Estádio José Alvalade
+14566774,UEFA Champions League,5,1764187200,Atlético Madrid,Inter,2,1,1,0,François Letexier,Riyadh Air Metropolitano
+14566658,UEFA Champions League,5,1764187200,Paris Saint-Germain,Tottenham Hotspur,5,3,1,1,Felix Zwayer,Parc des Princes
+14566638,UEFA Champions League,5,1764187200,Liverpool FC,PSV Eindhoven,1,4,1,1,Alejandro Hernandez,Anfield
+14566717,UEFA Champions League,5,1764187200,Arsenal,FC Bayern München,3,1,1,1,Marco Guida,Emirates Stadium
+14566865,UEFA Champions League,5,1764187200,Olympiacos FC,Real Madrid,3,4,1,3,Michael Oliver,Georgios Karaiskakis Stadium
+14566985,UEFA Champions League,6,1765294200,Kairat Almaty,Olympiacos FC,0,1,0,0,Juan Martinez Munuera,Astana Arena
+14566572,UEFA Champions League,6,1765302300,FC Bayern München,Sporting CP,3,1,0,0,Nick Walsh,Allianz Arena
+14566951,UEFA Champions League,6,1765310400,Royale Union Saint-Gilloise,Olympique de Marseille,2,3,1,2,Joao Pedro Pinheiro,Lotto Park
+14566928,UEFA Champions League,6,1765310400,AS Monaco,Galatasaray,1,0,0,0,Danny Makkelie,Stade Louis II
+14566828,UEFA Champions League,6,1765310400,Tottenham Hotspur,SK Slavia Praha,3,0,1,0,Benoît Bastien,Tottenham Hotspur Stadium
+14566892,UEFA Champions League,6,1765310400,PSV Eindhoven,Atlético Madrid,2,3,1,1,Michael Oliver,Philips Stadion
+14566726,UEFA Champions League,6,1765310400,Atalanta,Chelsea,2,1,0,1,Alejandro Hernandez,New Balance Arena
+14566611,UEFA Champions League,6,1765310400,Inter,Liverpool FC,0,1,0,0,Felix Zwayer,San Siro/Giuseppe Meazza
+14566651,UEFA Champions League,6,1765310400,FC Barcelona,Eintracht Frankfurt,2,1,0,1,Davide Massa,Spotify Camp Nou
+14566956,UEFA Champions League,3,1761073200,Newcastle United,Benfica,3,0,1,0,Szymon Marciniak,St James' Park
+14566971,UEFA Champions League,3,1761073200,FC København,Borussia Dortmund,2,4,1,1,Danny Makkelie,Parken
+14566949,UEFA Champions League,3,1761073200,Royale Union Saint-Gilloise,Inter,0,4,0,2,Glenn Nyberg,Lotto Park
+14566704,UEFA Champions League,3,1761073200,Bayer 04 Leverkusen,Paris Saint-Germain,2,7,1,4,Jesus Gil Manzano,BayArena
+14566718,UEFA Champions League,3,1761073200,Arsenal,Atlético Madrid,4,0,0,0,Davide Massa,Emirates Stadium
+14566781,UEFA Champions League,3,1761073200,Villarreal,Manchester City,0,2,0,2,Serdar Gozubuyuk,Estadio de la Ceramica
+14566936,UEFA Champions League,3,1761151500,Galatasaray,Bodø/Glimt,3,1,2,0,Michael Oliver,Rams Park Stadyumu
+14566728,UEFA Champions League,3,1761159600,Atalanta,SK Slavia Praha,0,0,0,0,Ricardo De Burgos Bengoetxea,New Balance Arena
+14566856,UEFA Champions League,3,1761159600,Sporting CP,Olympique de Marseille,2,1,0,1,Rade Obrenovič,Estádio José Alvalade
+14566927,UEFA Champions League,3,1761159600,AS Monaco,Tottenham Hotspur,0,0,0,0,Marco Guida,Stade Louis II
+14566571,UEFA Champions League,3,1761159600,FC Bayern München,Club Brugge KV,4,0,3,0,Donatas Rumsas,Allianz Arena
+14566582,UEFA Champions League,3,1761159600,Chelsea,AFC Ajax,5,1,4,1,Felix Zwayer,Stamford Bridge
+14566754,UEFA Champions League,3,1761159600,Eintracht Frankfurt,Liverpool FC,1,5,1,3,François Letexier,Deutsche Bank Park
+14566596,UEFA Champions League,3,1761159600,Real Madrid,Juventus,1,0,0,0,Slavko Vinčić,Bernabéu
+14566900,UEFA Champions League,4,1762278300,SSC Napoli,Eintracht Frankfurt,0,0,0,0,Joao Pedro Pinheiro,Stadio Diego Armando Maradona
+14566883,UEFA Champions League,4,1762278300,SK Slavia Praha,Arsenal,0,3,0,1,Aliyar Aghayev,Fortuna Arena
+14566844,UEFA Champions League,4,1762286400,Bodø/Glimt,AS Monaco,0,1,0,1,Damian Sylwestrzak,Aspmyra Stadion
+14566867,UEFA Champions League,4,1762286400,Olympiacos FC,PSV Eindhoven,1,1,1,0,Clement Turpin,Georgios Karaiskakis Stadium
+14566829,UEFA Champions League,4,1762286400,Tottenham Hotspur,FC København,4,0,1,0,Eric Lambrechts,Tottenham Hotspur Stadium
+14566766,UEFA Champions League,4,1762286400,Juventus,Sporting CP,1,1,1,1,Daniel Siebert,Allianz Stadium
+14566777,UEFA Champions League,4,1762286400,Atlético Madrid,Royale Union Saint-Gilloise,3,1,1,0,Espen Eskas,Riyadh Air Metropolitano
+14566656,UEFA Champions League,4,1762286400,Paris Saint-Germain,FC Bayern München,1,2,0,2,Maurizio Mariani,Parc des Princes
+14566636,UEFA Champions League,4,1762286400,Liverpool FC,Real Madrid,1,0,0,0,Istvan Kovacs,Anfield
+14566966,UEFA Champions League,4,1762364700,Pafos FC,Villarreal,1,0,0,0,Sven Jablonski,Alphamega Stadium
+14566822,UEFA Champions League,4,1762372800,Olympique de Marseille,Atalanta,0,1,0,0,José María Sánchez Martínez,CEPAC Vélodrome
+14566958,UEFA Champions League,4,1762372800,Newcastle United,Athletic Club,2,0,1,0,Ivan Kružliak,St James' Park
+14566876,UEFA Champions League,4,1762372800,AFC Ajax,Galatasaray,0,3,0,0,Benoît Bastien,Johan Cruijff Arena
+14566736,UEFA Champions League,4,1762372800,Benfica,Bayer 04 Leverkusen,0,1,0,0,Simone Sozza,Estádio da Luz
+14566657,UEFA Champions League,1,1758135600,Paris Saint-Germain,Atalanta,4,0,2,0,Sandro Schärer,Parc des Princes
+14566570,UEFA Champions League,1,1758135600,FC Bayern München,Chelsea,3,1,2,1,José María Sánchez Martínez,Allianz Arena
+14566637,UEFA Champions League,1,1758135600,Liverpool FC,Atlético Madrid,3,2,2,1,Maurizio Mariani,Anfield
+14566748,UEFA Champions League,1,1758213900,Club Brugge KV,AS Monaco,4,1,3,0,Simone Sozza,Jan Breydel Stadium
+14566972,UEFA Champions League,1,1758213900,FC København,Bayer 04 Leverkusen,2,2,1,0,Aliyar Aghayev,Parken
+14566857,UEFA Champions League,1,1758222000,Sporting CP,Kairat Almaty,4,1,1,0,Damian Sylwestrzak,Estádio José Alvalade
+14566757,UEFA Champions League,1,1758222000,Eintracht Frankfurt,Galatasaray,5,1,3,1,Marco Guida,Deutsche Bank Park
+14566664,UEFA Champions League,1,1758222000,Manchester City,SSC Napoli,2,0,0,0,Felix Zwayer,Etihad Stadium
+14566955,UEFA Champions League,1,1758222000,Newcastle United,FC Barcelona,1,2,0,0,Glenn Nyberg,St James' Park
+14566727,UEFA Champions League,2,1759250700,Atalanta,Club Brugge KV,2,1,0,1,Espen Eskas,New Balance Arena
+14566983,UEFA Champions League,2,1759250700,Kairat Almaty,Real Madrid,0,5,0,1,Marco Guida,Central Stadium
+14566823,UEFA Champions League,2,1759258800,Olympique de Marseille,AFC Ajax,4,0,3,0,Anthony Taylor,CEPAC Vélodrome
+14566843,UEFA Champions League,2,1759258800,Bodø/Glimt,Tottenham Hotspur,2,2,0,0,Ivan Kružliak,Aspmyra Stadion
+14566613,UEFA Champions League,2,1759258800,Inter,SK Slavia Praha,3,0,2,0,Chris Kavanagh,San Siro/Giuseppe Meazza
+14566775,UEFA Champions League,2,1759258800,Atlético Madrid,Eintracht Frankfurt,5,1,3,0,Slavko Vinčić,Riyadh Air Metropolitano
+14566965,UEFA Champions League,2,1759258800,Pafos FC,FC Bayern München,1,5,1,4,Manfredas Lukjancukas,Alphamega Stadium
+14566581,UEFA Champions League,2,1759258800,Chelsea,Benfica,1,0,1,0,Daniel Siebert,Stamford Bridge
+14566934,UEFA Champions League,2,1759258800,Galatasaray,Liverpool FC,1,0,1,0,Clement Turpin,Rams Park Stadyumu
+14566952,UEFA Champions League,2,1759337100,Royale Union Saint-Gilloise,Newcastle United,0,4,0,2,Urs Schnyder,Lotto Park
+14566706,UEFA Champions League,2,1759345200,Bayer 04 Leverkusen,PSV Eindhoven,1,1,0,0,Glenn Nyberg,BayArena
+14566901,UEFA Champions League,2,1759345200,SSC Napoli,Sporting CP,2,1,1,0,Danny Makkelie,Stadio Diego Armando Maradona
+14566622,UEFA Champions League,2,1759345200,Borussia Dortmund,Athletic Club,4,1,1,0,Szymon Marciniak,Signal Iduna Park
+14566782,UEFA Champions League,2,1759345200,Villarreal,Juventus,2,2,1,0,Istvan Kovacs,Estadio de la Ceramica
+14566719,UEFA Champions League,2,1759345200,Arsenal,Olympiacos FC,2,0,1,0,François Letexier,Emirates Stadium
+14566925,UEFA Champions League,2,1759345200,AS Monaco,Manchester City,2,2,1,2,Jesus Gil Manzano,Stade Louis II
+14566650,UEFA Champions League,2,1759345200,FC Barcelona,Paris Saint-Germain,1,2,1,1,Michael Oliver,Olímpic Lluís Companys
+14566986,UEFA Champions League,3,1761065100,Kairat Almaty,Pafos FC,0,0,0,0,Chris Kavanagh,Central Stadium
+14566652,UEFA Champions League,3,1761065100,FC Barcelona,Olympiacos FC,6,1,2,0,Urs Schnyder,Olímpic Lluís Companys
+14566893,UEFA Champions League,3,1761073200,PSV Eindhoven,SSC Napoli,6,2,2,1,Daniel Siebert,Philips Stadion
+14241254,UEFA Champions League,3,1755018000,Fenerbahçe,Feyenoord,5,2,2,1,Istvan Kovacs,Chobani Stadium
+14241574,UEFA Champions League,3,1755019800,Club Brugge KV,Red Bull Salzburg,3,2,0,2,Irfan Peljto,Jan Breydel Stadium
+14241440,UEFA Champions League,3,1755022500,ŠK Slovan Bratislava,Kairat Almaty,4,4,1,0,Benoît Bastien,Tehelne Pole Stadion
+14241439,UEFA Champions League,3,1755022500,Ferencváros TC,Ludogorets,3,0,1,0,Alejandro Hernandez,Groupama Aréna
+14241253,UEFA Champions League,3,1755025200,Benfica,Nice,2,0,2,0,Marco Guida,Estádio da Luz
+14348669,UEFA Champions League,636,1755630000,FK Crvena Zvezda,Pafos FC,1,2,0,1,Alejandro Hernandez,Stadium Rajko Mitić
+14353409,UEFA Champions League,636,1755630000,Rangers,Club Brugge KV,1,3,0,3,François Letexier,Ibrox
+14348665,UEFA Champions League,636,1755716400,Bodø/Glimt,SK Sturm Graz,5,0,3,0,Sandro Schärer,Aspmyra Stadion
+14348667,UEFA Champions League,636,1755716400,Basel,FC København,1,1,1,1,Anthony Taylor,St. Jakob-Park
+14348664,UEFA Champions League,636,1755716400,Celtic,Kairat Almaty,0,0,0,0,Espen Eskas,Celtic Park
+14348668,UEFA Champions League,636,1755716400,Fenerbahçe,Benfica,0,0,0,0,Daniel Siebert,Chobani Stadium
+14348674,UEFA Champions League,636,1756226700,Kairat Almaty,Celtic,3,2,0,0,Maurizio Mariani,Central Stadium
+14348671,UEFA Champions League,636,1756234800,SK Sturm Graz,Bodø/Glimt,2,1,1,1,Szymon Marciniak,Wörthersee Stadion
+14348676,UEFA Champions League,636,1756234800,Pafos FC,FK Crvena Zvezda,1,1,0,0,Michael Oliver,Alphamega Stadium
+14348675,UEFA Champions League,636,1756321200,FC København,Basel,2,0,0,0,Istvan Kovacs,Parken
+14353415,UEFA Champions League,636,1756321200,Club Brugge KV,Rangers,6,0,5,0,Felix Zwayer,Jan Breydel Stadium
+14348673,UEFA Champions League,636,1756321200,Benfica,Fenerbahçe,1,0,1,0,Slavko Vinčić,Estádio da Luz
+14566894,UEFA Champions League,1,1758041100,PSV Eindhoven,Royale Union Saint-Gilloise,1,3,0,2,Anthony Taylor,Philips Stadion
+14566909,UEFA Champions League,1,1758041100,Athletic Club,Arsenal,0,2,0,0,Donatas Rumsas,San Mamés
+14566827,UEFA Champions League,1,1758049200,Tottenham Hotspur,Villarreal,1,0,1,0,Rade Obrenovič,Tottenham Hotspur Stadium
+14566764,UEFA Champions League,1,1758049200,Juventus,Borussia Dortmund,4,4,0,0,François Letexier,Allianz Stadium
+14566597,UEFA Champions League,1,1758049200,Real Madrid,Olympique de Marseille,2,1,1,1,Irfan Peljto,Bernabéu
+14566884,UEFA Champions League,1,1758127500,SK Slavia Praha,Bodø/Glimt,2,2,1,0,Marian Barbu,Fortuna Arena
+14566868,UEFA Champions League,1,1758127500,Olympiacos FC,Pafos FC,0,0,0,0,Istvan Kovacs,Georgios Karaiskakis Stadium
+14566873,UEFA Champions League,1,1758135600,AFC Ajax,Inter,0,2,0,1,Michael Oliver,Johan Cruijff Arena
+14024960,UEFA Champions League,2,1753290000,SK Brann,Red Bull Salzburg,1,4,1,0,Damian Sylwestrzak,Brann Stadion
+14175517,UEFA Champions League,2,1753801200,Kairat Almaty,Kuopion Palloseura,3,0,3,0,Radoslav Gidzhenov,Central Stadium
+14028264,UEFA Champions League,2,1753812000,FC Drita,FC København,0,1,0,1,Miguel Nogueira,Stadiumi Fadil Vokrri
+14028261,UEFA Champions League,2,1753815600,HŠK Zrinjski Mostar,ŠK Slovan Bratislava,2,2,0,0,Arda Kardesler,Stadion Pod Bijelim Brijegom
+14028256,UEFA Champions League,2,1753815600,FK Crvena Zvezda,Lincoln Red Imps,5,1,4,0,Antonio Nobre,Stadium Rajko Mitić
+14175514,UEFA Champions League,2,1753894800,Malmö FF,RFS,1,0,1,0,Joey Kooij,Eleda Stadium
+14175516,UEFA Champions League,2,1753896600,FCSB,KF Shkëndija,1,2,1,1,Oleksiy Derevinskyi,National Arena
+14028257,UEFA Champions League,2,1753896600,Ludogorets,HNK Rijeka,3,1,1,0,John Beaton,Huvepharma Arena
+14028250,UEFA Champions League,2,1753898400,Maccabi Tel Aviv,Pafos FC,0,1,0,1,Radu Marian Petrescu,Gradski Stadion
+14175515,UEFA Champions League,2,1753898400,Ferencváros TC,FC Noah,4,3,2,2,Robert Jones,Groupama Aréna
+14028266,UEFA Champions League,2,1753898400,Panathinaikos FC,Rangers,1,1,0,0,Simone Sozza,Spiros Louis Olympic Stadium
+14024968,UEFA Champions League,2,1753901100,Red Bull Salzburg,SK Brann,1,1,1,1,Rade Obrenovič,Red Bull Arena
+14241426,UEFA Champions League,3,1754413200,Malmö FF,FC København,0,0,0,0,Joao Pedro Pinheiro,Malmo New Stadium
+14241427,UEFA Champions League,3,1754416800,Dynamo Kyiv,Pafos FC,0,1,0,0,Sandro Schärer,Arena Lublin
+14241424,UEFA Champions League,3,1754492400,Kairat Almaty,ŠK Slovan Bratislava,1,0,0,0,Serdar Gozubuyuk,Central Stadium
+14241428,UEFA Champions League,3,1754499600,Red Bull Salzburg,Club Brugge KV,0,1,0,0,Srdan Jovanovic,Red Bull Arena
+14241425,UEFA Champions League,3,1754501400,Ludogorets,Ferencváros TC,0,0,0,0,Espen Eskas,Huvepharma Arena
+14241252,UEFA Champions League,3,1754506800,Feyenoord,Fenerbahçe,2,1,1,0,Glenn Nyberg,De Kuip
+14241230,UEFA Champions League,3,1754506800,Nice,Benfica,0,2,0,0,Michael Oliver,Allianz Riviera
+14241442,UEFA Champions League,3,1755018000,Pafos FC,Dynamo Kyiv,2,0,1,0,Davide Massa,Alphamega Stadium
+14241438,UEFA Champions League,3,1755018000,FC København,Malmö FF,5,0,2,0,José María Sánchez Martínez,Parken
+14020905,UEFA Champions League,1,1752082200,FCSB,Inter Club d'Escaldes,3,1,2,0,Danilo Nikolic,Stadionul Steaua
+14020907,UEFA Champions League,1,1752082200,Ludogorets,Dinamo Minsk,1,0,0,0,Christian-Petru Ciochirca,Huvepharma Arena
+14020902,UEFA Champions League,1,1752086700,Shelbourne,Linfield FC,1,0,0,0,Luís Godinho,Tolka Park
+14023695,UEFA Champions League,1,1752591600,Kairat Almaty,NK Olimpija Ljubljana,2,0,2,0,Matteo Marchetti,Central Stadium
+14020906,UEFA Champions League,1,1752593400,Lincoln Red Imps,Víkingur Gøta,1,0,0,0,Ben McMaster,Europa Sports Park
+14023688,UEFA Champions League,1,1752598800,FC Milsami Orhei,Kuopion Palloseura,0,0,0,0,Mihaly Kapraly,CSR Orhei
+14023681,UEFA Champions League,1,1752598800,RFS,FCI Levadia Tallinn,1,0,0,0,Andrei Florin Chivulete,Lnk Sporta Parks
+14023687,UEFA Champions League,1,1752598800,Malmö FF,FC Iberia 1999,3,1,0,0,Romain Lissorgue,Eleda Stadium
+14023693,UEFA Champions League,1,1752602400,Differdange FC 03,FC Drita,2,3,1,2,Viktor Kopievskiy,Stade Municipal de Differdange
+14023689,UEFA Champions League,1,1752602400,KF Shkëndija,The New Saints,2,1,1,1,Sayat Karabaev,Toše Proeski Arena
+14020910,UEFA Champions League,1,1752604200,Inter Club d'Escaldes,FCSB,2,1,0,0,Ishmael Barbara,DEVK-Arena
+14020922,UEFA Champions League,1,1752606000,HŠK Zrinjski Mostar,SS Virtus,2,1,1,0,Visar Kastrati,Stadion Pod Bijelim Brijegom
+14023690,UEFA Champions League,1,1752606000,Breidablik Kópavogur,KF Egnatia,5,0,4,0,David Dickinson,Kópavogsvöllur
+14020911,UEFA Champions League,1,1752691500,Linfield FC,Shelbourne,1,1,1,1,Andy Madley,Windsor Park
+14020921,UEFA Champions League,1,1752691500,Dinamo Minsk,Ludogorets,2,2,0,1,Goga Kikacheishvili,Mezőkövesdi Városi Stadion
+14028260,UEFA Champions League,2,1753196400,Kuopion Palloseura,Kairat Almaty,2,0,0,0,Alejandro Muñiz Ruiz,Savon Sanomat Areena
+14028285,UEFA Champions League,2,1753200000,FC Noah,Ferencváros TC,1,2,1,1,Ricardo De Burgos Bengoetxea,Abovyan City Stadium
+14028252,UEFA Champions League,2,1753200000,Lincoln Red Imps,FK Crvena Zvezda,0,1,0,1,Damian Kos,Europa Sports Park
+14024959,UEFA Champions League,2,1753203600,Pafos FC,Maccabi Tel Aviv,1,1,0,0,Mykola Balakin,Alphamega Stadium
+14028254,UEFA Champions League,2,1753203600,RFS,Malmö FF,1,4,1,2,Milos Milanovic,Lnk Sporta Parks
+14024962,UEFA Champions League,2,1753203600,FC København,FC Drita,2,0,0,0,Martin Matoša,Parken
+14028263,UEFA Champions League,2,1753207200,KF Shkëndija,FCSB,1,0,0,0,Nathan Verboomen,Toše Proeski Arena
+14024966,UEFA Champions League,2,1753208100,ŠK Slovan Bratislava,HŠK Zrinjski Mostar,4,0,2,0,Jeremie Pignard,Tehelne Pole Stadion
+14024967,UEFA Champions League,2,1753209900,HNK Rijeka,Ludogorets,0,0,0,0,Elcin Masiyev,Stadion HNK Rijeka Dean Šćulac
+14024964,UEFA Champions League,2,1753209900,Rangers,Panathinaikos FC,2,0,0,0,Donatas Rumsas,Ibrox
+14020909,UEFA Champions League,1,1751986800,Kuopion Palloseura,FC Milsami Orhei,1,0,0,0,Vitalijs Spasjonnikovs,Savon Sanomat Areena
+14020916,UEFA Champions League,1,1751990400,FC Iberia 1999,Malmö FF,1,3,0,1,Igor Stojcevski,Mikheil Meskhi Stadium
+14020917,UEFA Champions League,1,1751992200,FCI Levadia Tallinn,RFS,0,1,0,0,Tom Owen,A. Le Coq Arena
+14020901,UEFA Champions League,1,1751994000,NK Olimpija Ljubljana,Kairat Almaty,1,1,0,0,Christos Vergetis,Stozice Stadium
+14020915,UEFA Champions League,1,1751997600,FC Drita,Differdange FC 03,1,0,0,0,Zorbay Kucuk,Stadiumi Fadil Vokrri
+14020903,UEFA Champions League,1,1751997600,Víkingur Gøta,Lincoln Red Imps,2,3,2,3,Lothar D'hondt,Djúpumýra
+14020913,UEFA Champions League,1,1751997600,The New Saints,KF Shkëndija,0,0,0,0,Robert Hennessy,Park Hall
+14020912,UEFA Champions League,1,1752001200,SS Virtus,HŠK Zrinjski Mostar,0,2,0,1,Roman Jitari,San Marino Stadium
+14020918,UEFA Champions League,1,1752001200,KF Egnatia,Breidablik Kópavogur,1,0,0,0,Antoni Bandić,Arena Egnatia
+11352485,Premier League,36,1714831200,Brentford,Fulham,0,0,0,0,Graham Scott,Brentford Community Stadium
+11352491,Premier League,36,1714831200,Burnley,Newcastle United,1,4,0,3,Anthony Taylor,Turf Moor
+11352507,Premier League,36,1714840200,Manchester City,Wolverhampton,5,1,3,0,Craig Pawson,Etihad Stadium
+11352488,Premier League,36,1714914000,Brighton & Hove Albion,Aston Villa,1,0,0,0,Robert Jones,American Express Stadium
+11352494,Premier League,36,1714914000,Chelsea,West Ham United,5,0,3,0,Andy Madley,Stamford Bridge
+11352500,Premier League,36,1714923000,Liverpool FC,Tottenham Hotspur,4,2,2,0,Paul Tierney,Anfield
+12226495,Premier League,36,1715022000,Crystal Palace,Manchester United,4,0,2,0,Jarred Gillett,Selhurst Park
+11352529,Premier League,37,1715427000,Fulham,Manchester City,0,4,0,1,Anthony Taylor,Craven Cottage
+11352519,Premier League,37,1715436000,Bournemouth,Brentford,1,2,0,0,Matt Donohue,Vitality Stadium
+11352527,Premier League,37,1715436000,Everton,Sheffield United,1,0,1,0,Stuart Attwell,Goodison Park
+11352516,Premier League,37,1715436000,Wolverhampton,Crystal Palace,1,3,0,2,Thomas Bramall,Molineux Stadium
+11352513,Premier League,37,1715436000,West Ham United,Luton Town,3,1,0,1,Michael Oliver,London Stadium
+11352536,Premier League,37,1715436000,Newcastle United,Brighton & Hove Albion,1,1,1,1,Darren England,St James' Park
+11352542,Premier League,37,1715436000,Tottenham Hotspur,Burnley,2,1,1,1,Jarred Gillett,Tottenham Hotspur Stadium
+11352539,Premier League,37,1715445000,Nottingham Forest,Chelsea,2,3,1,1,Tony Harrington,City Ground
+11352532,Premier League,37,1715527800,Manchester United,Arsenal,0,1,0,1,Paul Tierney,Old Trafford
+11352523,Premier League,37,1715626800,Aston Villa,Liverpool FC,3,3,1,2,Simon Hooper,Villa Park
+12240634,Premier League,34,1715713200,Tottenham Hotspur,Manchester City,0,2,0,0,Chris Kavanagh,Tottenham Hotspur Stadium
+12240570,Premier League,34,1715798700,Brighton & Hove Albion,Chelsea,1,2,0,1,Michael Salisbury,American Express Stadium
+12240571,Premier League,34,1715799600,Manchester United,Newcastle United,3,2,1,0,Robert Jones,Old Trafford
+11352555,Premier League,38,1716130800,Burnley,Nottingham Forest,1,2,0,2,Graham Scott,Turf Moor
+11352568,Premier League,38,1716130800,Luton Town,Fulham,2,4,1,2,Matt Donohue,Kenilworth Road
+11352562,Premier League,38,1716130800,Crystal Palace,Aston Villa,5,0,2,0,Darren Bond,Selhurst Park
+11352549,Premier League,38,1716130800,Brentford,Newcastle United,2,4,0,3,Simon Hooper,Brentford Community Stadium
+11352574,Premier League,38,1716130800,Sheffield United,Tottenham Hotspur,0,3,0,1,Andy Madley,Bramall Lane
+11352558,Premier League,38,1716130800,Chelsea,Bournemouth,2,1,1,0,Anthony Taylor,Stamford Bridge
+11352546,Premier League,38,1716130800,Arsenal,Everton,2,1,1,1,Michael Oliver,Emirates Stadium
+11352565,Premier League,38,1716130800,Liverpool FC,Wolverhampton,2,0,2,0,Chris Kavanagh,Anfield
+11352552,Premier League,38,1716130800,Brighton & Hove Albion,Manchester United,0,2,0,0,Craig Pawson,American Express Stadium
+11352571,Premier League,38,1716130800,Manchester City,West Ham United,3,1,2,1,John Brooks,Etihad Stadium
+11352403,Premier League,33,1713099600,Liverpool FC,Crystal Palace,0,1,0,1,Chris Kavanagh,Anfield
+11352390,Premier League,33,1713108600,Arsenal,Aston Villa,0,2,0,0,David Coote,Emirates Stadium
+11352401,Premier League,33,1713207600,Chelsea,Everton,6,0,4,0,Paul Tierney,Stamford Bridge
+11352441,Premier League,34,1713621600,Sheffield United,Burnley,1,4,0,2,Andy Madley,Bramall Lane
+11352434,Premier League,34,1713621600,Luton Town,Brentford,1,5,0,2,Jarred Gillett,Kenilworth Road
+11352448,Premier League,34,1713637800,Wolverhampton,Arsenal,0,2,0,1,Paul Tierney,Molineux Stadium
+11352429,Premier League,34,1713702600,Everton,Nottingham Forest,2,0,1,0,Anthony Taylor,Goodison Park
+11352425,Premier League,34,1713708000,Crystal Palace,West Ham United,5,2,4,1,Graham Scott,Selhurst Park
+11352420,Premier League,34,1713708000,Aston Villa,Bournemouth,3,1,1,1,Tim Robinson,Villa Park
+11352432,Premier League,34,1713713400,Fulham,Liverpool FC,1,3,1,1,Craig Pawson,Craven Cottage
+12190322,Premier League,29,1713898800,Arsenal,Chelsea,5,0,1,0,Simon Hooper,Emirates Stadium
+12190332,Premier League,29,1713984300,Wolverhampton,Bournemouth,0,1,0,1,Stuart Attwell,Molineux Stadium
+12190340,Premier League,29,1713985200,Crystal Palace,Newcastle United,2,0,0,0,Thomas Bramall,Selhurst Park
+12190336,Premier League,29,1713985200,Manchester United,Sheffield United,4,2,1,1,Michael Salisbury,Old Trafford
+12190339,Premier League,29,1713985200,Everton,Liverpool FC,2,0,1,0,Andy Madley,Goodison Park
+12190341,Premier League,29,1714071600,Brighton & Hove Albion,Manchester City,0,4,0,3,Jarred Gillett,American Express Stadium
+11352476,Premier League,35,1714217400,West Ham United,Liverpool FC,2,2,1,0,Anthony Taylor,London Stadium
+11352479,Premier League,35,1714226400,Wolverhampton,Luton Town,2,1,1,0,David Coote,Molineux Stadium
+11352460,Premier League,35,1714226400,Fulham,Crystal Palace,1,1,0,0,Stuart Attwell,Craven Cottage
+11352467,Premier League,35,1714226400,Newcastle United,Sheffield United,5,1,1,1,Tony Harrington,St James' Park
+11352463,Premier League,35,1714226400,Manchester United,Burnley,1,1,0,0,John Brooks,Old Trafford
+11352457,Premier League,35,1714235400,Everton,Brentford,1,0,0,0,Darren England,Goodison Park
+11352454,Premier League,35,1714244400,Aston Villa,Chelsea,2,2,2,0,Craig Pawson,Villa Park
+11352451,Premier League,35,1714309200,Bournemouth,Brighton & Hove Albion,3,0,1,0,Paul Tierney,Vitality Stadium
+11352472,Premier League,35,1714309200,Tottenham Hotspur,Arsenal,2,3,0,3,Michael Oliver,Tottenham Hotspur Stadium
+11352470,Premier League,35,1714318200,Nottingham Forest,Manchester City,0,2,0,1,Simon Hooper,City Ground
+12226774,Premier League,26,1714674600,Chelsea,Tottenham Hotspur,2,0,1,0,Robert Jones,Stamford Bridge
+11352503,Premier League,36,1714762800,Luton Town,Everton,1,1,1,1,Tim Robinson,Kenilworth Road
+11352482,Premier League,36,1714822200,Arsenal,Bournemouth,3,0,1,0,David Coote,Emirates Stadium
+11352510,Premier League,36,1714831200,Sheffield United,Nottingham Forest,1,3,1,1,Chris Kavanagh,Bramall Lane
+11352614,Premier League,30,1711828800,Brentford,Manchester United,1,1,0,0,Simon Hooper,Brentford Community Stadium
+11352617,Premier League,30,1711890000,Liverpool FC,Brighton & Hove Albion,2,1,1,1,David Coote,Anfield
+11352619,Premier League,30,1711899000,Manchester City,Arsenal,0,0,0,0,Anthony Taylor,Etihad Stadium
+11352333,Premier League,31,1712082600,Nottingham Forest,Fulham,3,1,3,0,Michael Oliver,City Ground
+11352343,Premier League,31,1712082600,Newcastle United,Everton,1,1,1,0,Tony Harrington,St James' Park
+11352319,Premier League,31,1712083500,Bournemouth,Crystal Palace,1,0,0,0,Graham Scott,Vitality Stadium
+11352330,Premier League,31,1712083500,Burnley,Wolverhampton,1,1,1,1,Thomas Bramall,Turf Moor
+11352336,Premier League,31,1712085300,West Ham United,Tottenham Hotspur,1,1,1,1,John Brooks,London Stadium
+11352325,Premier League,31,1712169000,Brentford,Brighton & Hove Albion,0,0,0,0,Andy Madley,Brentford Community Stadium
+11352322,Premier League,31,1712169000,Arsenal,Luton Town,2,0,2,0,Craig Pawson,Emirates Stadium
+11352352,Premier League,31,1712171700,Manchester City,Aston Villa,4,1,2,1,Darren England,Etihad Stadium
+11352347,Premier League,31,1712255400,Liverpool FC,Sheffield United,3,1,1,0,Stuart Attwell,Anfield
+11352340,Premier League,31,1712258100,Chelsea,Manchester United,4,3,2,2,Jarred Gillett,Stamford Bridge
+11352362,Premier League,32,1712403000,Crystal Palace,Manchester City,2,4,1,1,Paul Tierney,Selhurst Park
+11352371,Premier League,32,1712412000,Luton Town,Bournemouth,2,1,0,0,Andy Madley,Kenilworth Road
+11352364,Premier League,32,1712412000,Everton,Burnley,1,0,1,0,Michael Oliver,Goodison Park
+11352384,Premier League,32,1712412000,Wolverhampton,West Ham United,1,2,1,0,Tony Harrington,Molineux Stadium
+11352355,Premier League,32,1712412000,Aston Villa,Brentford,3,3,1,0,Michael Salisbury,Villa Park
+11352368,Premier League,32,1712412000,Fulham,Newcastle United,0,1,0,0,Sam Allison,Craven Cottage
+11352359,Premier League,32,1712421000,Brighton & Hove Albion,Arsenal,0,3,0,1,John Brooks,American Express Stadium
+11352374,Premier League,32,1712500200,Manchester United,Liverpool FC,2,2,0,1,Anthony Taylor,Old Trafford
+11352378,Premier League,32,1712507400,Sheffield United,Chelsea,2,2,1,1,Robert Jones,Bramall Lane
+11352381,Premier League,32,1712509200,Tottenham Hotspur,Nottingham Forest,3,1,1,1,Simon Hooper,Tottenham Hotspur Stadium
+11352410,Premier League,33,1713007800,Newcastle United,Tottenham Hotspur,4,0,2,0,Tim Robinson,St James' Park
+11352394,Premier League,33,1713016800,Brentford,Sheffield United,2,0,0,0,Samuel Barrott,Brentford Community Stadium
+11352413,Premier League,33,1713016800,Nottingham Forest,Wolverhampton,2,2,1,1,Craig Pawson,City Ground
+11352397,Premier League,33,1713016800,Burnley,Brighton & Hove Albion,1,1,0,0,Simon Hooper,Turf Moor
+11352406,Premier League,33,1713016800,Manchester City,Luton Town,5,1,1,0,John Brooks,Etihad Stadium
+11352387,Premier League,33,1713025800,Bournemouth,Manchester United,2,2,2,1,Tony Harrington,Vitality Stadium
+11352416,Premier League,33,1713099600,West Ham United,Fulham,0,2,0,1,Stuart Attwell,London Stadium
+11352553,Premier League,27,1709391600,Newcastle United,Wolverhampton,3,0,2,0,Tim Robinson,St James' Park
+11352564,Premier League,27,1709391600,Tottenham Hotspur,Crystal Palace,3,1,0,0,John Brooks,Tottenham Hotspur Stadium
+11352530,Premier League,27,1709391600,Brentford,Chelsea,2,2,0,1,Jarred Gillett,Brentford Community Stadium
+11352556,Premier League,27,1709391600,Nottingham Forest,Liverpool FC,0,1,0,0,Paul Tierney,City Ground
+11352545,Premier League,27,1709400600,Luton Town,Aston Villa,2,3,0,2,Michael Oliver,Kenilworth Road
+11352533,Premier League,27,1709470800,Burnley,Bournemouth,0,2,0,1,David Coote,Turf Moor
+11352548,Premier League,27,1709479800,Manchester City,Manchester United,3,1,0,1,Andy Madley,Etihad Stadium
+11352560,Premier League,27,1709582400,Sheffield United,Arsenal,0,6,0,5,Samuel Barrott,Bramall Lane
+11352591,Premier League,28,1709987400,Manchester United,Everton,2,0,2,0,Simon Hooper,Old Trafford
+11352567,Premier League,28,1709996400,Bournemouth,Sheffield United,2,2,0,1,Anthony Taylor,Vitality Stadium
+11352585,Premier League,28,1709996400,Crystal Palace,Luton Town,1,1,1,0,Sunny Sukhvir Gill,Selhurst Park
+11352595,Premier League,28,1709996400,Wolverhampton,Fulham,2,1,0,0,Tony Harrington,Molineux Stadium
+11352572,Premier League,28,1710005400,Arsenal,Brentford,2,1,1,1,Robert Jones,Emirates Stadium
+11352575,Premier League,28,1710075600,Aston Villa,Tottenham Hotspur,0,4,0,0,Chris Kavanagh,Villa Park
+11352579,Premier League,28,1710079200,Brighton & Hove Albion,Nottingham Forest,1,0,1,0,Michael Salisbury,American Express Stadium
+11352593,Premier League,28,1710079200,West Ham United,Burnley,2,2,0,2,Darren England,London Stadium
+11352588,Premier League,28,1710085500,Liverpool FC,Manchester City,1,1,0,1,Michael Oliver,Anfield
+11352581,Premier League,28,1710187200,Chelsea,Newcastle United,3,2,1,1,John Brooks,Stamford Bridge
+11977248,Premier League,17,1710358200,Bournemouth,Luton Town,4,3,0,3,Sam Allison,Vitality Stadium
+11352606,Premier League,29,1710601200,Luton Town,Nottingham Forest,1,1,0,1,Darren England,Kenilworth Road
+11352599,Premier League,29,1710601200,Burnley,Brentford,2,1,1,0,Darren Bond,Turf Moor
+11352604,Premier League,29,1710610200,Fulham,Tottenham Hotspur,3,0,1,0,Robert Jones,Craven Cottage
+11352609,Premier League,29,1710684000,West Ham United,Aston Villa,1,1,1,0,Jarred Gillett,London Stadium
+11352620,Premier League,30,1711801800,Newcastle United,West Ham United,4,3,1,2,Robert Jones,St James' Park
+11352622,Premier League,30,1711810800,Nottingham Forest,Crystal Palace,1,1,0,1,Chris Kavanagh,City Ground
+11352623,Premier League,30,1711810800,Sheffield United,Fulham,3,3,0,0,Tim Robinson,Bramall Lane
+11352612,Premier League,30,1711810800,Bournemouth,Everton,2,1,0,0,Samuel Barrott,Vitality Stadium
+11352624,Premier League,30,1711810800,Tottenham Hotspur,Luton Town,2,1,0,1,Jarred Gillett,Tottenham Hotspur Stadium
+11352616,Premier League,30,1711810800,Chelsea,Burnley,2,2,1,0,Darren England,Stamford Bridge
+11352613,Premier League,30,1711819800,Aston Villa,Wolverhampton,2,0,1,0,Paul Tierney,Villa Park
+11352419,Premier League,24,1707577200,Fulham,Bournemouth,3,1,2,0,Darren England,Craven Cottage
+11352446,Premier League,24,1707577200,Wolverhampton,Brentford,0,2,0,1,Simon Hooper,Molineux Stadium
+11352439,Premier League,24,1707577200,Tottenham Hotspur,Brighton & Hove Albion,2,1,0,1,Samuel Barrott,Tottenham Hotspur Stadium
+11352423,Premier League,24,1707577200,Liverpool FC,Burnley,3,1,1,1,Tim Robinson,Anfield
+11352435,Premier League,24,1707586200,Nottingham Forest,Newcastle United,2,3,2,2,Anthony Taylor,City Ground
+11352443,Premier League,24,1707660000,West Ham United,Arsenal,0,6,0,4,Craig Pawson,London Stadium
+11352412,Premier League,24,1707669000,Aston Villa,Manchester United,1,2,0,1,Robert Jones,Villa Park
+11352415,Premier League,24,1707768000,Crystal Palace,Chelsea,1,3,1,0,Michael Oliver,Selhurst Park
+11352450,Premier League,25,1708173000,Brentford,Liverpool FC,1,4,0,1,Michael Oliver,Brentford Community Stadium
+11352478,Premier League,25,1708182000,Nottingham Forest,West Ham United,2,0,1,0,Thomas Bramall,City Ground
+11352462,Premier League,25,1708182000,Fulham,Aston Villa,1,2,0,1,Lewis Smith,Craven Cottage
+11352474,Premier League,25,1708182000,Newcastle United,Bournemouth,2,2,0,0,Michael Salisbury,St James' Park
+11352486,Premier League,25,1708182000,Tottenham Hotspur,Wolverhampton,1,2,0,1,Anthony Taylor,Tottenham Hotspur Stadium
+11352453,Premier League,25,1708182000,Burnley,Arsenal,0,5,0,2,Jarred Gillett,Turf Moor
+11352469,Premier League,25,1708191000,Manchester City,Chelsea,1,1,0,1,Andy Madley,Etihad Stadium
+11352481,Premier League,25,1708264800,Sheffield United,Brighton & Hove Albion,0,5,0,2,Stuart Attwell,Bramall Lane
+11352465,Premier League,25,1708273800,Luton Town,Manchester United,1,2,1,2,David Coote,Kenilworth Road
+11352458,Premier League,25,1708372800,Everton,Crystal Palace,1,1,0,0,Paul Tierney,Goodison Park
+11971437,Premier League,18,1708457400,Manchester City,Brentford,1,0,0,0,Darren England,Etihad Stadium
+11352512,Premier League,26,1708543800,Liverpool FC,Luton Town,4,1,0,1,Andy Madley,Anfield
+11352509,Premier League,26,1708786800,Crystal Palace,Burnley,3,0,0,0,Lewis Smith,Selhurst Park
+11352502,Premier League,26,1708786800,Brighton & Hove Albion,Everton,1,1,0,0,Tony Harrington,American Express Stadium
+11352499,Premier League,26,1708786800,Aston Villa,Nottingham Forest,4,2,3,1,Samuel Barrott,Villa Park
+11352518,Premier League,26,1708786800,Manchester United,Fulham,1,2,0,0,Michael Oliver,Old Trafford
+11352490,Premier League,26,1708795800,Bournemouth,Manchester City,0,1,0,1,Jarred Gillett,Vitality Stadium
+11352493,Premier League,26,1708804800,Arsenal,Newcastle United,4,1,2,0,Paul Tierney,Emirates Stadium
+11352525,Premier League,26,1708867800,Wolverhampton,Sheffield United,1,0,1,0,Darren Bond,Molineux Stadium
+11352521,Premier League,26,1708977600,West Ham United,Brentford,4,2,2,1,Simon Hooper,London Stadium
+11352540,Premier League,27,1709391600,Fulham,Brighton & Hove Albion,3,0,2,0,Simon Hooper,Craven Cottage
+11352537,Premier League,27,1709391600,Everton,West Ham United,1,3,0,0,Craig Pawson,Goodison Park
+11352331,Premier League,21,1705167000,Newcastle United,Manchester City,2,3,2,1,Chris Kavanagh,St James' Park
+11352324,Premier League,21,1705240800,Everton,Aston Villa,0,0,0,0,David Coote,Goodison Park
+11352328,Premier League,21,1705249800,Manchester United,Tottenham Hotspur,2,2,2,1,John Brooks,Old Trafford
+11352311,Premier League,21,1705753800,Arsenal,Crystal Palace,5,0,2,0,Paul Tierney,Emirates Stadium
+11352313,Premier League,21,1705771800,Brentford,Nottingham Forest,3,2,1,1,Darren England,Brentford Community Stadium
+11352334,Premier League,21,1705845600,Sheffield United,West Ham United,2,2,1,1,Michael Salisbury,Bramall Lane
+11352308,Premier League,21,1705854600,Bournemouth,Liverpool FC,0,4,0,0,Andy Madley,Vitality Stadium
+11352315,Premier League,21,1705952700,Brighton & Hove Albion,Wolverhampton,0,0,0,0,Craig Pawson,American Express Stadium
+11352348,Premier League,22,1706643000,Nottingham Forest,Arsenal,1,2,0,0,Simon Hooper,City Ground
+11352342,Premier League,22,1706643900,Fulham,Everton,0,0,0,0,Thomas Bramall,Craven Cottage
+11352344,Premier League,22,1706643900,Luton Town,Brighton & Hove Albion,4,0,3,0,Robert Jones,Kenilworth Road
+11352361,Premier League,22,1706644800,Crystal Palace,Sheffield United,3,2,2,2,Tony Harrington,Selhurst Park
+11352338,Premier League,22,1706645700,Aston Villa,Newcastle United,1,3,0,2,John Brooks,Villa Park
+11352351,Premier League,22,1706729400,Tottenham Hotspur,Brentford,3,2,0,1,David Coote,Tottenham Hotspur Stadium
+11352369,Premier League,22,1706729400,Manchester City,Burnley,3,1,2,0,Samuel Barrott,Etihad Stadium
+11352365,Premier League,22,1706732100,Liverpool FC,Chelsea,4,1,2,0,Paul Tierney,Anfield
+11352354,Premier League,22,1706815800,West Ham United,Bournemouth,1,1,0,1,Tim Robinson,London Stadium
+11896302,Premier League,22,1706818500,Wolverhampton,Manchester United,3,4,0,2,Jarred Gillett,Molineux Stadium
+11352395,Premier League,23,1706963400,Everton,Tottenham Hotspur,2,2,1,2,Michael Oliver,Goodison Park
+11352386,Premier League,23,1706972400,Burnley,Fulham,2,2,0,2,Darren Bond,Turf Moor
+11352383,Premier League,23,1706972400,Brighton & Hove Albion,Crystal Palace,4,1,3,0,Simon Hooper,American Express Stadium
+11352402,Premier League,23,1706972400,Newcastle United,Luton Town,4,4,2,2,Thomas Bramall,St James' Park
+11352409,Premier League,23,1706981400,Sheffield United,Aston Villa,0,5,0,4,Paul Tierney,Bramall Lane
+11352372,Premier League,23,1707055200,Bournemouth,Nottingham Forest,1,1,1,1,Rebecca Welch,Vitality Stadium
+11352392,Premier League,23,1707055200,Chelsea,Wolverhampton,2,4,1,2,Tim Robinson,Stamford Bridge
+11352398,Premier League,23,1707055200,Manchester United,West Ham United,3,0,1,0,Andy Madley,Old Trafford
+11352376,Premier League,23,1707064200,Arsenal,Liverpool FC,3,1,1,1,Anthony Taylor,Emirates Stadium
+11352380,Premier League,23,1707163200,Brentford,Manchester City,1,3,1,1,Jarred Gillett,Brentford Community Stadium
+11352431,Premier League,24,1707568200,Manchester City,Everton,2,0,0,0,John Brooks,Etihad Stadium
+11352427,Premier League,24,1707577200,Luton Town,Sheffield United,1,3,0,2,Chris Kavanagh,Kenilworth Road
+11352511,Premier League,18,1703275200,Aston Villa,Sheffield United,1,1,0,0,Anthony Taylor,Villa Park
+11352535,Premier League,18,1703334600,West Ham United,Manchester United,2,0,0,0,Simon Hooper,London Stadium
+11352528,Premier League,18,1703343600,Nottingham Forest,Bournemouth,2,3,0,0,,City Ground
+11352517,Premier League,18,1703343600,Fulham,Burnley,0,2,0,0,,Craven Cottage
+11352522,Premier League,18,1703343600,Luton Town,Newcastle United,1,0,1,0,,Kenilworth Road
+11352531,Premier League,18,1703343600,Tottenham Hotspur,Everton,2,1,2,0,,Tottenham Hotspur Stadium
+11352520,Premier League,18,1703352600,Liverpool FC,Arsenal,1,1,1,1,,Anfield
+11352538,Premier League,18,1703422800,Wolverhampton,Chelsea,2,1,0,0,,Molineux Stadium
+15235422,Brasileirão,23,1786822200,Fluminense,Palmeiras,3,2,1,1,Anderson Daronco,Estádio do Maracanã
+15235428,Brasileirão,23,1786829400,Athletico,Red Bull Bragantino,1,1,0,0,Alex Gomes Stefano,Arena da Baixada
+15235424,Brasileirão,23,1786838400,São Paulo,Coritiba,1,1,1,0,Charly Wendy Straub Deretti,MorumBIS
+15235427,Brasileirão,23,1786888800,Chapecoense,Bahia,3,3,1,2,Daiane Caroline Muniz Dos Santos,Arena Condá
+15235431,Brasileirão,23,1786906800,Atlético Mineiro,Grêmio,3,0,1,0,Bruno Arleu de Araujo,Arena MRV
+15235421,Brasileirão,23,1786906800,Vasco da Gama,Santos,0,3,0,0,Lucas Casagrande,Estádio São Januário
+15235443,Brasileirão,23,1786915800,Vitória,Botafogo,1,0,1,0,Paulo Cesar Zanovelli da Silva,Estádio Manoel Barradas
+15235426,Brasileirão,23,1786915800,Mirassol,Flamengo,1,5,0,1,Rafael Rodrigo Klein,Estádio José Maria de Campos Maia
+16667381,Liga Profesional Argentina,4,1786399200,Banfield,Club Atlético Belgrano,0,2,0,0,Sebastian Nicolas Martinez,Florencio Sola
+16667375,Liga Profesional Argentina,4,1786407300,Club Atlético Unión de Santa Fe,Central Córdoba,1,2,1,0,Nazareno Arasa,Estadio 15 de Abril
+16667376,Liga Profesional Argentina,4,1786492800,CA Talleres,CA Lanús,0,3,0,0,Luis Lobo Medina,Mario Alberto Kempes
+16667393,Liga Profesional Argentina,5,1786750200,Racing Club,Banfield,0,1,0,1,Andres Merlos,Estadio Presidente Perón
+16667389,Liga Profesional Argentina,5,1786815000,Aldosivi,Tigre,0,0,0,0,Juan Pafundi,Estadio Jose Maria Minella
+16671562,Liga Profesional Argentina,5,1786815000,San Lorenzo,Club Atlético Unión de Santa Fe,1,0,0,0,Leandro Rey Hilfer,Pedro Bidegain
+16671559,Liga Profesional Argentina,5,1786823100,Estudiantes de La Plata,Gimnasia y Esgrima,4,0,1,0,Yael Falcon Perez,Estadio Ciudad de La Plata
+16671565,Liga Profesional Argentina,5,1786831200,Newell's Old Boys,Deportivo Riestra,2,0,0,0,Luis Lobo Medina,Estadio Marcelo Bielsa
+16667396,Liga Profesional Argentina,5,1786831200,Club Atlético Belgrano,Independiente Rivadavia,2,0,1,0,Nazareno Arasa,Estadio Julio César Villagra
+16671563,Liga Profesional Argentina,5,1786839300,Club Atlético Platense,Boca Juniors,1,1,0,0,Jorge Balino,Estadio Ciudad de Vicente Lopez
+16667391,Liga Profesional Argentina,5,1786903200,Sarmiento,Huracán,2,0,1,0,Hernan Mastrangelo,Estadio Eva Perón
+16667390,Liga Profesional Argentina,5,1786914000,River Plate,Argentinos Juniors,2,0,1,0,Facundo Raul Tello Figueroa,Estadio Mâs Monumental
+16317954,Liga MX Apertura,4,1786834800,Atlante FC,CD Toluca,0,0,0,0,Salvador Perez Villalobos,Estadio Azteca
+16317953,Liga MX Apertura,4,1786842600,CF Monterrey,FC Juárez,6,1,4,1,Luis Alfredo Garcia Rodriguez,Estadio BBVA
+16317952,Liga MX Apertura,4,1786849800,Atlas FC,Tigres UANL,2,1,1,1,César Ramos Palazuelos,Estadio Jalisco
+16317883,Liga MX Apertura,4,1786903200,Pumas UNAM,Querétaro FC,0,0,0,0,Karen Hernandez Andrade,Estadio Olimpico Universitario
+15235425,Brasileirão,23,1786919400,Corinthians,Cruzeiro,1,2,0,1,Davi de Oliveira Lacerda,Neo Química Arena
+16671567,Liga Profesional Argentina,5,1786922100,Central Córdoba,Instituto De Córdoba,0,1,0,0,Dario Herrera,Estadio Alfredo Terrera
+16671566,Liga Profesional Argentina,5,1786922100,Barracas Central,Rosario Central,0,1,0,1,Pablo Dovalo,Estadio Claudio Chiqui Tapia
+16667392,Liga Profesional Argentina,5,1786988700,Estudiantes de Río Cuarto,Atlético Tucumán,0,1,0,0,Fernando Echenique,Antonio Candini

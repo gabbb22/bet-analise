@@ -65,7 +65,7 @@ import pandas as pd
 from scipy.optimize import minimize
 from scipy.stats import poisson
 
-DIR = "data"
+DIR = "futebol/data"
 HALF_LIFE_DIAS_PADRAO = 365
 LAMBDA_REG_PADRAO = 20
 """Validado via backtest (ver CONTEXTO.md, secao "Modelo de gols") pra

@@ -21,23 +21,26 @@ Uso:
     python varredura_lote.py --registrar  # mostra E grava em log_apostas.csv
 """
 import argparse
+import os
 import sys
 
 import pandas as pd
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+
 JANELA_DIAS = 7  # limita chamadas -- Odds-API free tier e 100/h, compartilhado com fechamento.yml
 
-from odds_api import buscar_evento, eventos, odds_evento, escanteios_time, escanteios_1t_combinado, gols_time
+from _shared.odds_api import buscar_evento, eventos, odds_evento, escanteios_time, escanteios_1t_combinado, gols_time
 from scraper import COMPETICOES
-from varredura import avaliar_2way, p0_populacao, devig_2way
+from _shared.varredura import avaliar_2way, p0_populacao, devig_2way
 from varredura_auto import serie, serie_combinada
 from modelo_gols import ajustar_modelo, prever_jogo, prob_time
 
 LIGAS = ["brasileirao", "liga-argentina", "liga-mx-apertura", "libertadores"]
 GAP_MINIMO_GOLS_PP = 6.0  # sem SE formal pro modelo de gols ainda -- limiar em pontos percentuais, nao desv
 
-P = pd.read_csv("data/partidas.csv", low_memory=False)
-TJ = pd.read_csv("data/time_jogo.csv", low_memory=False)
+P = pd.read_csv("futebol/data/partidas.csv", low_memory=False)
+TJ = pd.read_csv("futebol/data/time_jogo.csv", low_memory=False)
 
 _MODELOS_GOLS = {}
 
@@ -66,7 +69,7 @@ def _modelo_gols(campeonato):
 
 
 def _ja_registrados():
-    df = pd.read_csv("data/log_apostas.csv")
+    df = pd.read_csv("futebol/data/log_apostas.csv")
     return set(df["confronto"].unique())
 
 
@@ -192,7 +195,7 @@ def main():
               f"@ {c['odd']} | real={c['prob_real_pct']:.1f}% justa={c['prob_justa_pct']:.1f}%")
 
     if a.registrar and todos_candidatos:
-        df = pd.read_csv("data/log_apostas.csv", dtype={"odd_fechamento": object})
+        df = pd.read_csv("futebol/data/log_apostas.csv", dtype={"odd_fechamento": object})
         prox_id = int(df["id"].max()) + 1
         novas = []
         hoje = pd.Timestamp.now().strftime("%Y-%m-%d")
@@ -211,7 +214,7 @@ def main():
             })
             prox_id += 1
         df = pd.concat([df, pd.DataFrame(novas)], ignore_index=True)
-        df.to_csv("data/log_apostas.csv", index=False, encoding="utf-8")
+        df.to_csv("futebol/data/log_apostas.csv", index=False, encoding="utf-8")
         print(f"\n{len(novas)} bilhete(s) paper registrado(s) em log_apostas.csv.")
 
 

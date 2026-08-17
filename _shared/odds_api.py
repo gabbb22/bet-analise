@@ -46,6 +46,7 @@ import re
 import time
 import unicodedata
 import urllib.error
+import urllib.parse
 import urllib.request
 
 import pandas as pd
@@ -68,6 +69,9 @@ LIGAS_SUPORTADAS = {
 }
 
 _DIR = os.path.dirname(__file__)
+# odds_api.py mora em _shared/ (usado por futebol e esports) -- .env fica na
+# raiz do repo e jogador_jogo.csv e dado de futebol, os dois um nivel acima.
+_ROOT = os.path.dirname(_DIR)
 
 
 def _carregar_key():
@@ -75,7 +79,7 @@ def _carregar_key():
     secret), cai pro .env local se nao achar (uso manual/local)."""
     if os.environ.get("ODDS_API_KEY"):
         return os.environ["ODDS_API_KEY"]
-    with open(os.path.join(_DIR, ".env")) as f:
+    with open(os.path.join(_ROOT, ".env")) as f:
         m = re.search(r"ODDS_API_KEY=(\S+)", f.read())
     if not m:
         raise RuntimeError("ODDS_API_KEY nao encontrada no ambiente nem em .env")
@@ -90,7 +94,13 @@ def _get(path, **params):
     if _API_KEY is None:
         _API_KEY = _carregar_key()
     params["apiKey"] = _API_KEY
-    qs = "&".join(f"{k}={v}" for k, v in params.items())
+    # urlencode (nao join manual) -- slug de liga de esports pode ter
+    # caractere especial (ex: "counter-strike-challengers-#2"), e "#" sem
+    # escapar corta a URL ali mesmo, derrubando apiKey (que vem depois no
+    # dict) -- causava 401 "invalid apiKey" enganoso (achado 15/08/2026
+    # testando esports_odds.py). Futebol nunca bateu nisso pq slug de liga
+    # de futebol nao tem caractere especial, mas o bug sempre existiu aqui.
+    qs = urllib.parse.urlencode(params)
     url = f"{BASE_URL}{path}?{qs}"
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     for tentativa in range(3):
@@ -291,7 +301,7 @@ def _jogador_time_lookup():
     global _CACHE_JOGADOR_TIME
     if _CACHE_JOGADOR_TIME is not None:
         return _CACHE_JOGADOR_TIME
-    jj = pd.read_csv(os.path.join(_DIR, "data", "jogador_jogo.csv"), low_memory=False)
+    jj = pd.read_csv(os.path.join(_ROOT, "futebol", "data", "jogador_jogo.csv"), low_memory=False)
     jj["jogador_norm"] = jj["jogador"].map(_normalizar)
     contagem = jj.groupby(["jogador_norm", "time"]).size().reset_index(name="n")
     _CACHE_JOGADOR_TIME = {

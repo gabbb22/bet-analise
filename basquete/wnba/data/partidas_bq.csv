@@ -1,0 +1,222 @@
+jogo_id,campeonato,rodada,data_utc,mandante,visitante,pontos_mandante,pontos_visitante,pontos_mandante_q1,pontos_mandante_q2,pontos_mandante_q3,pontos_mandante_q4,pontos_visitante_q1,pontos_visitante_q2,pontos_visitante_q3,pontos_visitante_q4,estadio
+15415825,WNBA,1,1784340000,Phoenix Mercury,Connecticut Sun,83,96,21,16,22,24,26,28,19,23,Footprint Centre 
+15415826,WNBA,1,1784419200,Minnesota Lynx,Portland Fire,101,93,24,23,28,26,16,23,21,33,Target Center
+15415827,WNBA,1,1784419200,Indiana Fever,New York Liberty,108,88,22,23,30,33,28,21,12,27,Gainbridge Fieldhouse
+15415828,WNBA,1,1784421000,Golden State Valkyries,Washington Mystics,74,69,13,20,19,22,18,10,29,12,Chase Center
+15415829,WNBA,1,1784480400,Dallas Wings,Los Angeles Sparks,90,82,27,19,22,22,17,23,23,19,College Park Center
+15415830,WNBA,1,1784491200,Atlanta Dream,Chicago Sky,93,91,31,18,13,31,15,19,27,30,Gateway Center Arena
+15418009,WNBA,1,1784502000,Phoenix Mercury,Connecticut Sun,72,63,18,25,11,18,12,21,16,14,Footprint Centre 
+15415831,WNBA,1,1784592000,Toronto Tempo,Las Vegas Aces,83,109,24,20,21,18,30,30,26,23,Coca-Cola Coliseum
+16544276,WNBA,1,1784592000,Dallas Wings,New York Liberty,98,99,22,25,21,15,25,25,9,24,College Park Center
+15415833,WNBA,1,1784599200,Golden State Valkyries,Washington Mystics,82,90,20,15,23,24,21,15,18,36,Chase Center
+15415832,WNBA,1,1784599200,Seattle Storm,Minnesota Lynx,102,105,23,31,23,25,27,26,26,26,Climate Pledge Arena
+15415834,WNBA,1,1784746800,Los Angeles Sparks,Phoenix Mercury,82,86,18,23,19,22,19,24,17,26,Crypto.com Arena
+15418008,WNBA,1,1784746800,Seattle Storm,Minnesota Lynx,76,86,22,23,15,16,18,26,24,18,Climate Pledge Arena
+15415835,WNBA,1,1784761200,New York Liberty,Chicago Sky,95,94,26,22,22,25,32,14,25,23,Barclays Center
+15415836,WNBA,1,1784763000,Washington Mystics,Las Vegas Aces,100,99,21,25,25,29,22,23,33,21,CareFirst Arena
+15415837,WNBA,1,1784764800,Indiana Fever,Connecticut Sun,123,88,36,34,27,26,26,20,23,19,Gainbridge Fieldhouse
+15415838,WNBA,1,1784772000,Portland Fire,Dallas Wings,97,101,17,25,27,28,18,22,36,25,Moda Center
+15415839,WNBA,1,1785281400,Washington Mystics,Connecticut Sun,92,84,26,28,25,13,33,21,10,20,CareFirst Arena
+15415840,WNBA,1,1785283200,Minnesota Lynx,Toronto Tempo,100,93,25,28,28,19,28,15,25,25,Target Center
+15415841,WNBA,1,1785288600,Seattle Storm,Indiana Fever,95,105,20,27,25,23,37,21,18,29,Climate Pledge Arena
+15415843,WNBA,1,1785290400,Las Vegas Aces,Portland Fire,98,83,36,17,26,19,21,16,27,19,Michelob Ultra Arena
+15415842,WNBA,1,1785290400,Los Angeles Sparks,New York Liberty,109,113,30,26,28,25,36,17,32,28,Crypto.com Arena
+15415844,WNBA,1,1785369600,Dallas Wings,Atlanta Dream,81,82,16,22,26,17,16,16,20,30,College Park Center
+15415845,WNBA,1,1785376800,Phoenix Mercury,Golden State Valkyries,91,89,21,13,26,31,18,28,20,23,Footprint Centre 
+15418055,WNBA,1,1785456000,Toronto Tempo,Minnesota Lynx,72,104,19,22,14,17,18,32,31,23,Scotiabank Arena
+15415846,WNBA,1,1785456000,Chicago Sky,Connecticut Sun,94,88,24,16,21,33,26,23,17,22,Wintrust Arena
+15415847,WNBA,1,1785463200,Las Vegas Aces,New York Liberty,104,99,27,25,26,26,26,18,27,28,Michelob Ultra Arena
+15415849,WNBA,1,1785540600,Atlanta Dream,Seattle Storm,98,89,27,20,19,32,15,18,26,30,Gateway Center Arena
+15415848,WNBA,1,1785540600,Washington Mystics,Dallas Wings,81,75,22,16,21,22,14,21,20,20,CareFirst Arena
+15415795,WNBA,1,1783468800,New York Liberty,Dallas Wings,77,88,20,11,23,23,18,29,22,19,Barclays Center
+15415796,WNBA,1,1783476000,Phoenix Mercury,Chicago Sky,66,77,15,16,13,22,24,13,19,21,Footprint Centre 
+15415797,WNBA,1,1783551600,Toronto Tempo,Golden State Valkyries,75,83,17,14,28,16,11,30,16,26,Coca-Cola Coliseum
+15415798,WNBA,1,1783553400,Connecticut Sun,Minnesota Lynx,80,86,20,25,20,15,21,20,19,26,Mohegan Sun Arena
+15415799,WNBA,1,1783562400,Los Angeles Sparks,Indiana Fever,106,92,21,27,34,24,25,16,30,21,Crypto.com Arena
+15415800,WNBA,1,1783641600,Atlanta Dream,Seattle Storm,89,78,29,26,19,15,19,19,21,19,Gateway Center Arena
+15415802,WNBA,1,1783648800,Portland Fire,Las Vegas Aces,80,88,18,15,19,28,23,22,24,19,Moda Center
+15415801,WNBA,1,1783648800,Phoenix Mercury,Indiana Fever,89,92,24,29,15,21,28,19,22,23,Footprint Centre 
+15415804,WNBA,1,1783726200,Toronto Tempo,Dallas Wings,95,108,33,23,29,10,25,27,32,24,Bell Centre
+15415803,WNBA,1,1783726200,Connecticut Sun,Golden State Valkyries,64,79,19,6,19,20,17,13,24,25,Mohegan Sun Arena
+15415805,WNBA,1,1783735200,Los Angeles Sparks,Chicago Sky,102,87,28,25,20,29,29,19,22,17,Crypto.com Arena
+15415806,WNBA,1,1783789200,Minnesota Lynx,New York Liberty,90,85,17,25,19,29,13,19,30,23,Target Center
+15415808,WNBA,1,1783800000,Atlanta Dream,Portland Fire,92,102,23,21,31,17,25,26,32,19,Gateway Center Arena
+15415807,WNBA,1,1783807200,Las Vegas Aces,Phoenix Mercury,106,58,29,28,22,27,9,13,14,22,Michelob Ultra Arena
+15415809,WNBA,1,1783882800,Washington Mystics,Seattle Storm,84,79,18,22,24,20,24,21,23,11,CareFirst Arena
+15415810,WNBA,1,1783882800,Toronto Tempo,New York Liberty,93,91,24,23,33,13,19,20,25,27,Bell Centre
+15415811,WNBA,1,1783897200,Dallas Wings,Chicago Sky,96,91,26,20,20,30,20,20,33,18,American Airlines Center
+15415812,WNBA,1,1783904400,Las Vegas Aces,Indiana Fever,75,109,22,26,16,11,31,28,21,29,Michelob Ultra Arena
+15415813,WNBA,1,1783983600,Atlanta Dream,Los Angeles Sparks,101,92,25,34,24,18,21,27,27,17,Gateway Center Arena
+15415814,WNBA,1,1783990800,Minnesota Lynx,Phoenix Mercury,104,100,21,29,19,35,27,22,26,25,Target Center
+15415815,WNBA,1,1784041200,Connecticut Sun,Portland Fire,90,87,32,18,22,18,23,17,23,24,Mohegan Sun Arena
+15415816,WNBA,1,1784070000,Toronto Tempo,Washington Mystics,62,79,17,15,13,17,12,14,26,27,Coca-Cola Coliseum
+15415817,WNBA,1,1784131200,Chicago Sky,Seattle Storm,95,90,26,30,21,18,19,25,25,21,Wintrust Arena
+15415818,WNBA,1,1784134800,Minnesota Lynx,Los Angeles Sparks,96,87,12,25,31,28,18,21,28,20,Target Center
+15415819,WNBA,1,1784160000,Indiana Fever,Golden State Valkyries,75,88,18,12,21,24,20,20,18,30,Gainbridge Fieldhouse
+15415820,WNBA,1,1784242800,Washington Mystics,Portland Fire,56,75,13,18,14,11,28,19,12,16,CareFirst Arena
+15415824,WNBA,1,1784331000,Toronto Tempo,Atlanta Dream,92,111,23,24,19,26,23,25,29,34,Coca-Cola Coliseum
+15415823,WNBA,1,1784331000,Chicago Sky,Los Angeles Sparks,96,82,16,33,20,27,17,19,27,19,Wintrust Arena
+15415822,WNBA,1,1784331000,Indiana Fever,Seattle Storm,110,107,37,22,23,28,26,30,32,19,Gainbridge Fieldhouse
+15415765,WNBA,1,1782171000,Atlanta Dream,Toronto Tempo,94,87,33,26,22,13,15,26,24,22,State Farm Arena
+15418007,WNBA,1,1782172800,Indiana Fever,Phoenix Mercury,86,77,6,35,30,15,19,22,11,25,Gainbridge Fieldhouse
+15415767,WNBA,1,1782180000,Seattle Storm,Dallas Wings,110,112,19,23,24,30,26,14,27,29,Climate Pledge Arena
+15415768,WNBA,1,1782266400,Las Vegas Aces,New York Liberty,76,87,17,16,18,25,19,23,25,20,Michelob Ultra Arena
+15415769,WNBA,1,1782343800,Washington Mystics,Minnesota Lynx,76,78,24,16,18,18,19,21,10,28,CareFirst Arena
+15415766,WNBA,1,1782343800,Indiana Fever,Phoenix Mercury,109,111,35,20,30,24,29,24,29,29,Gainbridge Fieldhouse
+15418027,WNBA,1,1782345600,Chicago Sky,Portland Fire,101,78,22,24,29,26,21,18,21,18,Wintrust Arena
+15415770,WNBA,1,1782352800,Golden State Valkyries,Atlanta Dream,77,66,22,22,19,14,18,9,13,26,Chase Center
+15415771,WNBA,1,1782428400,Toronto Tempo,Los Angeles Sparks,125,97,38,25,32,30,24,15,27,31,Coca-Cola Coliseum
+15415773,WNBA,1,1782439200,Seattle Storm,New York Liberty,99,88,28,20,24,27,24,16,20,28,Climate Pledge Arena
+15415772,WNBA,1,1782439200,Las Vegas Aces,Dallas Wings,99,84,28,21,22,28,17,22,24,21,Michelob Ultra Arena
+15415775,WNBA,1,1782516600,Connecticut Sun,Washington Mystics,68,57,12,18,22,16,14,12,21,10,Mohegan Sun Arena
+15415774,WNBA,1,1782516600,Chicago Sky,Portland Fire,124,94,29,24,35,36,17,31,27,19,Wintrust Arena
+15415776,WNBA,1,1782525600,Golden State Valkyries,Atlanta Dream,78,75,20,12,19,27,21,14,20,20,Chase Center
+15415777,WNBA,1,1782583200,Toronto Tempo,Phoenix Mercury,80,89,22,22,22,14,20,22,23,24,Scotiabank Arena
+15415778,WNBA,1,1782604800,Indiana Fever,Los Angeles Sparks,111,87,27,30,32,22,21,16,21,29,Gainbridge Fieldhouse
+15415779,WNBA,1,1782608400,Seattle Storm,Atlanta Dream,105,90,21,25,32,27,13,26,27,24,Climate Pledge Arena
+15415780,WNBA,1,1782669600,Dallas Wings,Minnesota Lynx,77,85,16,13,25,23,28,17,19,21,College Park Center
+15415781,WNBA,1,1782673200,Washington Mystics,Portland Fire,124,123,28,20,16,23,31,24,12,20,CareFirst Arena
+15415782,WNBA,1,1782676800,Chicago Sky,Las Vegas Aces,99,107,31,19,23,26,31,30,25,21,United Center
+15415783,WNBA,1,1782687600,Golden State Valkyries,New York Liberty,76,67,20,21,23,12,15,14,19,19,Chase Center
+15415784,WNBA,1,1783035000,Washington Mystics,Atlanta Dream,81,76,23,9,24,25,22,19,19,16,CareFirst Arena
+16059779,WNBA,1,1783036800,Connecticut Sun,Dallas Wings,83,86,22,21,19,21,16,19,20,31,PeoplesBank Arena
+15415785,WNBA,1,1783044000,Phoenix Mercury,Seattle Storm,90,67,31,24,18,17,20,16,22,9,Footprint Centre 
+15415786,WNBA,1,1783121400,New York Liberty,Minnesota Lynx,99,86,26,33,19,21,22,27,16,21,Barclays Center
+15415787,WNBA,1,1783130400,Las Vegas Aces,Chicago Sky,98,90,22,27,21,16,19,18,27,22,T-Mobile Arena
+15415788,WNBA,1,1783184400,Atlanta Dream,Golden State Valkyries,83,88,22,13,24,24,19,23,15,31,Gateway Center Arena
+15415789,WNBA,1,1783213200,Seattle Storm,Portland Fire,72,77,20,10,17,25,10,22,22,23,Climate Pledge Arena
+15415790,WNBA,1,1783278000,Toronto Tempo,Dallas Wings,76,89,19,23,17,17,30,17,24,18,Coca-Cola Coliseum
+15415791,WNBA,1,1783292400,Las Vegas Aces,Indiana Fever,68,84,24,17,14,13,23,19,26,16,T-Mobile Arena
+15415736,WNBA,1,1781229600,Portland Fire,Las Vegas Aces,89,105,28,22,22,17,27,29,22,27,Moda Center
+15415737,WNBA,1,1781307000,Washington Mystics,Toronto Tempo,86,85,17,23,25,21,14,23,15,33,CareFirst Arena
+15415738,WNBA,1,1781316000,Seattle Storm,Golden State Valkyries,72,76,21,17,15,19,21,19,26,10,Climate Pledge Arena
+15415739,WNBA,1,1781388000,Connecticut Sun,Indiana Fever,75,85,29,9,22,15,30,17,16,22,Mohegan Sun Arena
+15415740,WNBA,1,1781395200,Las Vegas Aces,Minnesota Lynx,100,97,32,25,21,22,21,30,20,26,Michelob Ultra Arena
+15415741,WNBA,1,1781397000,Portland Fire,Dallas Wings,84,83,14,30,19,21,13,24,24,22,Moda Center
+15415742,WNBA,1,1781402400,Phoenix Mercury,Los Angeles Sparks,102,111,27,27,16,28,27,24,28,19,Footprint Centre 
+15415744,WNBA,1,1781463600,Toronto Tempo,Atlanta Dream,77,102,25,14,20,18,13,34,23,32,Coca-Cola Coliseum
+15415743,WNBA,1,1781463600,New York Liberty,Washington Mystics,86,64,20,16,27,23,13,15,22,14,Barclays Center
+15415746,WNBA,1,1781568000,Minnesota Lynx,Portland Fire,107,74,35,25,25,22,21,19,19,15,Target Center
+15415745,WNBA,1,1781568000,Dallas Wings,Las Vegas Aces,96,66,29,27,18,22,20,17,16,13,College Park Center
+15415747,WNBA,1,1781575200,Golden State Valkyries,Los Angeles Sparks,78,58,25,20,16,17,10,16,21,11,Chase Center
+15415748,WNBA,1,1781650800,Indiana Fever,Toronto Tempo,113,91,26,27,32,28,20,30,23,18,Gainbridge Fieldhouse
+15415749,WNBA,1,1781737200,Connecticut Sun,Washington Mystics,81,88,14,15,29,23,18,18,27,25,Mohegan Sun Arena
+15415750,WNBA,1,1781740800,Chicago Sky,New York Liberty,95,96,32,13,23,27,27,20,27,22,Wintrust Arena
+15415754,WNBA,1,1781748000,Portland Fire,Seattle Storm,94,89,21,26,20,27,23,25,26,15,Moda Center
+15415752,WNBA,1,1781748000,Golden State Valkyries,Dallas Wings,91,80,17,27,20,27,26,7,29,18,Chase Center
+15415753,WNBA,1,1781748000,Los Angeles Sparks,Minnesota Lynx,83,99,19,18,22,24,23,29,22,25,Crypto.com Arena
+15415751,WNBA,1,1781748000,Phoenix Mercury,Las Vegas Aces,76,86,28,21,15,12,24,21,23,18,Footprint Centre 
+15418004,WNBA,1,1781825400,Indiana Fever,Atlanta Dream,101,108,29,20,29,23,24,34,29,21,Gainbridge Fieldhouse
+15415756,WNBA,1,1781911800,Connecticut Sun,Toronto Tempo,97,101,24,26,24,23,20,17,27,37,Mohegan Sun Arena
+15415755,WNBA,1,1781911800,New York Liberty,Washington Mystics,83,86,23,20,18,22,23,16,24,23,Barclays Center
+15415757,WNBA,1,1781920800,Golden State Valkyries,Minnesota Lynx,75,81,22,24,16,13,16,25,22,18,Chase Center
+15415758,WNBA,1,1781974800,Atlanta Dream,Indiana Fever,113,96,30,26,28,29,37,22,15,22,State Farm Arena
+15415759,WNBA,1,1781982000,Phoenix Mercury,Seattle Storm,93,73,19,29,33,12,24,17,20,12,Footprint Centre 
+15415760,WNBA,1,1782000000,Dallas Wings,Chicago Sky,93,92,16,22,19,36,28,15,28,21,College Park Center
+15415761,WNBA,1,1782072000,Las Vegas Aces,Golden State Valkyries,92,73,23,27,27,15,17,13,19,24,Michelob Ultra Arena
+15415762,WNBA,1,1782079200,Minnesota Lynx,Washington Mystics,79,84,22,20,18,19,22,13,21,28,Target Center
+15415763,WNBA,1,1782086400,Los Angeles Sparks,New York Liberty,98,97,18,25,27,28,28,27,21,21,Crypto.com Arena
+15415764,WNBA,1,1782169200,Connecticut Sun,Chicago Sky,92,63,16,31,23,22,12,18,14,19,Mohegan Sun Arena
+15415706,WNBA,1,1780358400,Dallas Wings,Seattle Storm,79,56,16,20,21,22,10,15,12,19,College Park Center
+15415707,WNBA,1,1780365600,Phoenix Mercury,Minnesota Lynx,77,111,22,18,16,21,35,32,21,23,Footprint Centre 
+15415708,WNBA,1,1780443000,Atlanta Dream,Connecticut Sun,91,75,24,26,18,23,25,24,16,10,Gateway Center Arena
+15415709,WNBA,1,1780443000,Washington Mystics,Chicago Sky,90,72,25,22,27,16,24,16,18,14,CareFirst Arena
+15415711,WNBA,1,1780452000,Golden State Valkyries,Portland Fire,95,77,21,35,18,21,20,16,20,21,Chase Center
+15415710,WNBA,1,1780452000,Los Angeles Sparks,Las Vegas Aces,69,79,10,20,21,18,14,23,27,15,Crypto.com Arena
+15415712,WNBA,1,1780529400,New York Liberty,Toronto Tempo,97,82,17,23,30,27,20,14,24,24,Barclays Center
+15415713,WNBA,1,1780538400,Seattle Storm,Phoenix Mercury,68,72,15,18,22,13,21,15,16,20,Climate Pledge Arena
+15415714,WNBA,1,1780614000,Indiana Fever,Atlanta Dream,83,71,15,23,24,21,15,14,22,20,Gainbridge Fieldhouse
+15415715,WNBA,1,1780621200,Minnesota Lynx,Golden State Valkyries,87,84,18,24,23,22,22,22,22,18,Target Center
+15415716,WNBA,1,1780702200,Chicago Sky,Connecticut Sun,85,80,11,32,22,20,25,20,16,19,Wintrust Arena
+15415717,WNBA,1,1780711200,Portland Fire,Phoenix Mercury,72,78,16,18,17,21,21,17,17,23,Moda Center
+15415718,WNBA,1,1780711200,Los Angeles Sparks,Dallas Wings,96,104,28,27,23,18,24,30,23,27,Crypto.com Arena
+15415719,WNBA,1,1780765200,Minnesota Lynx,Seattle Storm,88,68,16,29,26,17,24,19,10,15,Target Center
+15415720,WNBA,1,1780772400,Las Vegas Aces,Golden State Valkyries,84,79,20,18,20,26,13,22,20,24,Michelob Ultra Arena
+15415721,WNBA,1,1780783200,Atlanta Dream,Washington Mystics,109,77,28,18,32,31,20,14,18,25,Gateway Center Arena
+15415722,WNBA,1,1780790400,New York Liberty,Indiana Fever,83,75,21,16,17,29,25,15,17,18,Barclays Center
+15415723,WNBA,1,1780858800,Toronto Tempo,Chicago Sky,85,68,29,19,22,15,15,18,20,15,Coca-Cola Coliseum
+15415724,WNBA,1,1780873200,Los Angeles Sparks,Portland Fire,89,72,24,17,23,25,21,22,12,17,Crypto.com Arena
+15415725,WNBA,1,1780959600,Connecticut Sun,New York Liberty,80,89,18,17,21,24,23,15,27,24,Mohegan Sun Arena
+15415726,WNBA,1,1780959600,Washington Mystics,Indiana Fever,76,78,16,13,24,23,21,22,17,18,CareFirst Arena
+15415727,WNBA,1,1780970400,Las Vegas Aces,Seattle Storm,101,91,23,27,22,29,25,18,16,32,Michelob Ultra Arena
+15415729,WNBA,1,1781046000,Chicago Sky,Atlanta Dream,75,82,17,25,16,17,18,21,18,25,Wintrust Arena
+15415728,WNBA,1,1781049600,Minnesota Lynx,Dallas Wings,100,76,30,28,17,25,18,20,22,16,Target Center
+15415730,WNBA,1,1781056800,Golden State Valkyries,Phoenix Mercury,87,81,22,27,17,21,18,14,29,20,Chase Center
+15415731,WNBA,1,1781132400,Toronto Tempo,Connecticut Sun,106,102,30,16,26,24,31,26,22,17,Coca-Cola Coliseum
+15415732,WNBA,1,1781143200,Seattle Storm,Los Angeles Sparks,83,88,17,23,27,16,22,18,26,22,Climate Pledge Arena
+15415733,WNBA,1,1781218800,Indiana Fever,Chicago Sky,114,106,27,19,27,25,14,26,39,19,Gainbridge Fieldhouse
+15415734,WNBA,1,1781220600,Atlanta Dream,New York Liberty,90,104,19,25,20,26,21,30,29,24,Gateway Center Arena
+15415735,WNBA,1,1781226000,Dallas Wings,Phoenix Mercury,85,70,24,21,25,15,20,16,16,18,College Park Center
+15415677,WNBA,1,1779328800,Seattle Storm,Connecticut Sun,78,80,23,18,18,19,29,17,17,17,Climate Pledge Arena
+15415679,WNBA,1,1779408000,Minnesota Lynx,Toronto Tempo,100,72,27,26,23,24,14,18,16,24,Target Center
+15415678,WNBA,1,1779408000,New York Liberty,Golden State Valkyries,70,87,15,19,12,24,25,17,21,24,Barclays Center
+15415680,WNBA,1,1779415200,Phoenix Mercury,Los Angeles Sparks,88,97,24,19,27,18,25,35,22,15,Footprint Centre 
+15415682,WNBA,1,1779492600,Atlanta Dream,Dallas Wings,86,69,19,25,19,23,9,22,27,11,Gateway Center Arena
+15415681,WNBA,1,1779492600,Indiana Fever,Golden State Valkyries,90,82,19,18,29,24,18,26,17,21,Gainbridge Fieldhouse
+15415683,WNBA,1,1779501600,Seattle Storm,Connecticut Sun,77,59,19,18,16,24,21,7,15,16,Climate Pledge Arena
+15415684,WNBA,1,1779555600,Chicago Sky,Minnesota Lynx,75,85,22,16,20,17,24,28,16,17,Wintrust Arena
+15415685,WNBA,1,1779573600,Toronto Tempo,Portland Fire,80,99,16,28,17,19,16,28,22,33,Coca-Cola Coliseum
+15415686,WNBA,1,1779580800,Las Vegas Aces,Los Angeles Sparks,95,101,30,22,21,22,32,14,26,29,Michelob Ultra Arena
+15415687,WNBA,1,1779649200,Atlanta Dream,Phoenix Mercury,82,80,13,24,12,33,25,19,13,23,Gateway Center Arena
+15415688,WNBA,1,1779651000,New York Liberty,Dallas Wings,76,91,20,24,17,15,17,26,28,20,Barclays Center
+15415689,WNBA,1,1779660000,Seattle Storm,Washington Mystics,97,85,26,23,27,21,24,13,17,31,Climate Pledge Arena
+15415690,WNBA,1,1779753600,New York Liberty,Portland Fire,74,80,18,15,24,17,19,16,14,32,Barclays Center
+15415691,WNBA,1,1779760800,Golden State Valkyries,Connecticut Sun,97,70,27,20,26,24,22,8,18,22,Chase Center
+15415692,WNBA,1,1779922800,New York Liberty,Phoenix Mercury,84,74,24,18,30,12,22,21,12,19,Barclays Center
+15415693,WNBA,1,1779926400,Chicago Sky,Toronto Tempo,104,111,22,26,26,30,25,30,25,31,Wintrust Arena
+15415694,WNBA,1,1779930000,Minnesota Lynx,Atlanta Dream,96,81,23,19,28,26,14,23,19,25,Target Center
+15415695,WNBA,1,1779933600,Portland Fire,Connecticut Sun,71,61,17,20,13,21,16,11,23,11,Moda Center
+15415696,WNBA,1,1779933600,Seattle Storm,Washington Mystics,64,78,20,9,16,19,28,20,18,12,Climate Pledge Arena
+15415697,WNBA,1,1780012800,Dallas Wings,Las Vegas Aces,95,87,21,24,27,23,26,27,19,15,College Park Center
+15415698,WNBA,1,1780020000,Golden State Valkyries,Indiana Fever,90,88,21,23,21,25,14,30,23,21,Chase Center
+15415699,WNBA,1,1780097400,Washington Mystics,Los Angeles Sparks,87,92,25,12,24,26,21,21,27,23,CareFirst Arena
+15415700,WNBA,1,1780097400,Chicago Sky,Minnesota Lynx,58,79,12,18,16,12,19,14,31,15,Wintrust Arena
+15415701,WNBA,1,1780097400,New York Liberty,Phoenix Mercury,75,68,17,17,25,16,11,20,23,14,Barclays Center
+15415702,WNBA,1,1780106400,Portland Fire,Atlanta Dream,66,86,14,17,22,13,16,22,21,27,Moda Center
+15415703,WNBA,1,1780160400,Toronto Tempo,Seattle Storm,93,72,21,16,33,23,13,23,20,16,Coca-Cola Coliseum
+16059723,WNBA,1,1780178400,Connecticut Sun,Los Angeles Sparks,84,81,20,19,23,22,18,18,24,21,PeoplesBank Arena
+15415704,WNBA,1,1780185600,Portland Fire,Indiana Fever,100,84,29,21,37,13,15,22,25,22,Moda Center
+15415705,WNBA,1,1780255800,Golden State Valkyries,Las Vegas Aces,81,91,23,18,13,27,21,22,29,19,Chase Center
+15415649,WNBA,1,1778346000,Indiana Fever,Dallas Wings,104,107,25,26,29,24,27,33,20,27,Gainbridge Fieldhouse
+15415650,WNBA,1,1778355000,Las Vegas Aces,Phoenix Mercury,66,99,21,14,10,21,27,29,27,16,T-Mobile Arena
+15415655,WNBA,1,1778371200,Minnesota Lynx,Atlanta Dream,90,91,24,28,19,19,12,25,26,28,Target Center
+15415651,WNBA,1,1778374800,Portland Fire,Chicago Sky,83,98,18,19,30,16,19,31,18,30,Moda Center
+15415652,WNBA,1,1778432400,Connecticut Sun,Seattle Storm,82,89,24,25,12,21,29,15,19,26,Mohegan Sun Arena
+15415653,WNBA,1,1778439600,Washington Mystics,New York Liberty,93,98,31,17,21,16,24,31,17,13,CareFirst Arena
+15415654,WNBA,1,1778450400,Los Angeles Sparks,Las Vegas Aces,78,105,14,27,18,19,29,13,33,30,Crypto.com Arena
+15415656,WNBA,1,1778459400,Golden State Valkyries,Phoenix Mercury,95,79,17,31,18,29,20,11,31,17,Chase Center
+15415657,WNBA,1,1778630400,Dallas Wings,Atlanta Dream,72,77,21,20,18,13,19,19,20,19,College Park Center
+15415658,WNBA,1,1778637600,Portland Fire,New York Liberty,98,96,21,26,23,28,27,27,23,19,Moda Center
+15415659,WNBA,1,1778637600,Phoenix Mercury,Minnesota Lynx,84,88,20,25,22,17,19,22,27,20,Footprint Centre 
+15415660,WNBA,1,1778713200,Toronto Tempo,Seattle Storm,86,73,27,17,23,19,22,23,17,11,Coca-Cola Coliseum
+15415661,WNBA,1,1778716800,Connecticut Sun,Las Vegas Aces,69,98,19,18,16,16,28,20,30,20,Mohegan Sun Arena
+15415663,WNBA,1,1778724000,Golden State Valkyries,Chicago Sky,63,69,19,9,16,19,10,14,25,20,Chase Center
+15415662,WNBA,1,1778725800,Los Angeles Sparks,Indiana Fever,78,87,20,14,18,26,24,24,20,19,Crypto.com Arena
+15415664,WNBA,1,1778803200,Dallas Wings,Minnesota Lynx,86,90,28,20,22,16,18,22,28,22,College Park Center
+15415665,WNBA,1,1778810400,Portland Fire,New York Liberty,82,100,20,17,16,29,14,25,31,30,Moda Center
+15418005,WNBA,1,1778887800,Connecticut Sun,Las Vegas Aces,94,101,20,24,27,23,28,26,25,22,Mohegan Sun Arena
+15415666,WNBA,1,1778887800,Indiana Fever,Washington Mystics,102,104,28,9,21,31,21,20,26,22,Gainbridge Fieldhouse
+15418026,WNBA,1,1778896800,Los Angeles Sparks,Toronto Tempo,99,95,28,18,28,25,17,21,25,32,Crypto.com Arena
+15415667,WNBA,1,1778896800,Phoenix Mercury,Chicago Sky,91,83,23,22,24,22,17,18,24,24,Footprint Centre 
+15415669,WNBA,1,1779039000,Atlanta Dream,Las Vegas Aces,84,85,23,21,19,21,24,27,24,10,State Farm Arena
+15415670,WNBA,1,1779055200,Indiana Fever,Seattle Storm,89,78,32,23,22,12,19,25,14,20,Gainbridge Fieldhouse
+15415671,WNBA,1,1779058800,Los Angeles Sparks,Toronto Tempo,96,106,21,19,27,29,27,22,30,27,Crypto.com Arena
+15415668,WNBA,1,1779058800,Minnesota Lynx,Chicago Sky,79,86,22,16,18,23,16,24,23,23,Target Center
+15415672,WNBA,1,1779148800,Dallas Wings,Washington Mystics,92,69,19,19,28,26,9,20,17,23,College Park Center
+15415673,WNBA,1,1779156000,Portland Fire,Connecticut Sun,83,82,25,13,26,19,24,18,22,18,Moda Center
+15415674,WNBA,1,1779242400,Phoenix Mercury,Toronto Tempo,90,98,23,21,30,16,23,22,28,25,Footprint Centre 
+15415675,WNBA,1,1779318000,Indiana Fever,Portland Fire,90,73,28,25,20,17,20,17,14,22,Gainbridge Fieldhouse
+15415676,WNBA,1,1779325200,Chicago Sky,Dallas Wings,89,99,22,16,26,25,16,21,34,28,Wintrust Arena
+15415647,WNBA,1,1778283000,Toronto Tempo,Washington Mystics,65,68,13,17,17,18,17,20,14,17,Coca-Cola Coliseum
+15415646,WNBA,1,1778283000,New York Liberty,Connecticut Sun,106,75,36,30,21,19,13,24,23,15,Barclays Center
+15415648,WNBA,1,1778292000,Seattle Storm,Golden State Valkyries,80,91,24,17,12,27,23,26,20,22,Climate Pledge Arena
+15415850,WNBA,1,1785549600,Portland Fire,Indiana Fever,98,112,25,22,25,26,27,29,34,22,Moda Center
+15415851,WNBA,1,1785603600,Chicago Sky,Las Vegas Aces,84,83,16,21,18,29,20,20,25,18,Wintrust Arena
+15415852,WNBA,1,1785610800,Phoenix Mercury,New York Liberty,92,94,15,28,22,27,26,20,20,28,Footprint Centre 
+15415853,WNBA,1,1785690000,Minnesota Lynx,Indiana Fever,108,100,36,28,23,21,33,20,23,24,Target Center
+15415854,WNBA,1,1785699000,Portland Fire,Los Angeles Sparks,101,106,29,20,23,29,22,21,29,34,Moda Center
+15415855,WNBA,1,1785711600,Dallas Wings,Connecticut Sun,83,63,22,26,24,11,16,21,8,18,College Park Center
+15415856,WNBA,1,1785717000,Golden State Valkyries,Toronto Tempo,96,79,25,19,23,29,20,23,18,18,Chase Center
+15415792,WNBA,1,1783380600,Washington Mystics,Golden State Valkyries,49,62,15,18,7,9,11,20,19,12,CareFirst Arena
+15415793,WNBA,1,1783382400,Minnesota Lynx,Connecticut Sun,89,90,22,22,22,23,25,23,22,20,Target Center
+15415794,WNBA,1,1783389600,Los Angeles Sparks,Seattle Storm,64,82,15,22,8,19,20,28,20,14,Crypto.com Arena
