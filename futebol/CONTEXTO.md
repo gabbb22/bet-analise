@@ -1880,3 +1880,71 @@ registrado como primeiro caso do hábito acima.
   de baixa produção persistir, considerar se é mudança estrutural
   (técnico/sistema) ou só variância de curto prazo antes de tratar como
   regra.
+
+---
+
+## Bug real: varredura em lote não achava NENHUM candidato de Brasileirão (Gabriel, 17/08/2026)
+
+**O que aconteceu:** pedido "bilhetes até 23/08" pra Brasileirão, Copa do
+Brasil, Libertadores, Sul-Americana, Liga Argentina, MLS. Copa do
+Brasil/Sul-Americana/MLS ficaram de fora por decisão do Gabriel (sem odd
+automática). Brasileirão e Liga Argentina/Libertadores rodaram — só que o
+Brasileirão devolveu **zero candidatos em 10 jogos**. O Gabriel questionou
+isso ("é impossível você não dar bilhete pra nenhum jogo do Brasileirão")
+e estava certo em desconfiar: era bug, não ausência de valor real.
+
+**Causa raiz:** `_avaliar_jogo()` (`varredura_lote.py`, chamada tanto pelo
+lote de paper trading quanto por qualquer varredura em lote) usava
+`evento["home"]`/`evento["away"]` — o nome **exatamente como a Odds-API
+devolve** (ex: `"SC Internacional RS"`, `"Fluminense FC RJ"`, `"EC Vitoria
+BA"`) — direto nas chamadas de `serie()`/`serie_combinada()`, que fazem
+comparação **exata** de string contra `partidas.csv` (nomenclatura do
+Sofascore, ex: `"Internacional"`, `"Fluminense"`, `"Vitória"`). Time
+brasileiro na Odds-API quase sempre vem com sigla de clube (SC/EC/CR/FC)
+e sigla de estado (RS/RJ/MG/BA...) que o Sofascore não usa — **a série
+histórica dava sempre n=0**, e `avaliar_2way` pula o print silenciosamente
+quando `n < n_minimo` (15) — **sem nenhum aviso de que o problema era só
+o nome, não falta de sinal.** `varredura_auto.py` (jogo a jogo) não tem
+esse bug porque usa o nome digitado na CLI (que a pessoa já digita no
+padrão Sofascore) pro histórico, só usa o nome da Odds-API pra achar o
+evento (`buscar_evento`, que já era fuzzy) — o bug era específico do
+caminho em lote.
+
+**Correção** (`varredura_auto.py`): nova função
+`resolver_nome_historico(nome_api)`, que reaproveita o mesmo matcher
+fuzzy já usado em `buscar_evento` (`_bate`, por token/substring,
+`_shared/odds_api.py`) pra achar o nome equivalente em `partidas.csv`.
+Só resolve quando há exatamente 1 match único — time genuinamente
+ambíguo (ver abaixo) fica sem resolver, mesmo comportamento de antes,
+nunca escolhe errado silenciosamente. `_avaliar_jogo()` e o
+`_ja_registrados()`/loop principal de `varredura_lote.py` agora resolvem
+o nome antes de usar (histórico E dedup contra o log — o dedup também
+estava quebrado pelo mesmo motivo, por isso "Internacional x Remo",
+já registrado como `id 75`, foi reavaliado de novo em vez de pulado).
+
+**Ambiguidade real, não só nome diferente:** `_bate()` sozinho não resolve
+tudo — a base histórica cobre várias competições/países, e nomes curtos
+colidem de verdade: `"Internacional"` bate em `"Nacional"` E `"Inter"`
+(substring), `"Vasco da Gama"` bate no `"Gama"` (clube do DF, time
+diferente), `"Grêmio"` (nome oficial longo, `"Gremio FB Porto Alegrense
+RS"`) colide com `"Grêmio Novorizontino"` (outro clube). Pra esses,
+match automático seria arriscado — criado `ALIAS_HISTORICO` (mesmo
+espírito do `NOME_ALIAS` já existente em `odds_api.py`, mas na direção
+oposta: nome da Odds-API → nome do Sofascore) com os casos verificados à
+mão: Internacional, Vasco da Gama, Grêmio, Athletico-PR (esse último não
+tem nenhuma palavra em comum com `"CA Paranaense PR"`, nem `_bate`
+resolveria).
+
+**Efeito real, medido antes/depois do fix:** Brasileirão foi de **0 pra
+pelo menos 11 candidatos de escanteio** cruzando o limiar em 10 jogos
+(sem contar gols, que usa outro caminho de código). Isso não significa
+que os 11 são todos bilhetes de verdade — ainda faltam critério 1
+(momento/confronto direto, obrigatório) e 5 (motivo nomeável) antes de
+qualquer um virar bilhete real.
+
+**Lição:** ausência total de sinal num recorte inteiro (uma liga inteira,
+zero candidatos) é ela mesma um sinal de alerta — não "não há valor
+aqui agora", primeiro perguntar "o pipeline rodou de verdade?". O
+Gabriel pegou isso só de desconfiômetro, sem ver o código — vale manter
+esse ceticismo por padrão daqui pra frente quando um recorte inteiro
+vier zerado.

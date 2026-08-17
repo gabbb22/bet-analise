@@ -43,7 +43,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from _shared.odds_api import (buscar_evento, odds_evento, escanteios_time, escanteios_1t_combinado,
                        cartoes_combinado, cartoes_time_estimado, defesas_goleiro,
                        gols_time, ambos_marcam,
-                       _time_do_jogador, _normalizar)
+                       _time_do_jogador, _normalizar, _bate, NOME_ALIAS)
 from scraper import buscar_evento_futuro, desfalques, COMPETICOES
 from _shared.varredura import avaliar_2way, p0_populacao, devig_2way
 from modelo_gols import ajustar_modelo, prever_jogo, prob_time, prob_ambos_marcam
@@ -52,6 +52,49 @@ from analise import _linhas_destaque, _print_destaques, _jogos_confronto
 P = pd.read_csv("futebol/data/partidas.csv")
 P["data"] = pd.to_datetime(P["data_utc"], unit="s", errors="coerce")  # exigido por _jogos_confronto (analise.py)
 TJ = pd.read_csv("futebol/data/time_jogo.csv")
+_TIMES_CONHECIDOS = pd.concat([P["mandante"], P["visitante"]]).unique()
+
+# Nome exato como a Odds-API devolve -> nome exato em partidas.csv. So entra
+# aqui time onde _bate() da AMBIGUO (mais de 1 club parecido na base
+# historica ampla, que cobre varias competicoes/paises -- ex: "Internacional"
+# tambem bate em "Nacional" e "Inter" por substring, "Vasco da Gama" tambem
+# bate no "Gama" (DF), "Gremio" oficial e longo demais pro match generico
+# resolver sozinho sem colidir com "Gremio Novorizontino", que e OUTRO clube).
+# Descoberto 17/08/2026 -- ver resolver_nome_historico().
+ALIAS_HISTORICO = {
+    "SC Internacional RS": "Internacional",
+    "CR Vasco da Gama RJ": "Vasco da Gama",
+    "Gremio FB Porto Alegrense RS": "Grêmio",
+    "CA Paranaense PR": "Athletico",  # nome nao tem nenhuma palavra em comum ("Athletico" x "Paranaense")
+}
+
+
+def resolver_nome_historico(nome_api):
+    """Resolve o nome de time como a Odds-API devolve (ex: 'SC Internacional
+    RS', 'Fluminense FC RJ') pro nome equivalente em partidas.csv (ex:
+    'Internacional', 'Fluminense'), reaproveitando o mesmo matcher de
+    buscar_evento() (_bate, por token/substring). SEM isso, serie()/
+    serie_combinada() fazem comparacao exata e retornam SEMPRE vazio (n=0)
+    pra qualquer time cujo nome na Odds-API tenha token extra -- o que e
+    quase todo time brasileiro (sigla de clube + estado) -- e avaliar_2way
+    pula o print silenciosamente (n<n_minimo), sem nenhum aviso de que o
+    problema era so o nome, nao falta de sinal.
+
+    Bug achado 17/08/2026: o Gabriel perguntou por que a varredura de
+    Brasileirao nao gerava candidato nenhum -- eram 10 jogos, zero
+    candidatos, e a resposta certa nao era "nao ha valor no Brasileirao
+    agora", era "a comparacao historica nunca rodou de verdade". Retorna o
+    nome original sem mudanca se nao achar exatamente 1 match (mesmo
+    comportamento de antes -- so melhora quando ha match unico e seguro).
+    ALIAS_HISTORICO acima cobre os casos que dao ambiguo (>1 match) mas sao
+    conhecidos e verificados a mao."""
+    if nome_api in ALIAS_HISTORICO:
+        return ALIAS_HISTORICO[nome_api]
+    nome_api_aliased = NOME_ALIAS.get(nome_api, nome_api)
+    candidatos = [t for t in _TIMES_CONHECIDOS if _bate(t, nome_api_aliased)]
+    if len(candidatos) == 1:
+        return candidatos[0]
+    return nome_api
 
 
 def serie(estatistica, time, lado, periodo, campeonato):

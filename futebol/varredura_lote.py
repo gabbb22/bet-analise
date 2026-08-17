@@ -33,7 +33,7 @@ JANELA_DIAS = 7  # limita chamadas -- Odds-API free tier e 100/h, compartilhado 
 from _shared.odds_api import buscar_evento, eventos, odds_evento, escanteios_time, escanteios_1t_combinado, gols_time
 from scraper import COMPETICOES
 from _shared.varredura import avaliar_2way, p0_populacao, devig_2way
-from varredura_auto import serie, serie_combinada
+from varredura_auto import serie, serie_combinada, resolver_nome_historico
 from modelo_gols import ajustar_modelo, prever_jogo, prob_time
 
 LIGAS = ["brasileirao", "liga-argentina", "liga-mx-apertura", "libertadores"]
@@ -74,8 +74,17 @@ def _ja_registrados():
 
 
 def _avaliar_jogo(liga, campeonato, evento):
-    """Retorna lista de dicts, um por linha candidata (cruzou o limiar)."""
-    mandante, visitante = evento["home"], evento["away"]
+    """Retorna lista de dicts, um por linha candidata (cruzou o limiar).
+
+    mandante/visitante sao resolvidos pro nome exato de partidas.csv
+    (resolver_nome_historico) logo aqui, nao o nome cru da Odds-API --
+    sem isso, serie()/serie_combinada()/prever_jogo() fazem comparacao
+    exata contra um nome que quase nunca bate pra time brasileiro (ver
+    docstring de resolver_nome_historico, bug achado 17/08/2026: essa
+    era a razao real de nenhum candidato de Brasileirao ter aparecido
+    numa varredura inteira, nao falta de valor no mercado)."""
+    mandante = resolver_nome_historico(evento["home"])
+    visitante = resolver_nome_historico(evento["away"])
     mercados = odds_evento(evento["id"])
     candidatos = []
 
@@ -172,8 +181,9 @@ def main():
         campeonato = COMPETICOES[liga][1]
         print(f"\n########## {campeonato} ##########")
         for evento in eventos(liga):
-            confronto = f"{evento['home']} x {evento['away']}"
-            if confronto in ja_tenho:
+            confronto_api = f"{evento['home']} x {evento['away']}"
+            confronto = f"{resolver_nome_historico(evento['home'])} x {resolver_nome_historico(evento['away'])}"
+            if confronto in ja_tenho or confronto_api in ja_tenho:
                 print(f"  [pulado, ja no log] {confronto}")
                 continue
             if pd.to_datetime(evento["date"], utc=True) > limite:
