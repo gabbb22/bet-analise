@@ -504,6 +504,49 @@ existia na base e simplesmente não foi consultado. Isso não pode se repetir.
 Qualquer bilhete — meu ou do Gabriel, gerado à mão ou por script — passa
 por esse check antes de ser dado como candidato, não depois.
 
+**Extensão da regra (Gabriel, 17/08/2026): quando o momento contradiz o
+histórico, o objetivo não é só descartar a linha "mais" — é olhar o valor
+da CONTRA-ODD (o lado "menos" da mesma linha).** Time em baixa produção
+recente não é só motivo pra desconfiar do "mais", é evidência A FAVOR do
+"menos". No caso Corinthians, o processo antigo só teria descartado "+4,5
+escanteios"; o correto é já ir olhar a odd de "-4,5 escanteios" sabendo
+que o momento aponta nessa direção — pode ser ela a ter valor.
+`varredura_auto.py` agora faz isso automaticamente: quando o histórico
+favorecia "mais" (`gap_pp>0`) mas o momento dos últimos 5 jogos mostra
+2/5 ou menos batendo a linha, imprime `[CONTRA-ODD]` com o valor justo
+(devig) e a odd oferecida pro lado "menos", pra decisão manual — não roda
+`avaliar_2way` formal em cima disso (amostra de momento é só 5 jogos,
+abaixo do mínimo estatístico de qualquer achado do projeto), só expõe o
+preço pra conferência.
+
+**Isso não é regra de escanteio, é regra de odd — vale pra qualquer
+mercado de time e qualquer time (Gabriel, 17/08/2026).** Escanteio e
+Corinthians foram só o exemplo que motivou a regra, não o escopo dela.
+Chutes, cartão, falta, impedimento, desarme, passe, tiro de meta — mesmo
+princípio: se o momento atual do time (qualquer time) contradiz o "mais"
+que o histórico sugere pra aquele mercado, olhar o valor do "menos" antes
+de decidir. `MERCADOS_MOMENTO` (`analise.py`) agora cobre 9 mercados de
+time: escanteios, cartões, faltas, chutes, chutes no gol, impedimentos,
+desarmes, passes, tiros de meta — todos em `time_jogo.csv`, nenhum
+depende de julgamento do árbitro além de cartão/falta (ver critério por
+mercado na tabela acima). **Faixa de linha testada por `momento()` agora é
+por mercado** (`LINHAS_MOMENTO_POR_MERCADO`), não mais uma faixa 0-6 única
+pra tudo — passes (centenas por jogo) e desarmes (dezenas) precisam de
+escala bem diferente de escanteio/cartão/falta/chute (unidades), senão
+"mais de 6" bateria quase sempre e não diferenciaria nada. Faixas
+calibradas em 17/08/2026 pelo p25-p75 da população inteira (Tackles
+mediana=16, Passes mediana=412, Goal kicks mediana=8) — calibra a escala
+certa pra buscar sinal, não afirma qual é a linha certa pra um time
+específico. `_print_momento_linha`/`_momento_linha` (`varredura_auto.py`,
+o mecanismo de CONTRA-ODD) já eram genéricos por mercado desde que foram
+criados — só faltava o `MERCADOS_MOMENTO` cobrir mais mercados pro
+`momento()`/`confronto_direto()` gerais mostrarem sinal neles também.
+Continua faltando plugar CONTRA-ODD em outros mercados de
+`varredura_auto.py` além de escanteio por time (cartão/gols usam modelo
+diferente, chutes/desarmes/passes ainda não têm odd automática — Odds-API
+não oferece esses mercados, ver "O que falta construir" item 2) — o
+mecanismo já está pronto pra isso quando a odd existir.
+
 Um bilhete passa quando **as cinco** acontecem:
 
 1. **Momento geral e/ou confronto direto mostram padrão** classificado em

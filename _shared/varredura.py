@@ -240,6 +240,6 @@ def avaliar_2way(nome, s_full, linha, o_mais, o_menos,
             resultado_bruto = {
                 "n": n, "emp": p_mais_uso, "fair": fair[0], "gap_pp": gap, "desv": desv,
                 "limiar": limiar, "marcou": marcou, "exato_alto": bool(p_exato_emp > LIMIAR_EXATO_ALTO),
-                "p_exato_emp": p_exato_emp,
+                "p_exato_emp": p_exato_emp, "fair_menos": fair[1], "o_menos": o_menos,
             }
     return resultado_bruto

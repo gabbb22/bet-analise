@@ -133,10 +133,23 @@ def _momento_linha(time_nome, estatistica, periodo, linha, n=5):
     return acertos, len(valores)
 
 
+LIMIAR_MOMENTO_BAIXO = 0.40  # <=2 de 5 -- momento aponta pra "menos", ver contra-odd
+LIMIAR_MOMENTO_MIN_JOGOS = 3  # mesmo piso de MIN_JOGOS_CLASSIFICACAO (analise.py), nao falar nada com menos que isso
+
+
 def _print_momento_linha(time_nome, estatistica, periodo, linha, resultado_avaliacao, n=5):
     """Imprime a checagem de momento pra linha exata logo abaixo do
     avaliar_2way correspondente, e avisa alto quando diverge muito do
-    numero historico/shrinkage que a avaliacao usou -- ver _momento_linha."""
+    numero historico/shrinkage que a avaliacao usou -- ver _momento_linha.
+
+    Regra do Gabriel (17/08/2026): quando o momento nao bate com o lado
+    "mais" sendo avaliado, o objetivo NAO e so descartar essa odd -- e
+    olhar o valor da CONTRA-ODD (o lado "menos" da mesma linha), porque um
+    time em baixa producao recente e evidencia A FAVOR do "menos", nao so
+    contra o "mais". Caso que motivou isso: bilhete "Corinthians +4,5
+    escanteios" perdeu com o time ja vindo de 3,6 escanteios/jogo -- o
+    processo antigo so descartaria o "mais", sem nunca chegar a olhar se
+    "Corinthians -4,5" tinha preco bom."""
     momento = _momento_linha(time_nome, estatistica, periodo, linha, n)
     if momento is None:
         print(f"    [MOMENTO ULTIMOS {n}] {time_nome}: sem jogo suficiente na base pra checar essa linha")
@@ -150,6 +163,20 @@ def _print_momento_linha(time_nome, estatistica, periodo, linha, resultado_avali
             aviso = (f" -- ATENCAO: diverge {abs(pct - hist_pct):.0f}pp do numero historico usado na "
                      f"avaliacao acima (regra dura CONTEXTO.md 17/08/2026: momento atual pesa mais)")
     print(f"    [MOMENTO ULTIMOS {total}] {time_nome}: {acertos}/{total} > {linha} ({pct:.0f}%){aviso}")
+
+    contradiz_historico = resultado_avaliacao and resultado_avaliacao.get("gap_pp", 0) > 0
+    if (total >= LIMIAR_MOMENTO_MIN_JOGOS and pct / 100 <= LIMIAR_MOMENTO_BAIXO
+            and contradiz_historico and resultado_avaliacao.get("fair_menos") is not None):
+        # so dispara quando o BRUTO favorecia "mais" (gap_pp>0) -- se o historico ja
+        # favorecia "menos" (gap_pp<=0), a propria linha acima ja aponta pra la, repetir
+        # aqui so seria ruido. O caso que interessa e a contradicao de verdade: historico
+        # recomendaria "mais", momento diz que o time nao anda produzindo isso.
+        fair_menos = resultado_avaliacao["fair_menos"] * 100
+        o_menos = resultado_avaliacao["o_menos"]
+        print(f"    [CONTRA-ODD] {time_nome} menos de {linha}: fair={fair_menos:.1f}% odd_oferecida={o_menos} "
+              f"-- historico apontava 'mais' mas momento recente ({acertos}/{total}) contradiz isso; "
+              f"checar se o preco do 'menos' compensa (amostra de momento pequena, n={total} -- nao e "
+              f"avaliacao estatistica formal como a linha BRUTO acima)")
 
 
 def _secao_momento_confronto(mandante, visitante, n=5):

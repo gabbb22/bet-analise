@@ -29,8 +29,31 @@ MERCADOS_MOMENTO = {
     "Fouls": "faltas",
     "Total shots": "chutes",
     "Shots on target": "chutes no gol",
+    "Offsides": "impedimentos",
+    "Tackles": "desarmes",
+    "Passes": "passes",
+    "Goal kicks": "tiros de meta",
 }
-LINHAS_MOMENTO = [0, 1, 2, 3, 4, 5, 6]
+# Regra do Gabriel (17/08/2026): momento() e a checagem de contra-odd NAO sao
+# especificas de escanteio -- valem pra qualquer mercado (e qualquer time,
+# Corinthians foi so o exemplo que motivou a regra). MERCADOS_MOMENTO acima
+# cobre agora os principais mercados de time do projeto.
+LINHAS_MOMENTO_PADRAO = [0, 1, 2, 3, 4, 5, 6]
+# Passes/desarmes/tiros de meta vivem numa escala bem diferente de
+# escanteio/cartao/falta/chute (dezenas ou centenas por jogo, nao 0-6) --
+# usar a faixa padrao ali faria "mais de 6" bater quase sempre, sem
+# diferenciar nada. Faixas escolhidas em volta do p25-p75 da POPULACAO
+# inteira (18/08/2026, ver time_jogo.csv: Tackles mediana=16 IQR=[13,20],
+# Passes mediana=412 IQR=[338,489], Goal kicks mediana=8 IQR=[6,10]) --
+# calibra a ESCALA certa, nao afirma que e a linha certa pra um time
+# especifico (isso quem decide e o dado de cada time, como sempre).
+# Impedimentos (mediana=1, IQR=[1,2]) cabe direto na faixa padrao, sem
+# precisar de entrada propria aqui.
+LINHAS_MOMENTO_POR_MERCADO = {
+    "Goal kicks": [4, 6, 8, 10, 12, 14],
+    "Tackles": [10, 13, 16, 19, 22, 25],
+    "Passes": [300, 350, 400, 450, 500, 550],
+}
 
 # Classificacao do momento por frequencia -- regra do Gabriel, 02/08/2026.
 # Pensada pra janela de 5 jogos (1/5=20% ... 5/5=100%), generalizada por
@@ -430,7 +453,8 @@ def _linhas_destaque(jogos, tj, nome_time):
             continue  # jogo sem esse dado nao entra na comparacao
         total = len(grupo)
         melhor = None
-        for linha in LINHAS_MOMENTO:
+        linhas = LINHAS_MOMENTO_POR_MERCADO.get(estat, LINHAS_MOMENTO_PADRAO)
+        for linha in linhas:
             acertos = int((grupo["valor"] > linha).sum())
             if acertos >= 1:
                 melhor = (linha, acertos)  # mantem a linha mais extrema com pelo menos 1 acerto
