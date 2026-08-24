@@ -2028,3 +2028,134 @@ odds-api.io -- selecionar Bet365 de volta (se o plano permitir) ou usar
 `PUT /bookmakers/selected/clear` (mencionado no próprio erro) pra resetar
 a seleção. Não investigado mais a fundo aqui porque é ação de conta, não
 de código.
+
+---
+
+## Melhoria de calibração -- 3 mudanças aplicadas (Gabriel, 24/08/2026)
+
+Depois do achado de escanteio-pior-que-gols-cartão (seção acima), o
+Gabriel perguntou diretamente "o que temos que fazer" pra melhorar
+calibração com saldo ainda negativo. Puxamos os números e aplicamos três
+mudanças concretas, nessa ordem.
+
+### 1. Teto no desvio-padrão extremo (`LIMIAR_DESVIO_TETO = 3.5`)
+
+Achado 3 (03/08/2026, só 2 casos conhecidos — León, Boca) confirmado com
+n=112: faixa de desvio ≥3,5 tem **28,6% de acerto (n=7)**, pior que
+1,6-2,0 (50,0%, n=30) e muito pior que 3,0-3,5 (62,5%, n=8). Não é
+monotônico — jogos não são i.i.d., `se=sqrt(p*(1-p)/n)` subestima a
+variância real nos extremos.
+
+**Implementado em `_shared/varredura.py`**: `_aplicar_teto_desvio(desv)`
+capa o desvio em ±3,5 pra fins de decisão (`marcou`) e exibição, mas
+mostra o valor bruto junto com aviso `[DESVIO EXTREMO]` quando isso
+acontece. Não inventamos uma fórmula nova de inflação de variância a
+partir dessa amostra ainda pequena por faixa (seria garimpo) — só
+impede que um desvio de 4,95 pareça mais confiável que um de 3,5, que os
+dados mostram que não é. `avaliar_2way()` agora devolve `desv` (capado),
+`desv_bruto` e `desv_capado` no dict de resultado.
+
+Testado com o caso real que motivou o achado original (River Plate mais
+4,5 escanteios, id 83): bruto +4,10, capado pra +3,50, aviso disparado
+corretamente, `marcou` continua `True` (3,50 ainda cruza qualquer limiar
+em uso — o teto muda a leitura de confiança, não o critério de
+qualificação como candidato).
+
+### 2. `backtest.py` valida contra bilhetes REAIS, não só split sintético
+
+Pedido específico do Gabriel: até aqui `backtest.py` só validava
+shrinkage contra splits de `partidas.csv` (cronológico/intercalado/fold3)
+— nunca contra os bilhetes de verdade apostados. Nova função
+`validar_contra_bilhetes_reais()`: pra cada bilhete real de escanteio
+(ALL ou 1T, os únicos mercados onde shrinkage roda ao vivo hoje —
+escanteio 1T combinado usa `serie_combinada()`, que nunca recebe
+shrinkage no código ao vivo, então ficou de fora por não testar uma
+coisa que o sistema realmente faz), recalcula BRUTO e SHRUNK com a base
+histórica de hoje e compara Brier contra o resultado real. Mando
+(mandante/visitante) é derivado da ordem em `confronto` ("Mandante x
+Visitante", convenção já usada em todo o projeto), sem consulta nova.
+
+**Dois bugs reais achados e corrigidos no processo** (nenhum dos dois
+introduzido agora — já existiam):
+- `backtest.py` ainda importava `from varredura import M_SHRINKAGE`
+  (caminho de antes da reorganização de pastas de 17/08/2026) —
+  quebrava com `ModuleNotFoundError` assim que rodado. `backtest.py`
+  não tinha sido executado desde a reorganização até agora. Corrigido
+  pra `from _shared.varredura import ...` nos dois lugares.
+- Bug de merge na função nova: `d.merge(p[...], on="jogo_id",
+  suffixes=("", "_time"))` deixa a coluna `mandante` (valor numérico de
+  escanteio, vindo de `time_jogo.csv`) sem sufixo e manda o nome do time
+  pra `mandante_time` — o código original referenciava `mandante`
+  esperando o NOME do time, e comparava contra `time_alvo` (string tipo
+  "Palmeiras") contra valores tipo `"1"`, `"5"` — nunca batia, 0
+  resultados sempre. Corrigido pra usar `mandante_time`/`visitante_time`.
+
+**Resultado (41 bilhetes reais elegíveis)**:
+
+| | Brier |
+|---|---|
+| BRUTO (sem encolher, recalculado hoje) | 0,2560 |
+| SHRUNK recalculado hoje (mesmo m, base atual) | 0,2555 |
+| **REGISTRADO** (o que foi usado na hora do bilhete) | **0,2754** |
+
+Achado honesto, não o que se esperava: **BRUTO e SHRUNK recalculados
+hoje ficam quase idênticos** (0,2560 vs 0,2555) — nessa amostra
+específica de 41 bilhetes reais, o shrinkage não está fazendo diferença
+mensurável. Isso NÃO contradiz a validação fold3 (que reduziu MSE
+17-44% por mercado, ver "Diagnóstico dia 3") — aquela rodou contra
+milhares de combinações time×mercado×linha com split formal
+treino/teste, poder estatístico muito maior que 41 bilhetes reais. O que
+esse resultado sugere é mais sutil: os bilhetes REAIS tendem a vir de
+casos já extremos (é o que a varredura seleciona, por desenho), exatamente
+onde o Achado 3 acima diz que a incerteza é subestimada por outro motivo
+que não regressão à média pura — os dois problemas convivem na mesma
+amostra e um pode estar mascarando o outro. **Também acharam**: BRUTO e
+SHRUNK recalculados hoje (ambos ~0,256) batem bem melhor que o
+REGISTRADO na hora (0,2754) — sinal de que a base histórica MAIOR de
+hoje sozinha já ajuda, independente de shrinkage (mais jogo, estimativa
+menos ruidosa). Gera `data/backtest_validacao_bilhetes_reais.csv` pra
+reanálise.
+
+**Ressalva do próprio aviso no código**: BRUTO/SHRUNK aqui usam a base
+histórica de HOJE (maior que a que existia no momento de cada bilhete)
+— pequeno lookahead, não é backtest formal fora da amostra como as
+seções cronológico/intercalado/fold3 acima. Serve pra responder "o
+shrinkage ajuda nos bilhetes reais", não pra recalibrar `m` com precisão.
+
+### 3. `LIMIAR_VARREDURA` subido de 2,0 pra 2,5
+
+Investigando os bilhetes que só passaram raspando o limiar (pedido
+específico do Gabriel), separamos por origem — via `LIMIAR_LINHA_UNICA`
+(mercado direto de linha única da Odds-API, identificável pela
+observação) vs o resto (escada de várias linhas testadas, análise manual
+tipo Copa do Brasil, `LIMIAR_VARREDURA`):
+
+| Via | n | Taxa de acerto |
+|---|---|---|
+| Linha única (limiar 1,6) | 27 | 55,6% |
+| Escada (limiar 2,0, agora 2,5) | 64 | 37,5% |
+
+**A via de escada performa muito pior mesmo com limiar nominal mais
+alto.** Pior ainda, a faixa logo acima do próprio limiar de 2,0 (2,0-2,5)
+foi a PIOR de todas nessa via — 27,3% (n=22, amostra decente, acima do
+piso de 20 do projeto) — sinal de que 2,0 não estava corrigindo o
+problema de múltiplas comparações (Achado 1, 03/08/2026) o suficiente
+pra esse caminho especificamente. A via de linha única não mostrou o
+mesmo padrão perto do próprio limiar (1,6-1,8: 50%, 1,8-2,0: 66,7%,
+amostra pequena mas sem sinal de problema) — `LIMIAR_LINHA_UNICA` ficou
+como estava, 1,6.
+
+**`LIMIAR_VARREDURA` subido pra 2,5 em `_shared/varredura.py`.** Isso
+afeta principalmente análise manual futura (Copa do Brasil, que
+continua nesse caminho) e o `varredura.py` antigo — a maior parte do
+volume atual já roda pela via de linha única, que não mudou.
+
+### Resumo -- nenhuma mudança aqui é definitiva
+
+Todas as três mudanças partem de amostra real mas ainda modesta (n=7 a
+n=64 por corte). Seguindo o próprio critério do projeto (piso de 20 pra
+qualquer achado), a mais sólida é a #3 (n=22 no corte crítico); a #1 tem
+menos amostra (n=7-8 nos extremos) mas reforça um achado já visto antes
+com dado diferente; a #2 é honesta sobre não ter mudado nada na prática
+ainda. Acompanhar as próximas rodadas de bilhete pra confirmar se essas
+mudanças de fato melhoram o Brier score daqui pra frente.

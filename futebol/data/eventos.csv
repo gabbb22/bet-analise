@@ -154893,3 +154893,897 @@ jogo_id,tipo,detalhe,minuto,acrescimo,lado,jogador,de_banco,motivo
 16667392,substitution,regular,57,,mandante,,False,
 16667392,card,yellow,44,,visitante,Leonel Vega,False,Foul
 16667392,card,yellow,23,,mandante,Ibrahim Hesar,False,Foul
+15235434,card,yellow,90,5,visitante,Vitor Bueno,False,
+15235434,goal,regular,90,5,visitante,Vitor Bueno,False,
+15235434,substitution,regular,87,,mandante,,False,
+15235434,substitution,regular,87,,mandante,,False,
+15235434,substitution,regular,83,,visitante,,False,
+15235434,card,yellow,82,,mandante,Matheus Bahia,False,Foul
+15235434,substitution,regular,75,,mandante,,False,
+15235434,card,yellow,66,,visitante,Zé Ricardo,False,Foul
+15235434,substitution,regular,64,,visitante,,False,
+15235434,substitution,regular,64,,visitante,,False,
+15235434,substitution,regular,64,,mandante,,False,
+15235434,substitution,regular,63,,mandante,,False,
+15235434,card,yellow,58,,visitante,Jajá,False,Foul
+15235434,card,yellow,49,,visitante,Marlon Lopes,False,Foul
+15235434,substitution,regular,46,,visitante,,False,
+15235434,substitution,regular,46,,visitante,,False,
+15235434,goal,regular,3,,mandante,Johan Carbonero,False,
+15235430,substitution,regular,89,,visitante,,False,
+15235430,substitution,regular,89,,visitante,,False,
+15235430,goal,regular,83,,mandante,Kevin Serna,False,
+15235430,substitution,regular,83,,mandante,,False,
+15235430,card,yellow,81,,visitante,Yago Pikachu,False,Foul
+15235430,substitution,regular,76,,mandante,,False,
+15235430,substitution,regular,70,,visitante,,False,
+15235430,substitution,regular,70,,visitante,,False,
+15235430,goal,regular,66,,mandante,Hulk,False,
+15235430,substitution,regular,61,,visitante,,False,
+15235430,substitution,regular,46,,mandante,,False,
+15235430,substitution,regular,46,,mandante,,False,
+15235430,substitution,injury,44,,mandante,,False,
+15235430,goal,regular,31,,visitante,Jajá,False,
+15235430,card,yellow,4,,mandante,Hércules,False,Foul
+15235446,card,yellow,90,10,visitante,Kevin Castaño,False,Argument
+15235446,card,yellow,90,10,mandante,Guillermo Maripán,False,Argument
+15235446,card,yellow,90,9,mandante,Gabriel Mercado,False,Argument
+15235446,card,yellow,90,9,mandante,Paulinho Paula,False,Argument
+15235446,substitution,regular,90,2,mandante,,False,
+15235446,substitution,regular,90,2,mandante,,False,
+15235446,substitution,regular,81,,visitante,,False,
+15235446,substitution,regular,78,,mandante,,False,
+15235446,substitution,regular,78,,mandante,,False,
+15235446,substitution,injury,77,,mandante,,False,
+15235446,card,yellow,72,,mandante,Rodrigo Villagra,False,Foul
+15235446,card,yellow,69,,visitante,Kauã Pascini,False,Foul
+15235446,substitution,regular,66,,visitante,,False,
+15235446,substitution,regular,64,,visitante,,False,
+15235446,card,yellow,62,,visitante,Fred,False,Foul
+15235446,card,yellow,48,,mandante,Bruno Gomes,False,Foul
+15235446,substitution,regular,46,,visitante,,False,
+15235446,substitution,regular,46,,visitante,,False,
+15235438,goal,regular,90,5,mandante,Matheus Pereira,False,
+15235438,substitution,regular,86,,mandante,,False,
+15235438,card,yellow,86,,mandante,Wesley,False,Foul
+15235438,substitution,regular,83,,visitante,,False,
+15235438,card,yellow,82,,visitante,Bruno Henrique,False,Foul
+15235438,substitution,regular,76,,mandante,,False,
+15235438,substitution,regular,75,,mandante,,False,
+15235438,substitution,regular,75,,mandante,,False,
+15235438,substitution,regular,72,,visitante,,False,
+15235438,substitution,regular,72,,visitante,,False,
+15235438,substitution,regular,63,,visitante,,False,
+15235438,substitution,regular,63,,visitante,,False,
+15235438,goal,regular,55,,mandante,Keny Arroyo,False,
+15235438,substitution,regular,46,,mandante,,False,
+15235438,card,yellow,36,,mandante,João Marcelo,False,Foul
+15235438,goal,regular,22,,visitante,Pedro Guilherme,False,
+15235438,card,yellow,20,,mandante,Fabrício Bruno,False,Foul
+15235444,card,yellow,90,8,mandante,Marinho,False,Argument
+15235444,card,yellow,90,7,visitante,Jean Lucas,False,
+15235444,card,yellow,90,7,mandante,Cacá,False,Argument
+15235444,goal,regular,90,7,visitante,Jean Lucas,False,
+15235444,substitution,regular,90,4,visitante,,False,
+15235444,card,yellow,90,2,mandante,Ramon,False,Foul
+15235444,substitution,regular,82,,visitante,,False,
+15235444,substitution,regular,82,,visitante,,False,
+15235444,card,yellow,78,,visitante,Erick Pulga,False,Foul
+15235444,substitution,regular,77,,mandante,,False,
+15235444,substitution,regular,71,,visitante,,False,
+15235444,substitution,regular,70,,mandante,,False,
+15235444,goal,regular,67,,visitante,Alejo Véliz,False,
+15235444,substitution,regular,63,,mandante,,False,
+15235444,substitution,regular,46,,mandante,,False,
+15235444,substitution,regular,46,,mandante,,False,
+15235444,card,yellow,42,,visitante,Rodrigo Nestor,False,Foul
+15235444,card,yellow,26,,mandante,Matheuzinho,False,Foul
+15235436,goal,regular,90,5,mandante,Gustavo Marques,False,
+15235436,substitution,injury,90,2,visitante,,False,
+15235436,substitution,regular,88,,visitante,,False,
+15235436,substitution,regular,86,,mandante,,False,
+15235436,substitution,regular,86,,mandante,,False,
+15235436,card,yellow,86,,visitante,Wallace,False,Foul
+15235436,card,yellow,76,,visitante,Weverton,False,Argument
+15235436,substitution,regular,72,,mandante,,False,
+15235436,card,yellow,72,,mandante,Agustin Sant Anna,False,Foul
+15235436,substitution,regular,64,,mandante,,False,
+15235436,substitution,regular,64,,mandante,,False,
+15235436,substitution,regular,64,,visitante,,False,
+15235436,substitution,regular,46,,visitante,,False,
+15235436,card,yellow,45,3,visitante,Erick Noriega,False,Foul
+15235436,card,yellow,24,,mandante,Juninho Capixaba,False,Foul
+15235454,goal,regular,90,4,visitante,Facundo Colidio,False,
+15235454,goal,regular,89,,mandante,José Manuel López,False,
+15235454,substitution,regular,83,,mandante,,False,
+15235454,card,yellow,83,,visitante,Robert Renan,False,Foul
+15235454,substitution,regular,72,,visitante,,False,
+15235454,substitution,regular,71,,mandante,,False,
+15235454,substitution,regular,71,,mandante,,False,
+15235454,substitution,regular,70,,mandante,,False,
+15235454,substitution,regular,65,,visitante,,False,
+15235454,substitution,regular,65,,visitante,,False,
+15235454,substitution,regular,58,,visitante,,False,
+15235454,substitution,regular,58,,visitante,,False,
+15235454,goal,regular,56,,mandante,Mauricio,False,
+15235454,goal,penalty,51,,mandante,Vitor Roque,False,
+15235454,card,yellow,50,,visitante,Thiago Mendes,False,Argument
+15235454,goal,regular,47,,mandante,José Manuel López,False,
+15235454,substitution,regular,46,,mandante,,False,
+15235454,card,yellow,44,,visitante,Andrés Gómez,False,Persistent fouling
+15235454,card,yellow,9,,mandante,Marlon Freitas,False,Foul
+15235451,card,yellow,88,,mandante,Camilo,False,Time wasting
+15235451,substitution,regular,76,,visitante,,False,
+15235451,substitution,regular,74,,mandante,,False,
+15235451,substitution,regular,74,,mandante,,False,
+15235451,substitution,regular,74,,mandante,,False,
+15235451,card,yellow,73,,mandante,Yago Felipe,False,Foul
+15235451,card,yellow,71,,mandante,Anderson,False,Time wasting
+15235451,substitution,regular,66,,visitante,,False,
+15235451,substitution,regular,65,,visitante,,False,
+15235451,substitution,regular,65,,mandante,,False,
+15235451,card,yellow,62,,mandante,Marcinho,False,Foul
+15235451,substitution,regular,58,,mandante,,False,
+15235451,substitution,regular,46,,visitante,,False,
+15235451,substitution,injury,31,,visitante,,False,
+15235451,goal,regular,26,,mandante,Bruno Pacheco,False,
+15235435,card,yellow,88,,mandante,Neymar,False,Foul
+15235435,substitution,regular,82,,mandante,,False,
+15235435,substitution,regular,82,,mandante,,False,
+15235435,substitution,regular,78,,visitante,,False,
+15235435,substitution,regular,78,,visitante,,False,
+15235435,card,yellow,76,,visitante,Igor Formiga,False,Foul
+15235435,substitution,regular,74,,mandante,,False,
+15235435,card,red,73,,visitante,Wallisson Luiz,False,Professional foul last man
+15235435,goal,regular,68,,mandante,Álvaro Barreal,False,
+15235435,substitution,regular,61,,visitante,,False,
+15235435,substitution,regular,61,,visitante,,False,
+15235435,substitution,regular,61,,mandante,,False,
+15235435,substitution,regular,46,,mandante,,False,
+15235435,goal,regular,36,,visitante,Eduardo,False,
+15235435,substitution,regular,28,,visitante,,False,
+15235435,card,yellow,24,,visitante,Neto Moura,False,Foul
+15235435,card,yellow,22,,visitante,Gabriel Knesowitsch,False,Foul
+15235435,card,yellow,20,,mandante,João Schmidt,False,Foul
+15235437,goal,regular,90,3,visitante,Raniele,False,
+15235437,substitution,regular,84,,mandante,,False,
+15235437,substitution,regular,84,,mandante,,False,
+15235437,substitution,regular,82,,visitante,,False,
+15235437,goal,regular,75,,mandante,Paulo Roberto,False,
+15235437,substitution,regular,72,,mandante,,False,
+15235437,substitution,regular,72,,visitante,,False,
+15235437,substitution,regular,71,,visitante,,False,
+15235437,card,yellow,67,,mandante,Vitor Gonçalves Tissi,False,Argument
+15235437,card,yellow,67,,visitante,Matheus Pereira,False,Argument
+15235437,substitution,regular,62,,mandante,,False,
+15235437,substitution,regular,62,,mandante,,False,
+15235437,substitution,regular,46,,visitante,,False,
+15235437,substitution,regular,46,,visitante,,False,
+15235437,card,yellow,42,,mandante,Thiago Santos,False,Argument
+15235437,card,yellow,42,,visitante,Breno Bidon,False,Argument
+15235437,goal,regular,40,,mandante,Pedro Rocha,False,
+15235437,card,yellow,-5,,mandante,Fernando Seabra,True,Argument
+16317884,substitution,regular,76,,mandante,,False,
+16317884,substitution,regular,72,,mandante,,False,
+16317884,substitution,regular,72,,mandante,,False,
+16317884,substitution,regular,68,,visitante,,False,
+16317884,substitution,regular,68,,visitante,,False,
+16317884,goal,regular,66,,mandante,Osvaldo Arriaga,False,
+16317884,substitution,regular,64,,visitante,,False,
+16317884,substitution,regular,61,,mandante,,False,
+16317884,substitution,regular,61,,mandante,,False,
+16317884,substitution,regular,55,,visitante,,False,
+16317884,substitution,regular,54,,visitante,,False,
+16317884,goal,regular,52,,mandante,Óscar Perea,False,
+16317884,card,yellowRed,47,,visitante,Robson Bambu,False,Foul
+16317884,goal,regular,26,,mandante,Raphael Veiga,False,
+16317884,card,yellow,21,,mandante,Henry Martín,False,Argument
+16317884,card,yellow,21,,visitante,Robson Bambu,False,Argument
+16317884,card,yellow,12,,mandante,Ícaro,False,Foul
+16317885,card,yellow,90,5,mandante,Mauricio Cuevas,False,Foul
+16317885,substitution,regular,84,,mandante,,False,
+16317885,substitution,regular,82,,visitante,,False,
+16317885,substitution,regular,81,,visitante,,False,
+16317885,substitution,regular,81,,visitante,,False,
+16317885,goal,penalty,75,,visitante,Ricardo Marín,False,
+16317885,substitution,regular,66,,mandante,,False,
+16317885,substitution,regular,66,,mandante,,False,
+16317885,substitution,regular,64,,visitante,,False,
+16317885,substitution,regular,53,,mandante,,False,
+16317885,substitution,regular,53,,visitante,,False,
+16317885,card,red,-5,,mandante,Miguel Pinto Santos,True,Argument
+16317887,substitution,regular,86,,visitante,,False,
+16317887,substitution,regular,86,,visitante,,False,
+16317887,substitution,regular,81,,mandante,,False,
+16317887,substitution,regular,81,,mandante,,False,
+16317887,substitution,regular,81,,mandante,,False,
+16317887,card,yellow,80,,visitante,José Paradela,False,Argument
+16317887,substitution,regular,76,,visitante,,False,
+16317887,card,yellow,74,,visitante,Jeremy Márquez,False,Foul
+16317887,substitution,regular,68,,visitante,,False,
+16317887,substitution,regular,68,,visitante,,False,
+16317887,substitution,regular,65,,mandante,,False,
+16317887,card,yellow,61,,visitante,Alan Montes,False,Foul
+16317887,card,yellow,57,,mandante,José Rivero,False,Argument
+16317887,card,yellow,56,,mandante,Adonis Preciado,False,Foul
+16317887,goal,regular,54,,mandante,Gilberto Mora,False,
+16317887,card,yellow,49,,visitante,Osinachi Ebere,False,Foul
+16317887,substitution,regular,46,,mandante,,False,
+16317887,goal,regular,45,2,visitante,Nicolás Ibáñez,False,
+16317887,goal,regular,44,,mandante,José Rivero,False,
+16317888,substitution,regular,85,,visitante,,False,
+16317888,card,yellow,81,,visitante,Bryan Colula,False,Foul
+16317888,card,yellow,79,,mandante,Danny Leyva,False,Foul
+16317888,substitution,regular,78,,mandante,,False,
+16317888,substitution,regular,74,,visitante,,False,
+16317888,goal,regular,72,,visitante,Juan Dominguez,False,
+16317888,goal,regular,65,,mandante,Matías Espíndola,False,
+16317888,substitution,regular,65,,mandante,,False,
+16317888,substitution,regular,65,,mandante,,False,
+16317888,substitution,regular,64,,mandante,,False,
+16317888,substitution,regular,64,,visitante,,False,
+16317888,substitution,regular,64,,visitante,,False,
+16317888,card,red,60,,visitante,Rodrigo Echeverría,False,Foul
+16317888,card,yellow,58,,mandante,Kaiky Naves,False,Foul
+16317888,substitution,regular,46,,visitante,,False,
+16317888,substitution,regular,46,,mandante,,False,
+16317888,goal,regular,27,,visitante,Daniel Arcila,False,
+16317889,goal,regular,90,3,visitante,Facundo Almada,False,
+16317889,substitution,regular,87,,visitante,,False,
+16317889,substitution,regular,83,,mandante,,False,
+16317889,substitution,regular,83,,mandante,,False,
+16317889,substitution,regular,83,,visitante,,False,
+16317889,substitution,regular,83,,visitante,,False,
+16317889,substitution,regular,83,,visitante,,False,
+16317889,substitution,regular,77,,mandante,,False,
+16317889,substitution,regular,65,,visitante,,False,
+16317889,goal,penalty,63,,mandante,Salomón Rondón,False,
+16317889,substitution,regular,46,,mandante,,False,
+16317889,substitution,regular,46,,mandante,,False,
+16317889,goal,regular,42,,mandante,Salomón Rondón,False,
+16317889,goal,penalty,33,,visitante,Kevin Velasco,False,
+16317889,goal,regular,16,,visitante,Emiliano Gómez,False,
+16317899,substitution,regular,90,6,mandante,,False,
+16317899,goal,regular,90,,mandante,Juan Brunetta,False,
+16317899,substitution,regular,82,,visitante,,False,
+16317899,substitution,regular,82,,visitante,,False,
+16317899,substitution,regular,82,,visitante,,False,
+16317899,goal,regular,79,,mandante,Rodrigo Aguirre,False,
+16317899,substitution,regular,77,,mandante,,False,
+16317899,substitution,regular,69,,mandante,,False,
+16317899,substitution,regular,58,,visitante,,False,
+16317899,substitution,regular,41,,visitante,,False,
+16317899,card,yellowRed,36,,visitante,Luis Calzadilla,False,Foul
+16317899,card,yellow,29,,visitante,Luis Calzadilla,False,Foul
+16317897,card,yellow,90,8,visitante,Óliver Torres,False,Argument
+16317897,card,yellow,90,7,mandante,Juan Guevara,False,Argument
+16317897,substitution,regular,88,,visitante,,False,
+16317897,substitution,regular,81,,visitante,,False,
+16317897,substitution,regular,81,,mandante,,False,
+16317897,substitution,regular,81,,visitante,,False,
+16317897,substitution,regular,80,,mandante,,False,
+16317897,goal,penalty,79,,mandante,Daniel Arcila,False,
+16317897,card,yellow,77,,visitante,Luis Cárdenas,False,Foul
+16317897,substitution,regular,68,,mandante,,False,
+16317897,substitution,regular,68,,visitante,,False,
+16317897,card,red,66,,mandante,Jhohan Romaña,False,Professional foul last man
+16317897,substitution,regular,60,,mandante,,False,
+16317897,substitution,regular,60,,mandante,,False,
+16317897,substitution,regular,46,,visitante,,False,
+16317897,card,yellow,45,,visitante,Ricardo Chávez,False,Foul
+16317897,goal,regular,24,,mandante,Jordi Cortizo,False,
+16317891,card,yellow,90,7,visitante,Raphael Veiga,False,Argument
+16317891,substitution,regular,87,,mandante,,False,
+16317891,substitution,regular,87,,mandante,,False,
+16317891,substitution,injury,83,,visitante,,False,
+16317891,substitution,regular,83,,visitante,,False,
+16317891,substitution,regular,83,,visitante,,False,
+16317891,card,yellow,82,,mandante,Francisco Nevarez,False,Foul
+16317891,substitution,regular,79,,mandante,,False,
+16317891,substitution,regular,79,,mandante,,False,
+16317891,card,yellow,77,,mandante,Jairo Torres,False,Foul
+16317891,substitution,regular,72,,visitante,,False,
+16317891,substitution,regular,72,,visitante,,False,
+16317891,substitution,regular,63,,mandante,,False,
+16317891,goal,penalty,53,,visitante,Henry Martín,False,
+16317891,card,yellow,52,,mandante,Javier Aquino,False,Handball
+16317891,card,yellow,41,,mandante,Jesús Murillo,False,Foul
+16317891,goal,regular,38,,visitante,Henry Martín,False,
+16317891,goal,regular,33,,mandante,Óscar Estupiñán,False,
+16317891,card,yellow,11,,mandante,Madson de Souza Silva,False,Foul
+16317896,substitution,regular,90,3,mandante,,False,
+16317896,goal,penalty,90,,visitante,Federico Viñas,False,
+16317896,card,yellow,89,,mandante,Santiago Homenchenko,False,Argument
+16317896,substitution,regular,85,,visitante,,False,
+16317896,card,yellow,81,,mandante,Iker Benito,False,Foul
+16317896,goal,regular,79,,mandante,Santiago Homenchenko,False,
+16317896,card,yellow,74,,visitante,Nicolás Castro,False,Simulation
+16317896,substitution,regular,74,,mandante,,False,
+16317896,substitution,regular,74,,mandante,,False,
+16317896,substitution,regular,74,,visitante,,False,
+16317896,substitution,regular,74,,visitante,,False,
+16317896,goal,regular,65,,visitante,Helinho,False,
+16317896,substitution,regular,58,,mandante,,False,
+16317896,substitution,regular,58,,mandante,,False,
+16317896,card,yellow,55,,mandante,Ali Ávila,False,Argument
+16317896,substitution,regular,46,,visitante,,False,
+16317896,substitution,regular,46,,visitante,,False,
+16317896,card,yellow,45,5,visitante,Fernando Arce Juárez,False,Foul
+16317896,card,red,31,,visitante,Diego Barbosa,False,Foul
+16317896,card,yellow,19,,visitante,Alexis Vega,False,Foul
+16317896,card,yellow,-5,,visitante,Antonio Mohamed,True,Argument
+16317890,card,yellow,90,1,visitante,Kevin Picon,False,Foul
+16317890,substitution,regular,89,,mandante,,False,
+16317890,substitution,regular,89,,mandante,,False,
+16317890,substitution,regular,89,,mandante,,False,
+16317890,substitution,regular,80,,mandante,,False,
+16317890,substitution,regular,80,,visitante,,False,
+16317890,substitution,regular,74,,mandante,,False,
+16317890,substitution,regular,67,,visitante,,False,
+16317890,substitution,regular,67,,visitante,,False,
+16317890,goal,regular,62,,mandante,Carlos Baltazar,False,
+16317890,goal,regular,54,,mandante,Eduardo Mustre,False,
+16317890,goal,regular,51,,visitante,Ezequiel Bullaude,False,
+16317890,substitution,regular,46,,visitante,,False,
+16317890,goal,regular,9,,mandante,Eduardo Mustre,False,
+16317890,goal,ownGoal,4,,visitante,Facundo Almada,False,
+16317892,goal,regular,90,2,visitante,Elias Manoel,False,
+16317892,substitution,regular,79,,visitante,,False,
+16317892,goal,regular,74,,visitante,Elias Manoel,False,
+16317892,card,yellow,73,,mandante,Luis Romo,False,Foul
+16317892,substitution,regular,72,,mandante,,False,
+16317892,goal,regular,69,,mandante,Diego Campillo,False,
+16317892,substitution,regular,64,,mandante,,False,
+16317892,substitution,regular,64,,mandante,,False,
+16317892,goal,regular,59,,mandante,Roberto Alvarado,False,
+16317892,substitution,injury,56,,visitante,,False,
+16317892,substitution,regular,53,,mandante,,False,
+16317892,substitution,regular,53,,mandante,,False,
+16317892,card,yellow,49,,mandante,Miguel Gómez,False,Foul
+16317892,substitution,regular,46,,visitante,,False,
+16317892,substitution,regular,46,,visitante,,False,
+16317892,substitution,regular,46,,visitante,,False,
+16317892,goal,penalty,45,2,mandante,Ricardo Marín,False,
+16317892,card,yellow,45,1,visitante,Ramiro Árciga,False,Foul
+16317892,goal,regular,31,,mandante,Ricardo Marín,False,
+16317892,goal,regular,23,,mandante,Santiago Sandoval,False,
+16317892,card,yellow,8,,mandante,Efrain Alvarez,False,Foul
+16317898,substitution,regular,89,,visitante,,False,
+16317898,substitution,regular,88,,visitante,,False,
+16317898,substitution,regular,85,,mandante,,False,
+16317898,substitution,regular,78,,visitante,,False,
+16317898,substitution,regular,75,,mandante,,False,
+16317898,substitution,regular,69,,mandante,,False,
+16317898,substitution,regular,68,,visitante,,False,
+16317898,substitution,regular,68,,visitante,,False,
+16317898,card,yellow,65,,visitante,Luís Esteves,False,Foul
+16317898,substitution,regular,46,,mandante,,False,
+16317898,substitution,regular,46,,mandante,,False,
+16317898,goal,regular,45,,visitante,Florián Monzón,False,
+16317898,goal,regular,30,,visitante,Edgar Zaldívar,False,
+16317901,goal,regular,90,3,visitante,Carlos Moreno,False,
+16317901,goal,regular,83,,mandante,Ronaldo Nájera,False,
+16317901,substitution,regular,80,,mandante,,False,
+16317901,substitution,regular,78,,visitante,,False,
+16317901,substitution,regular,78,,visitante,,False,
+16317901,substitution,regular,72,,mandante,,False,
+16317901,substitution,regular,62,,mandante,,False,
+16317901,substitution,regular,58,,visitante,,False,
+16317901,substitution,regular,58,,visitante,,False,
+16317901,substitution,regular,46,,mandante,,False,
+16317901,substitution,regular,46,,mandante,,False,
+16317901,substitution,regular,38,,visitante,,False,
+16317901,card,yellow,36,,visitante,Kenedy,False,Foul
+16317901,card,red,33,,visitante,Eduardo Bauermann,False,Foul
+16317901,card,yellow,19,,visitante,Sergio Barreto,False,Foul
+16317906,card,yellow,90,5,visitante,Emilio Rodriguez,False,Foul
+16317906,card,yellow,90,4,mandante,Israel Luna,False,Foul
+16317906,card,yellow,90,,visitante,Ricardo Monreal,False,Argument
+16317906,goal,regular,88,,mandante,Luciano Herrera,False,
+16317906,substitution,regular,83,,visitante,,False,
+16317906,substitution,regular,82,,mandante,,False,
+16317906,goal,regular,76,,visitante,Julián Carranza,False,
+16317906,substitution,regular,73,,mandante,,False,
+16317906,substitution,regular,72,,visitante,,False,
+16317906,substitution,regular,61,,mandante,,False,
+16317906,substitution,regular,61,,visitante,,False,
+16317906,substitution,regular,61,,visitante,,False,
+16317906,substitution,regular,46,,mandante,,False,
+16317906,substitution,regular,46,,mandante,,False,
+16317906,card,yellow,37,,mandante,Pedro Vite,False,Foul
+16671560,card,yellowRed,90,6,mandante,Ramiro Carrera,False,Argument
+16671560,card,yellow,90,5,visitante,Rodrigo Rey,False,Time wasting
+16671560,goal,regular,90,4,visitante,Maximiliano Gutiérrez,False,
+16671560,substitution,regular,90,1,visitante,,False,
+16671560,card,yellow,89,,mandante,Benjamin Acosta,False,Foul
+16671560,card,yellow,87,,visitante,Gabriel Ávalos,False,Time wasting
+16671560,card,yellow,87,,visitante,Iván Marcone,False,Handball
+16671560,substitution,regular,85,,mandante,,False,
+16671560,substitution,regular,84,,mandante,,False,
+16671560,substitution,regular,77,,visitante,,False,
+16671560,substitution,regular,77,,visitante,,False,
+16671560,substitution,regular,77,,mandante,,False,
+16671560,card,yellow,69,,mandante,Ramiro Carrera,False,Argument
+16671560,substitution,regular,64,,mandante,,False,
+16671560,substitution,regular,64,,mandante,,False,
+16671560,substitution,regular,61,,visitante,,False,
+16671560,substitution,regular,61,,visitante,,False,
+16671560,goal,regular,50,,mandante,Allan Wlk,False,
+16671560,goal,regular,47,,visitante,Lautaro Millán,False,
+16671560,goal,regular,37,,visitante,Lautaro Millán,False,
+16671564,substitution,injury,90,4,mandante,,False,
+16671564,card,yellow,90,,mandante,Manuel Lanzini,False,Foul
+16671564,substitution,regular,88,,visitante,,False,
+16671564,substitution,regular,88,,visitante,,False,
+16671564,card,yellow,83,,mandante,Joaquín García,False,Foul
+16671564,substitution,regular,80,,mandante,,False,
+16671564,goal,regular,79,,visitante,Leandro Fernández,False,
+16671564,substitution,regular,69,,visitante,,False,
+16671564,substitution,regular,61,,mandante,,False,
+16671564,substitution,regular,61,,mandante,,False,
+16671564,substitution,regular,56,,visitante,,False,
+16671564,substitution,regular,56,,visitante,,False,
+16671564,card,yellow,50,,visitante,David Martínez,False,Foul
+16671564,card,yellow,47,,visitante,Santiago Sosa,False,Foul
+16671564,card,yellow,35,,mandante,Matías Pellegrini,False,Foul
+16671564,card,yellow,30,,mandante,Thiago Silvero,False,Foul
+16671564,card,yellow,25,,visitante,Ayrton Portillo,False,Foul
+16671564,goal,regular,4,,mandante,Manuel Lanzini,False,
+16671561,card,yellow,90,1,visitante,Rick,False,Argument
+16671561,card,yellow,90,,mandante,Diego Mondino,False,Foul
+16671561,card,yellow,87,,mandante,Ignacio Sabatini,False,Foul
+16671561,goal,regular,85,,visitante,Santiago Fernandez,False,
+16671561,substitution,regular,83,,mandante,,False,
+16671561,substitution,regular,82,,mandante,,False,
+16671561,card,yellow,81,,visitante,Timoteo Chamorro,False,Foul
+16671561,card,yellow,75,,visitante,Matias Galarza,False,Foul
+16671561,substitution,regular,72,,mandante,,False,
+16671561,substitution,regular,71,,visitante,,False,
+16671561,card,red,67,,visitante,Román Riquelme,False,Violent conduct
+16671561,card,red,67,,mandante,Juan Franco,False,Violent conduct
+16671561,substitution,regular,62,,mandante,,False,
+16671561,substitution,regular,62,,mandante,,False,
+16671561,substitution,regular,61,,visitante,,False,
+16671561,substitution,regular,60,,visitante,,False,
+16671561,goal,ownGoal,51,,mandante,Román Riquelme,False,
+16671561,substitution,regular,46,,visitante,,False,
+16671561,substitution,regular,46,,visitante,,False,
+16671561,goal,regular,20,,mandante,Agustín Modica,False,
+16671561,card,yellow,13,,mandante,Tomás O'Connor,False,Foul
+16671561,goal,penalty,9,,mandante,Agustín Modica,False,
+16671561,card,yellow,-5,,visitante,Jorge Sampaoli,True,Argument
+16671571,substitution,regular,90,2,visitante,,False,
+16671571,substitution,regular,86,,visitante,,False,
+16671571,card,red,85,,visitante,Julián Palacios,False,Foul
+16671571,substitution,regular,82,,mandante,,False,
+16671571,card,yellow,82,,mandante,Néstor Breitenbruch,False,Foul
+16671571,substitution,regular,80,,visitante,,False,
+16671571,card,yellow,75,,mandante,Juan Bautista Dadín,False,Foul
+16671571,substitution,regular,73,,mandante,,False,
+16671571,substitution,regular,73,,mandante,,False,
+16671571,card,yellow,71,,mandante,Elías López,False,Foul
+16671571,substitution,regular,66,,mandante,,False,
+16671571,substitution,regular,66,,mandante,,False,
+16671571,goal,regular,64,,visitante,Cristian Tarragona,False,
+16671571,goal,regular,62,,visitante,Cristian Tarragona,False,
+16671571,goal,regular,51,,visitante,Lucas Menossi,False,
+16671571,card,yellow,45,2,visitante,Juan Pintado,False,Foul
+16671571,goal,regular,18,,mandante,Andrés Vombergar,False,
+16671570,substitution,injury,83,,visitante,,False,
+16671570,substitution,injury,73,,mandante,,False,
+16671570,card,yellow,70,,visitante,José Devecchi,False,Argument
+16671570,card,yellow,69,,mandante,Sergio Ojeda,False,Off the ball foul
+16671570,substitution,regular,67,,mandante,,False,
+16671570,card,yellow,67,,mandante,Fernando Rodríguez,False,Foul
+16671570,substitution,regular,58,,visitante,,False,
+16671570,substitution,regular,58,,mandante,,False,
+16671570,substitution,regular,46,,visitante,,False,
+16671570,card,yellow,30,,mandante,Matias Valenti,False,Foul
+16671574,card,yellow,90,6,visitante,Agustín Modica,False,
+16671574,card,yellow,90,1,visitante,Nahuel Barboza,False,Argument
+16671574,substitution,regular,81,,visitante,,False,
+16671574,substitution,regular,81,,visitante,,False,
+16671574,substitution,regular,80,,visitante,,False,
+16671574,substitution,regular,77,,mandante,,False,
+16671574,goal,regular,76,,visitante,Agustín Modica,False,
+16671574,substitution,regular,74,,visitante,,False,
+16671574,card,yellow,70,,visitante,Fermin Antonini,False,Foul
+16671574,goal,regular,62,,mandante,Maximiliano Zalazar,False,
+16671574,substitution,regular,52,,visitante,,False,
+16671574,goal,regular,46,,mandante,Agustín Auzmendi,False,
+16671574,substitution,regular,46,,mandante,,False,
+16671574,substitution,regular,46,,mandante,,False,
+16671574,substitution,injury,43,,mandante,,False,
+16671574,goal,regular,39,,visitante,Agustín Modica,False,
+16671574,goal,regular,17,,visitante,Agustín Modica,False,
+16671572,substitution,regular,88,,mandante,,False,
+16671572,card,yellow,85,,visitante,Ignacio Méndez,False,Foul
+16671572,substitution,regular,83,,mandante,,False,
+16671572,substitution,regular,81,,visitante,,False,
+16671572,substitution,regular,80,,mandante,,False,
+16671572,substitution,regular,75,,visitante,,False,
+16671572,substitution,regular,72,,visitante,,False,
+16671572,substitution,regular,58,,visitante,,False,
+16671572,card,yellow,57,,mandante,Leonel Vega,False,Foul
+16671572,card,yellow,49,,visitante,Matías Gallardo,False,Argument
+16671572,card,yellow,13,,mandante,Nicolás Laméndola,False,Argument
+16671572,card,yellow,10,,mandante,Leonel Di Plácido,False,Foul
+16671569,card,yellow,90,4,mandante,Matías Abaldo,False,Foul
+16671569,substitution,regular,89,,mandante,,False,
+16671569,substitution,regular,89,,mandante,,False,
+16671569,substitution,regular,86,,visitante,,False,
+16671569,substitution,regular,82,,mandante,,False,
+16671569,card,yellow,81,,visitante,Juan Manuel Elordi,False,Foul
+16671569,card,yellow,78,,visitante,Alex Vigo,False,Foul
+16671569,substitution,regular,77,,visitante,,False,
+16671569,substitution,regular,77,,visitante,,False,
+16671569,substitution,regular,74,,visitante,,False,
+16671569,substitution,regular,71,,mandante,,False,
+16671569,substitution,regular,71,,mandante,,False,
+16671569,card,yellow,62,,visitante,Ezequiel Bonifacio,False,Foul
+16671569,card,yellow,58,,mandante,Santiago Arias,False,Foul
+16671576,goal,penalty,90,8,visitante,Bruno Sepúlveda,False,
+16671576,substitution,regular,90,2,mandante,,False,
+16671576,substitution,regular,80,,mandante,,False,
+16671576,substitution,regular,80,,mandante,,False,
+16671576,substitution,regular,78,,visitante,,False,
+16671576,goal,regular,77,,mandante,Matías Cóccaro,False,
+16671576,substitution,regular,71,,visitante,,False,
+16671576,substitution,regular,70,,visitante,,False,
+16671576,card,yellow,70,,visitante,Federico Medina,False,Foul
+16671576,substitution,regular,68,,mandante,,False,
+16671576,substitution,regular,60,,visitante,,False,
+16671576,substitution,regular,59,,visitante,,False,
+16671576,goal,regular,51,,mandante,Matías Cóccaro,False,
+16671576,card,yellow,50,,visitante,Favio Álvarez,False,Foul
+16671576,substitution,regular,46,,mandante,,False,
+16671576,card,yellow,44,,mandante,Jerónimo Gómez Mattar,False,Foul
+16671576,card,yellow,4,,visitante,Tomas Adoryan,False,Foul
+16671576,card,red,-5,,visitante,Pedro Troglio,True,Argument
+16671575,substitution,regular,90,1,visitante,,False,
+16671575,substitution,regular,81,,visitante,,False,
+16671575,substitution,regular,81,,visitante,,False,
+16671575,substitution,regular,80,,mandante,,False,
+16671575,card,yellow,76,,visitante,Ignacio Gariglio,False,Foul
+16671575,card,yellow,76,,visitante,Yonatan Goitia,False,Time wasting
+16671575,substitution,regular,73,,mandante,,False,
+16671575,substitution,regular,73,,mandante,,False,
+16671575,substitution,regular,71,,visitante,,False,
+16671575,substitution,regular,71,,visitante,,False,
+16671575,card,yellow,60,,visitante,Mariano Bracamonte,False,Foul
+16671575,substitution,regular,58,,mandante,,False,
+16671575,card,yellow,28,,visitante,Facundo Miño,False,Off the ball foul
+16671575,card,yellow,-5,,mandante,Diego Hernán Martínez,True,Argument
+16667394,goal,regular,90,,visitante,Luciano Giménez,False,
+16667394,substitution,regular,86,,visitante,,False,
+16667394,substitution,regular,85,,mandante,,False,
+16667394,substitution,regular,79,,mandante,,False,
+16667394,substitution,regular,79,,mandante,,False,
+16667394,substitution,regular,76,,visitante,,False,
+16667394,substitution,regular,75,,visitante,,False,
+16667394,substitution,regular,69,,visitante,,False,
+16667394,goal,regular,59,,visitante,Nicolás Retamar,False,
+16667394,card,yellow,56,,mandante,Iván Tapia,False,Foul
+16667394,substitution,regular,46,,mandante,,False,
+16667394,card,yellow,40,,mandante,Kevin Jappert,False,Foul
+16667394,card,yellow,33,,mandante,Nicolás Demartini,False,Foul
+16667394,card,yellow,31,,mandante,Norberto Briasco,False,Foul
+16667394,goal,penalty,23,,mandante,Iván Tapia,False,
+16667394,card,yellow,17,,visitante,Mateo Mendia,False,Foul
+16667394,substitution,regular,17,,mandante,,False,
+16667398,card,yellow,90,3,visitante,Eros Mancuso,False,Foul
+16667398,card,yellow,82,,visitante,Joaquín Correa,False,Argument
+16667398,substitution,regular,81,,mandante,,False,
+16667398,goal,regular,80,,mandante,Gastón González,False,
+16667398,substitution,regular,75,,visitante,,False,
+16667398,substitution,regular,68,,mandante,,False,
+16667398,substitution,regular,67,,mandante,,False,
+16667398,substitution,regular,65,,visitante,,False,
+16667398,substitution,regular,65,,visitante,,False,
+16667398,substitution,regular,58,,mandante,,False,
+16667398,card,yellow,54,,mandante,Lucas Suárez,False,Foul
+16667398,substitution,regular,46,,visitante,,False,
+16667398,substitution,regular,46,,visitante,,False,
+16667398,card,yellow,40,,visitante,Joaquin Pereyra,False,Foul
+16667398,card,yellow,26,,mandante,Julian Contrera,False,Foul
+16667398,goal,regular,18,,mandante,Mauricio Martínez,False,
+16667398,card,yellow,6,,visitante,Lucas Alario,False,Argument
+16667395,card,yellow,90,6,visitante,Fernando Román,False,Foul
+16667395,card,yellow,90,3,mandante,Alcides Benítez,False,Foul
+16667395,substitution,regular,88,,visitante,,False,
+16667395,substitution,regular,88,,visitante,,False,
+16667395,substitution,regular,80,,mandante,,False,
+16667395,substitution,regular,79,,mandante,,False,
+16667395,substitution,regular,73,,visitante,,False,
+16667395,substitution,regular,73,,visitante,,False,
+16667395,card,yellow,65,,visitante,Juan Manuel Gutiérrez,False,Foul
+16667395,substitution,regular,64,,mandante,,False,
+16667395,substitution,regular,60,,visitante,,False,
+16667395,goal,regular,59,,mandante,Ramiro Hernandes,False,
+16667395,substitution,injury,51,,mandante,,False,
+16667395,goal,regular,47,,visitante,Damián Fernández,False,
+16667395,substitution,regular,46,,mandante,,False,
+16667395,card,yellow,34,,mandante,Agustín Falcón,False,Foul
+16667395,goal,regular,12,,visitante,César Pérez,False,
+16667397,substitution,regular,90,3,visitante,,False,
+16667397,substitution,regular,87,,visitante,,False,
+16667397,substitution,regular,84,,mandante,,False,
+16667397,substitution,regular,84,,mandante,,False,
+16667397,card,yellow,80,,mandante,Lucas Martínez Quarta,False,Foul
+16667397,goal,regular,79,,visitante,Manuel Lanzini,False,
+16667397,card,yellow,74,,visitante,Elías Gómez,False,Foul
+16667397,substitution,regular,70,,mandante,,False,
+16667397,goal,regular,61,,visitante,Diego Valdés,False,
+16667397,substitution,regular,58,,visitante,,False,
+16667397,substitution,regular,58,,visitante,,False,
+16667397,goal,ownGoal,43,,mandante,Thiago Silvero,False,
+16667397,card,yellow,41,,mandante,Aníbal Moreno,False,Foul
+16667397,goal,regular,11,,mandante,Ángel Correa,False,
+16667399,card,yellow,79,,mandante,Leonel Pérez,False,Foul
+16667399,substitution,regular,77,,visitante,,False,
+16667399,substitution,regular,77,,visitante,,False,
+16667399,substitution,injury,76,,mandante,,False,
+16667399,card,yellow,75,,visitante,Tomás Belmonte,False,Foul
+16667399,substitution,regular,73,,mandante,,False,
+16667399,substitution,regular,73,,mandante,,False,
+16667399,substitution,regular,62,,visitante,,False,
+16667399,substitution,regular,56,,mandante,,False,
+16667399,substitution,injury,55,,visitante,,False,
+16667399,substitution,regular,55,,mandante,,False,
+16667399,substitution,regular,46,,visitante,,False,
+16667399,card,yellow,41,,mandante,Ezequiel Cannavo,False,Argument
+16667399,goal,regular,28,,visitante,Miguel Merentiel,False,
+16667399,card,yellow,10,,mandante,Mateo Martinez,False,Time wasting
+16667399,goal,penalty,9,,mandante,Marcos Rojo,False,
+16667399,card,yellow,5,,visitante,Ayrton Costa,False,
+16253162,substitution,regular,90,5,visitante,,False,
+16253162,substitution,regular,89,,visitante,,False,
+16253162,substitution,regular,79,,visitante,,False,
+16253162,substitution,injury,78,,visitante,,False,
+16253162,substitution,regular,78,,mandante,,False,
+16253162,substitution,regular,78,,mandante,,False,
+16253162,card,yellow,70,,mandante,Nonato,False,Foul
+16253162,substitution,regular,66,,visitante,,False,
+16253162,substitution,regular,66,,visitante,,False,
+16253162,substitution,regular,61,,mandante,,False,
+16253162,substitution,injury,55,,mandante,,False,
+16253162,substitution,regular,46,,mandante,,False,
+16253162,substitution,regular,46,,mandante,,False,
+16253162,card,yellow,45,,mandante,Ignácio,False,Foul
+16253162,card,yellow,17,,visitante,Leonard Costa,False,Foul
+16253158,card,yellow,90,,mandante,Tomás Palacios,False,Argument
+16253158,substitution,regular,85,,visitante,,False,
+16253158,substitution,regular,85,,visitante,,False,
+16253158,substitution,regular,85,,mandante,,False,
+16253158,goal,regular,80,,visitante,Fernando Zampedri,False,
+16253158,card,yellow,78,,visitante,Cristián Cuevas,False,Argument
+16253158,card,yellow,74,,mandante,Baltasar Rodriguez,False,Foul
+16253158,substitution,injury,67,,mandante,,False,
+16253158,substitution,regular,67,,mandante,,False,
+16253158,substitution,regular,64,,visitante,,False,
+16253158,substitution,regular,61,,mandante,,False,
+16253158,card,yellow,9,,visitante,Fernando Zampedri,False,Foul
+16253158,goal,regular,4,,mandante,Joaquín Tobio Burgos,False,
+16253168,goal,regular,90,4,visitante,Guido Vadalá,False,
+16253168,substitution,regular,84,,visitante,,False,
+16253168,substitution,regular,75,,mandante,,False,
+16253168,substitution,regular,75,,mandante,,False,
+16253168,substitution,regular,68,,visitante,,False,
+16253168,substitution,regular,68,,visitante,,False,
+16253168,substitution,regular,63,,mandante,,False,
+16253168,substitution,regular,61,,visitante,,False,
+16253168,card,yellow,39,,mandante,Bautista Merlini,False,Argument
+16253168,card,yellow,39,,visitante,Benjamín Gazzolo,False,Argument
+16253168,goal,regular,35,,mandante,Luciano Giménez,False,
+16253168,card,yellow,4,,visitante,Pablo Rodríguez,False,Foul
+16253170,card,yellow,90,5,visitante,Cesar Bobadilla,False,Foul
+16253170,goal,ownGoal,90,3,visitante,Carlos Miguel,False,
+16253170,substitution,regular,89,,visitante,,False,
+16253170,substitution,regular,87,,mandante,,False,
+16253170,card,yellow,86,,visitante,Jorge Morel,False,Argument
+16253170,goal,regular,82,,mandante,José Manuel López,False,
+16253170,substitution,regular,80,,mandante,,False,
+16253170,substitution,regular,80,,mandante,,False,
+16253170,substitution,regular,80,,mandante,,False,
+16253170,card,red,73,,mandante,Andreas Pereira,False,Violent conduct
+16253170,substitution,regular,68,,mandante,,False,
+16253170,substitution,regular,62,,visitante,,False,
+16253170,substitution,regular,62,,visitante,,False,
+16253170,card,yellow,57,,visitante,Alexis Canete,False,Foul
+16253170,substitution,regular,53,,visitante,,False,
+16253170,card,yellow,49,,visitante,Marcelo Chaparro,False,Foul
+16253170,card,yellow,40,,visitante,Fabricio Domínguez,False,Foul
+16253166,substitution,regular,89,,visitante,,False,
+16253166,substitution,regular,84,,visitante,,False,
+16253166,substitution,regular,79,,mandante,,False,
+16253166,substitution,regular,78,,mandante,,False,
+16253166,goal,regular,67,,visitante,Lucas Paquetá,False,
+16253166,card,yellow,66,,mandante,Fabrício Bruno,False,Foul
+16253166,substitution,regular,66,,visitante,,False,
+16253166,substitution,regular,65,,visitante,,False,
+16253166,substitution,regular,65,,mandante,,False,
+16253166,goal,regular,53,,mandante,Keny Arroyo,False,
+16253166,card,yellow,30,,visitante,Giorgian de Arrascaeta,False,Foul
+16253166,card,yellow,11,,mandante,Matheus Henrique,False,Foul
+16253166,card,yellow,-5,,mandante,Artur Jorge,True,Argument
+16253160,substitution,regular,90,2,visitante,,False,
+16253160,substitution,regular,84,,visitante,,False,
+16253160,substitution,regular,84,,visitante,,False,
+16253160,goal,regular,82,,visitante,Michael Estrada,False,
+16253160,substitution,regular,78,,mandante,,False,
+16253160,substitution,regular,78,,mandante,,False,
+16253160,substitution,regular,78,,mandante,,False,
+16253160,substitution,regular,71,,mandante,,False,
+16253160,substitution,regular,59,,mandante,,False,
+16253160,card,yellow,55,,mandante,Japa,False,Foul
+16253160,card,yellow,41,,mandante,Neto Moura,False,Foul
+16253160,card,yellow,35,,visitante,Yerlin Quinonez,False,Foul
+16253160,goal,regular,15,,mandante,Eduardo,False,
+16253172,substitution,injury,90,6,visitante,,False,
+16253172,substitution,regular,88,,visitante,,False,
+16253172,substitution,regular,88,,mandante,,False,
+16253172,substitution,regular,88,,mandante,,False,
+16253172,substitution,regular,83,,visitante,,False,
+16253172,card,yellowRed,80,,visitante,Allan,False,Foul
+16253172,substitution,regular,79,,mandante,,False,
+16253172,substitution,regular,79,,mandante,,False,
+16253172,card,yellow,54,,mandante,Emanuel Coronel,False,Foul
+16253172,substitution,regular,46,,mandante,,False,
+16253172,card,yellow,45,6,visitante,Allan,False,Persistent fouling
+16253172,card,yellow,45,5,visitante,Matheuzinho,False,Foul
+16253172,card,yellow,45,2,mandante,Enzo Copetti,False,Foul
+16253172,card,yellow,44,,visitante,Breno Bidon,False,Foul
+16253172,card,yellow,31,,mandante,Vicente Pizarro,False,Foul
+16253163,penaltyShootout,missed,,,mandante,Rodrigo Atencio,False,goalkeeperSave
+16253163,penaltyShootout,scored,,,visitante,Guga,False,scored
+16253163,penaltyShootout,scored,,,mandante,Alex Arce,False,scored
+16253163,penaltyShootout,scored,,,visitante,Martinelli,False,scored
+16253163,penaltyShootout,scored,,,mandante,Maximiliano Salas,False,scored
+16253163,penaltyShootout,scored,,,visitante,Hércules,False,scored
+16253163,penaltyShootout,missed,,,mandante,José Florentín,False,goalkeeperSave
+16253163,penaltyShootout,scored,,,visitante,Renê,False,scored
+16253163,penaltyShootout,scored,,,mandante,Iván Villalba,False,scored
+16253163,penaltyShootout,missed,,,visitante,Luciano Acosta,False,offTarget
+16253163,penaltyShootout,scored,,,mandante,Matías Fernández,False,scored
+16253163,penaltyShootout,scored,,,visitante,Thiago Silva,False,scored
+16253163,substitution,regular,90,8,mandante,,False,
+16253163,goal,penalty,90,7,mandante,Alex Arce,False,
+16253163,substitution,regular,87,,mandante,,False,
+16253163,substitution,regular,82,,mandante,,False,
+16253163,substitution,regular,82,,mandante,,False,
+16253163,substitution,regular,82,,visitante,,False,
+16253163,goal,regular,75,,visitante,Kevin Serna,False,
+16253163,substitution,regular,66,,visitante,,False,
+16253163,substitution,regular,66,,visitante,,False,
+16253163,card,yellow,64,,mandante,Alex Arce,False,Foul
+16253163,card,yellow,60,,visitante,Yeferson Soteldo,False,Argument
+16253163,card,yellow,60,,visitante,Hulk,False,Foul
+16253163,card,yellowRed,57,,visitante,Agustín Canobbio,False,Foul
+16253163,card,yellow,53,,mandante,Leonel Bucca,False,Foul
+16253163,card,yellow,38,,visitante,Agustín Canobbio,False,Foul
+16253163,card,yellow,25,,mandante,Sheyko Studer,False,Foul
+16253163,card,yellow,12,,visitante,Hércules,False,Foul
+16253163,card,yellow,-5,,visitante,Rodrigo Castillo,False,
+16253159,card,yellow,86,,visitante,Ezequiel Piovi,False,Foul
+16253159,goal,regular,83,,visitante,Guido Carrillo,False,
+16253159,substitution,regular,82,,visitante,,False,
+16253159,substitution,regular,79,,mandante,,False,
+16253159,substitution,regular,71,,mandante,,False,
+16253159,card,yellow,65,,visitante,Tomás Palacios,False,Foul
+16253159,substitution,regular,60,,visitante,,False,
+16253159,substitution,regular,60,,visitante,,False,
+16253159,substitution,regular,60,,visitante,,False,
+16253159,substitution,regular,59,,mandante,,False,
+16253159,substitution,regular,59,,mandante,,False,
+16253159,goal,regular,53,,visitante,Guido Carrillo,False,
+16253159,card,yellow,50,,mandante,Agustín Farías,False,Foul
+16253159,card,yellow,48,,mandante,Jhojan Valencia,False,Foul
+16253159,substitution,regular,46,,mandante,,False,
+16253159,card,yellow,45,4,visitante,Gastón Benedetti,False,Argument
+16253159,goal,regular,44,,visitante,Joaquín Correa,False,
+16253159,substitution,injury,35,,visitante,,False,
+16799741,substitution,regular,90,,visitante,,False,
+16799741,substitution,injury,90,,visitante,,False,
+16799741,substitution,regular,83,,visitante,,False,
+16799741,substitution,regular,83,,mandante,,False,
+16799741,substitution,regular,72,,mandante,,False,
+16799741,substitution,regular,70,,visitante,,False,
+16799741,substitution,regular,70,,visitante,,False,
+16799741,card,yellow,52,,visitante,Mateo Carabajal,False,Foul
+16799741,card,yellow,47,,visitante,Richard Schunke,False,Foul
+16799741,substitution,regular,46,,mandante,,False,
+16799741,card,yellow,34,,mandante,Luis Sánchez,False,Foul
+16799741,card,yellow,31,,mandante,Junior Hernández,False,Foul
+16799741,substitution,injury,19,,mandante,,False,
+16799741,goal,regular,11,,visitante,Arón Rodríguez,False,
+16253169,penaltyShootout,missed,,,mandante,Salvador Cordero,False,goalkeeperSave
+16253169,penaltyShootout,scored,,,visitante,Martín Barrios,False,scored
+16253169,penaltyShootout,scored,,,mandante,Alejandro Azócar,False,scored
+16253169,penaltyShootout,scored,,,visitante,Juan Cozzani,False,scored
+16253169,penaltyShootout,scored,,,mandante,Diego Sánchez,False,scored
+16253169,penaltyShootout,scored,,,visitante,Franco Zapiola,False,scored
+16253169,penaltyShootout,scored,,,mandante,Juan Cornejo,False,scored
+16253169,penaltyShootout,scored,,,visitante,Luciano Giménez,False,scored
+16253169,penaltyShootout,scored,,,mandante,Elvis Hernández,False,scored
+16253169,penaltyShootout,scored,,,visitante,Nico López,False,scored
+16253169,penaltyShootout,scored,,,mandante,Nicolás Johansen,False,scored
+16253169,penaltyShootout,scored,,,visitante,Mateo Mendia,False,scored
+16253169,penaltyShootout,scored,,,mandante,Sebastián Galani,False,scored
+16253169,penaltyShootout,scored,,,visitante,Agustín Lagos,False,scored
+16253169,card,yellow,90,5,mandante,Nicolás Johansen,False,Foul
+16253169,substitution,regular,90,4,visitante,,False,
+16253169,card,yellow,90,,visitante,Luciano Giménez,False,Argument
+16253169,substitution,regular,79,,visitante,,False,
+16253169,substitution,regular,79,,visitante,,False,
+16253169,substitution,regular,74,,mandante,,False,
+16253169,card,yellow,65,,mandante,Juan Cornejo,False,Foul
+16253169,substitution,regular,64,,visitante,,False,
+16253169,substitution,regular,64,,visitante,,False,
+16253169,card,yellow,61,,visitante,Víctor Cuesta,False,Argument
+16253169,card,yellow,61,,mandante,Salvador Cordero,False,Argument
+16253169,substitution,regular,53,,mandante,,False,
+16253169,substitution,injury,53,,mandante,,False,
+16253169,substitution,injury,26,,mandante,,False,
+16253171,card,yellow,90,2,mandante,Jorge Morel,False,Foul
+16253171,substitution,regular,90,,visitante,,False,
+16253171,substitution,regular,90,,visitante,,False,
+16253171,substitution,regular,90,,visitante,,False,
+16253171,substitution,regular,81,,mandante,,False,
+16253171,substitution,regular,81,,visitante,,False,
+16253171,substitution,regular,76,,mandante,,False,
+16253171,substitution,regular,74,,visitante,,False,
+16253171,substitution,regular,62,,mandante,,False,
+16253171,substitution,regular,62,,mandante,,False,
+16253171,card,yellow,53,,visitante,José Manuel López,False,Foul
+16253171,card,yellow,52,,mandante,Fabricio Domínguez,False,Foul
+16253171,substitution,regular,46,,mandante,,False,
+16253171,goal,regular,41,,visitante,Gustavo Gómez,False,
+16253171,card,yellow,-5,,visitante,Abel Ferreira,True,Argument
+16253167,card,yellow,90,4,visitante,João Costa,False,Foul
+16253167,card,yellow,90,3,mandante,Bruno Henrique,False,Foul
+16253167,substitution,regular,85,,visitante,,False,
+16253167,substitution,regular,80,,mandante,,False,
+16253167,substitution,regular,80,,visitante,,False,
+16253167,substitution,regular,79,,visitante,,False,
+16253167,substitution,regular,76,,mandante,,False,
+16253167,substitution,regular,76,,mandante,,False,
+16253167,card,yellow,70,,visitante,William Furtado,False,Foul
+16253167,substitution,regular,66,,visitante,,False,
+16253167,substitution,regular,64,,mandante,,False,
+16253167,substitution,regular,63,,mandante,,False,
+16253167,goal,regular,62,,mandante,Samuel Lino,False,
+16253167,goal,regular,51,,visitante,Lucas Romero,False,
+16253167,goal,regular,35,,mandante,Giorgian de Arrascaeta,False,
+16253161,penaltyShootout,scored,,,mandante,Fernando Cornejo,False,scored
+16253161,penaltyShootout,scored,,,visitante,Bruno Santos,False,scored
+16253161,penaltyShootout,scored,,,mandante,Gian Franco Allala,False,scored
+16253161,penaltyShootout,scored,,,visitante,Neto Moura,False,scored
+16253161,penaltyShootout,scored,,,mandante,Michael Estrada,False,scored
+16253161,penaltyShootout,scored,,,visitante,Carlos Eduardo,False,scored
+16253161,penaltyShootout,scored,,,mandante,Jesús Pretell,False,scored
+16253161,penaltyShootout,scored,,,visitante,Alesson,False,scored
+16253161,penaltyShootout,scored,,,mandante,Deyverson,False,scored
+16253161,penaltyShootout,missed,,,visitante,Victor Luis,False,goalkeeperSave
+16253161,substitution,injury,90,2,visitante,,False,
+16253161,substitution,regular,87,,visitante,,False,
+16253161,substitution,regular,87,,visitante,,False,
+16253161,substitution,injury,81,,mandante,,False,
+16253161,substitution,regular,77,,visitante,,False,
+16253161,substitution,injury,70,,mandante,,False,
+16253161,card,yellow,59,,visitante,André Luis,False,Foul
+16253161,substitution,regular,52,,mandante,,False,
+16253161,substitution,regular,46,,visitante,,False,
+16253161,substitution,regular,46,,mandante,,False,
+16253161,card,yellow,45,3,visitante,Chico,False,Foul
+16253161,card,yellow,44,,mandante,Ricardo Adé,False,Foul
+16253161,card,yellow,12,,visitante,Denilson,False,Foul
+16253173,substitution,regular,90,,mandante,,False,
+16253173,substitution,regular,87,,visitante,,False,
+16253173,substitution,regular,87,,mandante,,False,
+16253173,substitution,regular,83,,visitante,,False,
+16253173,goal,regular,80,,mandante,Breno Bidon,False,
+16253173,substitution,regular,76,,visitante,,False,
+16253173,substitution,regular,76,,visitante,,False,
+16253173,substitution,regular,70,,mandante,,False,
+16253173,card,red,58,,mandante,Raniele,False,Foul
+16253173,card,yellow,36,,mandante,Raniele,False,Foul

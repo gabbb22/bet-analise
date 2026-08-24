@@ -43,6 +43,25 @@ limiar de 20% em vez de recalibrar pra pegar os dois -- ajustar um limiar
 pra bater exatamente 2 pontos de dado e overfitting, o mesmo erro que o
 projeto evita em outros lugares.
 
+Em 24/08/2026 (ver CONTEXTO.md, "Melhoria de calibracao"), um quinto
+problema, o Achado 3 do diagnostico de 03/08/2026 finalmente com amostra
+grande o suficiente pra agir: desvio-padrao MUITO extremo nao e sinal de
+mais confianca, e o oposto. Com n=112 bilhetes reais (antes so 2 casos
+conhecidos, Leon e Boca), a faixa de desvio >=3,5 teve 28,6% de acerto
+(n=7) -- pior que a faixa 1,6-2,0 (50,0%, n=30) e MUITO pior que 3,0-3,5
+(62,5%, n=8). Nao e monotonico (jogos nao sao i.i.d., a formula
+se=sqrt(p*(1-p)/n) subestima a variancia real nos extremos -- ja
+levantado como hipotese em 03/08, agora confirmado com mais dado).
+Corrigido com LIMIAR_DESVIO_TETO: desvio calculado alem do teto e
+mostrado (transparencia) mas tratado como o proprio teto pra decisao de
+"marcou" -- nao deixa um desvio de 4,95 parecer mais confiavel que um de
+3,5, porque os dados mostram que nao e. NAO criamos uma formula nova de
+inflacao de variancia a partir dessa amostra ainda pequena por faixa
+(seria o mesmo erro de garimpo que o projeto ja evitou noutros lugares)
+-- o teto so impede a falsa leitura "quanto maior o desvio, melhor o
+bilhete" acima do ponto onde os dados mostram que isso vira de propria
+mao contra o apostador.
+
 Uso tipico num script de analise de jogo (varredura.py mora em _shared/,
 compartilhado entre futebol e esports -- ver sys.path.insert no topo de
 quem importa daqui):
@@ -61,8 +80,29 @@ sem eles, o comportamento e identico ao de antes de 06/08/2026.
 """
 
 LIMIAR_LINHA_UNICA = 1.6   # uma hipotese so, testada uma vez -- nunca usado na pratica ainda
-LIMIAR_VARREDURA = 2.0     # linha escolhida como "melhor" entre uma escada testada (o caso normal)
+LIMIAR_VARREDURA = 2.5     # linha escolhida como "melhor" entre uma escada testada (o caso normal)
+# Subido de 2.0 pra 2.5 em 24/08/2026 (ver CONTEXTO.md, "Melhoria de calibracao"): com n=112
+# bilhetes reais, o caminho de escada (LIMIAR_VARREDURA, usado por analise manual tipo Copa do
+# Brasil) teve so 37,5% de acerto (n=64) contra 55,6% do caminho de linha unica da Odds-API
+# (LIMIAR_LINHA_UNICA=1.6, n=27) -- MESMO com limiar nominal mais alto. Pior ainda: a faixa logo
+# acima do proprio limiar de 2.0 (2.0-2.5) foi a PIOR de todas nessa via, 27,3% (n=22, amostra
+# decente) -- sinal de que 2.0 nao corrigia o problema de multiplas comparacoes (Achado 1,
+# 03/08/2026) o suficiente pra esse caminho especifico. LIMIAR_LINHA_UNICA ficou como estava --
+# a via de linha unica nao mostrou o mesmo padrao de degradacao perto do limiar (amostra pequena,
+# mas sem sinal de problema).
 LIMIAR_EXATO_ALTO = 0.20   # fair_exato acima disso = linha perto da moda, risco de empate na fronteira
+LIMIAR_DESVIO_TETO = 3.5   # desvio acima disso NAO conta como mais confianca -- ver Achado 3, 24/08/2026
+
+
+def _aplicar_teto_desvio(desv):
+    """Cap no |desvio| pra LIMIAR_DESVIO_TETO -- devolve (desv_efetivo, capado?).
+    Ver nota de 24/08/2026 no topo do arquivo: desvio muito extremo mede
+    variancia subestimada, nao confianca extra."""
+    if desv != desv:  # nan
+        return desv, False
+    if abs(desv) > LIMIAR_DESVIO_TETO:
+        return (LIMIAR_DESVIO_TETO if desv > 0 else -LIMIAR_DESVIO_TETO), True
+    return desv, False
 
 M_SHRINKAGE = {
     ("Corner kicks", "1ST"): 35,
@@ -184,11 +224,14 @@ def avaliar_3way(nome, s_full, linha, o_mais, o_exato, o_menos,
                                                 ("MENOS", emp_menos, e_menos_uso, fair[2], o_menos)]:
             gap = (e_uso - f) * 100
             se = (e_uso * (1 - e_uso) / n) ** 0.5 if n > 0 and e_uso not in (0, 1) else None
-            desv = gap / (se * 100) if se else float("nan")
+            desv_bruto = gap / (se * 100) if se else float("nan")
+            desv, capado = _aplicar_teto_desvio(desv_bruto)
             marca = " <---" if (se and abs(desv) >= limiar) else ""
             shrink_tag = f" [shrink m={m}: bruto={e_bruto*100:.1f}%]" if usar_shrink else ""
+            teto_tag = (f" [DESVIO EXTREMO: {desv_bruto:+.2f} bruto, tratado como {desv:+.2f} -- "
+                        f"desvio >{LIMIAR_DESVIO_TETO} nao e mais confianca, ver Achado 3 CONTEXTO.md]" if capado else "")
             print(f"  [{label_s}] {nome} L{linha} {label}: n={n} emp={e_uso*100:5.1f}% fair={f*100:5.1f}% "
-                  f"gap={gap:+5.1f}pp desv={desv:+.2f} (limiar={limiar}) odd={odd}{marca}{shrink_tag}{aviso_exato if label_s == 'BRUTO' else ''}")
+                  f"gap={gap:+5.1f}pp desv={desv:+.2f} (limiar={limiar}) odd={odd}{marca}{shrink_tag}{aviso_exato if label_s == 'BRUTO' else ''}{teto_tag}")
 
 
 def avaliar_2way(nome, s_full, linha, o_mais, o_menos,
@@ -229,17 +272,20 @@ def avaliar_2way(nome, s_full, linha, o_mais, o_menos,
 
         gap = (p_mais_uso - fair[0]) * 100
         se = (p_mais_uso * (1 - p_mais_uso) / n) ** 0.5 if n > 0 and p_mais_uso not in (0, 1) else None
-        desv = gap / (se * 100) if se else float("nan")
+        desv_bruto = gap / (se * 100) if se else float("nan")
+        desv, capado = _aplicar_teto_desvio(desv_bruto)
         marcou = bool(se and abs(desv) >= limiar)
         marca = " <---" if marcou else ""
         shrink_tag = f" [shrink m={m}: bruto={p_mais_bruto*100:.1f}%]" if usar_shrink else ""
+        teto_tag = (f" [DESVIO EXTREMO: {desv_bruto:+.2f} bruto, tratado como {desv:+.2f} -- "
+                    f"desvio >{LIMIAR_DESVIO_TETO} nao e mais confianca, ver Achado 3 CONTEXTO.md]" if capado else "")
         print(f"  [{label_s}] {nome} >{linha}: n={n} emp={p_mais_uso*100:.1f}% fair={fair[0]*100:.1f}% "
-              f"gap={gap:+.1f}pp desv={desv:+.2f} (limiar={limiar}) odd={o_mais}{marca}{shrink_tag}{aviso_exato}")
+              f"gap={gap:+.1f}pp desv={desv:+.2f} (limiar={limiar}) odd={o_mais}{marca}{shrink_tag}{aviso_exato}{teto_tag}")
 
         if label_s == "BRUTO":
             resultado_bruto = {
-                "n": n, "emp": p_mais_uso, "fair": fair[0], "gap_pp": gap, "desv": desv,
+                "n": n, "emp": p_mais_uso, "fair": fair[0], "gap_pp": gap, "desv": desv, "desv_bruto": desv_bruto,
                 "limiar": limiar, "marcou": marcou, "exato_alto": bool(p_exato_emp > LIMIAR_EXATO_ALTO),
-                "p_exato_emp": p_exato_emp, "fair_menos": fair[1], "o_menos": o_menos,
+                "p_exato_emp": p_exato_emp, "fair_menos": fair[1], "o_menos": o_menos, "desv_capado": capado,
             }
     return resultado_bruto

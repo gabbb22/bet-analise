@@ -187,6 +187,87 @@ def validar_m_fixo(res, m_fixo):
     return pd.DataFrame(linhas_r).sort_values("reducao_mse_pct", ascending=False), res
 
 
+def validar_contra_bilhetes_reais(p, tj):
+    """Valida M_SHRINKAGE contra os bilhetes REAIS de verdade apostados
+    (log_apostas.csv), nao contra split sintetico de partidas.csv como
+    rodar()/validar_m_fixo() fazem acima. Pergunta diferente e mais direta
+    (pedido do Gabriel, 24/08/2026, ver CONTEXTO.md "Melhoria de
+    calibracao"): a probabilidade ENCOLHIDA que foi de fato usada na hora
+    de decidir cada bilhete (prob_real_pct, ja gravada no log) prevê melhor
+    o resultado real do que a frequencia BRUTA (sem encolher) teria
+    previsto?
+
+    So entram mercados onde o shrinkage e de fato aplicado ao vivo hoje --
+    "Escanteio" (periodo ALL, m=25) e "Escanteio 1T" (periodo 1ST, m=35).
+    "Escanteio 1T combinado" fica de fora: usa serie_combinada(), que NUNCA
+    recebe shrinkage no codigo ao vivo (avaliar_2way e chamado sem
+    estatistica/periodo/p0_mais pra esse mercado -- ver varredura_auto.py) --
+    incluir aqui testaria uma coisa que o sistema nao faz de verdade.
+
+    BRUTO e recalculado HOJE com a base historica atual (um pouco maior que
+    a que existia no momento de cada bilhete -- pequeno lookahead, mas
+    aproximacao razoavel pra essa checagem, nao um backtest formal como
+    rodar()). O mando (mandante/visitante) de cada bilhete e derivado da
+    ordem no campo `confronto` ("Mandante x Visitante", convencao usada em
+    todo o projeto), nao de uma nova consulta a partidas.csv."""
+    import sys
+    sys.path.insert(0, ".")
+    from _shared.varredura import M_SHRINKAGE, shrink as shrink_v, p0_populacao
+
+    MAPA_PERIODO = {"Escanteio": "ALL", "Escanteio 1T": "1ST"}
+
+    log = pd.read_csv("futebol/data/log_apostas.csv")
+    log = log[(log["tipo"] == "real") & (log["resultado"].isin(["ganhou", "perdeu"]))]
+    log = log[log["mercado"].isin(MAPA_PERIODO)].copy()
+
+    linhas = []
+    for _, row in log.iterrows():
+        periodo = MAPA_PERIODO[row["mercado"]]
+        m = M_SHRINKAGE.get(("Corner kicks", periodo), 0)
+        if " x " not in str(row["confronto"]):
+            continue
+        mandante_nome, visitante_nome = row["confronto"].split(" x ", 1)
+        time_alvo = str(row["time_alvo"]).strip()
+        if time_alvo == mandante_nome.strip():
+            lado = "mandante"
+        elif time_alvo == visitante_nome.strip():
+            lado = "visitante"
+        else:
+            continue  # nome nao bate exato (ex: variacao de grafia) -- pula, nao adivinha
+
+        d = tj[(tj["estatistica"] == "Corner kicks") & (tj["periodo"] == periodo)].copy()
+        d["mandante_v"] = pd.to_numeric(d["mandante"], errors="coerce")
+        d["visitante_v"] = pd.to_numeric(d["visitante"], errors="coerce")
+        d = d.merge(p[["jogo_id", "mandante", "visitante", "campeonato"]], on="jogo_id", suffixes=("", "_time"))
+        d = d[d["campeonato"] == row["campeonato"]]
+        col_time = "mandante_time" if lado == "mandante" else "visitante_time"
+        col_val = "mandante_v" if lado == "mandante" else "visitante_v"
+        serie_time = d[d[col_time] == time_alvo][col_val].dropna()
+        n = len(serie_time)
+        if n == 0:
+            continue
+
+        linha = float(row["linha"])
+        k_mais = int((serie_time > linha).sum())
+        p_bruto_mais = k_mais / n
+        p0_mais, _ = p0_populacao(tj, p, "Corner kicks", periodo, linha)
+        p_shrunk_mais = shrink_v(k_mais, n, p0_mais, m) if (m > 0 and p0_mais is not None) else p_bruto_mais
+
+        lado_apostado = row["lado"]
+        p_bruto = p_bruto_mais if lado_apostado == "mais" else (1 - p_bruto_mais)
+        p_shrunk = p_shrunk_mais if lado_apostado == "mais" else (1 - p_shrunk_mais)
+        ganhou = 1 if row["resultado"] == "ganhou" else 0
+
+        linhas.append({
+            "id": row["id"], "mercado": row["mercado"], "confronto": row["confronto"],
+            "time_alvo": time_alvo, "linha": linha, "lado": lado_apostado, "n_hoje": n,
+            "p_bruto": p_bruto, "p_shrunk_recalc": p_shrunk,
+            "p_registrado": float(row["prob_real_pct"]) / 100, "ganhou": ganhou,
+        })
+
+    return pd.DataFrame(linhas)
+
+
 def tabela_calibracao_comparada(res):
     res = res.copy()
     res["faixa_bruto"] = pd.cut(res["p_hat"], bins=[0, .2, .4, .5, .6, .8, 1.0])
@@ -230,7 +311,7 @@ if __name__ == "__main__":
     print("Esse split (indice%3==2 vira teste) nunca participou da escolha do m -- e o teste honesto de generalizacao.\n")
     import sys
     sys.path.insert(0, ".")
-    from varredura import M_SHRINKAGE
+    from _shared.varredura import M_SHRINKAGE
 
     res_fold3 = rodar(p, tj, modo="fold3")
     relatorio_bruto(res_fold3)
@@ -249,5 +330,30 @@ if __name__ == "__main__":
     print(tab_bruto.to_string(float_format=lambda x: f"{x:.3f}"))
     print("\n=== calibracao (fold3): p_shrunk medio x p_real medio (SHRUNK, m fixo) ===")
     print(tab_shrunk.to_string(float_format=lambda x: f"{x:.3f}"))
+
+    print("\n\n############## VALIDACAO CONTRA BILHETES REAIS (log_apostas.csv, 24/08/2026) ##############\n")
+    print("Pergunta diferente das secoes acima: a probabilidade ENCOLHIDA que foi de fato usada pra "
+          "decidir cada bilhete real preve melhor o resultado do que a frequencia bruta (sem encolher) "
+          "teria previsto? So mercados onde o shrinkage e aplicado ao vivo hoje (Escanteio ALL, Escanteio 1T).\n")
+    reais = validar_contra_bilhetes_reais(p, tj)
+    if reais.empty:
+        print("Nenhum bilhete real elegivel (Escanteio/Escanteio 1T, ja resolvido) encontrado.")
+    else:
+        def brier(col):
+            return float(((reais[col] - reais["ganhou"]) ** 2).mean())
+
+        print(f"Bilhetes reais avaliados: {len(reais)}")
+        print(f"Brier BRUTO (sem encolher, recalculado hoje):        {brier('p_bruto'):.4f}")
+        print(f"Brier SHRUNK recalculado hoje (mesmo m, base atual): {brier('p_shrunk_recalc'):.4f}")
+        print(f"Brier REGISTRADO (o que foi usado na hora do bilhete): {brier('p_registrado'):.4f}")
+        print(f"Taxa real de acerto: {reais['ganhou'].mean()*100:.1f}%")
+        print(f"Probabilidade media BRUTA:       {reais['p_bruto'].mean()*100:.1f}%")
+        print(f"Probabilidade media SHRUNK hoje: {reais['p_shrunk_recalc'].mean()*100:.1f}%")
+        print(f"Probabilidade media REGISTRADA:  {reais['p_registrado'].mean()*100:.1f}%")
+        print("\nAVISO: BRUTO/SHRUNK recalculados com a base historica de HOJE, um pouco maior que a que "
+              "existia no momento de cada bilhete -- pequeno lookahead, nao e um backtest formal fora da "
+              "amostra como as secoes acima. Serve pra responder 'o shrinkage ajuda nos bilhetes reais', "
+              "nao pra recalibrar m com precisao.")
+        reais.to_csv("futebol/data/backtest_validacao_bilhetes_reais.csv", index=False, encoding="utf-8")
 
     res_fold3_shrunk.to_csv("futebol/data/backtest_validacao_shrinkage.csv", index=False, encoding="utf-8")
