@@ -30,7 +30,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 
 JANELA_DIAS = 7  # limita chamadas -- Odds-API free tier e 100/h, compartilhado com fechamento.yml
 
-from _shared.odds_api import buscar_evento, eventos, odds_evento, escanteios_time, escanteios_1t_combinado, gols_time
+from _shared.odds_api import buscar_evento, eventos, odds_evento, escanteios_time, escanteios_1t_combinado, cartoes_combinado, gols_time
 from scraper import COMPETICOES
 from _shared.varredura import avaliar_2way, p0_populacao, devig_2way
 from varredura_auto import serie, serie_combinada, resolver_nome_historico
@@ -119,6 +119,27 @@ def _avaliar_jogo(liga, campeonato, evento):
                 lado_ok, odd_ok, real_pct, justa_pct = _lado_e_odd(r["gap_pp"], r["emp"], r["fair"], float(o_mais), float(o_menos))
                 candidatos.append({
                     "mercado": "Escanteio 1T combinado", "time_alvo": f"{time_nome} (perspectiva)",
+                    "linha": linha, "lado": lado_ok, "odd": odd_ok,
+                    "prob_real_pct": real_pct, "prob_justa_pct": justa_pct,
+                    "desvio_sd": r["desv"], "amostra_n": r["n"],
+                })
+
+    # cartao combinado -- corrigido 24/08/2026: antes so existia em
+    # varredura_auto.py como print sem avaliacao (ver historico ali). Cartao
+    # tinha ZERO cobertura automatizada apesar de ter a 2a melhor taxa de
+    # acerto historica do log (60,0%, atras so de gols -- ver CONTEXTO.md,
+    # "Escanteio performa pior que gols/cartao"). Mesmo padrao do escanteio
+    # 1T combinado acima -- sem shrinkage (nao validado pra serie combinada).
+    cart = cartoes_combinado(mercados)
+    if cart and cart[1] and cart[2]:
+        linha, o_mais, o_menos = cart
+        for lado, time_nome in [("mandante", mandante), ("visitante", visitante)]:
+            sub = serie_combinada("Yellow cards", "ALL", time_nome, lado, campeonato)
+            r = avaliar_2way(f"{time_nome}-CARTAO-COMBINADO", sub, linha, float(o_mais), float(o_menos), n_linhas_escada=1)
+            if r and r["marcou"]:
+                lado_ok, odd_ok, real_pct, justa_pct = _lado_e_odd(r["gap_pp"], r["emp"], r["fair"], float(o_mais), float(o_menos))
+                candidatos.append({
+                    "mercado": "Cartão combinado", "time_alvo": f"{time_nome} (perspectiva)",
                     "linha": linha, "lado": lado_ok, "odd": odd_ok,
                     "prob_real_pct": real_pct, "prob_justa_pct": justa_pct,
                     "desvio_sd": r["desv"], "amostra_n": r["n"],

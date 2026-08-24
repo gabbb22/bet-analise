@@ -313,10 +313,21 @@ def main():
         print("  mercado nao disponivel")
 
     print("\n========== CARTAO COMBINADO (mercado direto) ==========")
+    # Corrigido 24/08/2026: ate aqui so imprimia a odd, nunca comparava contra
+    # o historico -- cartao tinha ZERO cobertura no pipeline automatico apesar
+    # de ter a 2a melhor taxa de acerto historica do log (60,0%, atras so de
+    # gols 61,5%, contra 43,2% de escanteio) -- ver CONTEXTO.md, "Escanteio
+    # performa pior que gols/cartao". Mesmo padrao do ESCANTEIO 1T COMBINADO
+    # acima: serie por perspectiva de cada time (nao a dupla especifica), sem
+    # shrinkage (nao validado pra serie combinada, mesma cautela ja aplicada
+    # la em cima).
     cart = cartoes_combinado(mercados)
     if cart:
         linha, o_mais, o_menos = cart
-        print(f"  linha={linha} odd_mais={o_mais} odd_menos={o_menos} (nao ha serie combinada de cartao pra comparar ainda)")
+        for lado, time_nome in [("mandante", args.mandante), ("visitante", args.visitante)]:
+            sub = serie_combinada("Yellow cards", "ALL", time_nome, lado, campeonato)
+            resultado = avaliar_2way(f"{time_nome}-CARTAO-COMBINADO", sub, linha, float(o_mais), float(o_menos), n_linhas_escada=1)
+            _print_momento_linha(time_nome, "Yellow cards", "ALL", linha, resultado)
     else:
         print("  mercado nao disponivel")
 

@@ -1948,3 +1948,83 @@ aqui agora", primeiro perguntar "o pipeline rodou de verdade?". O
 Gabriel pegou isso só de desconfiômetro, sem ver o código — vale manter
 esse ceticismo por padrão daqui pra frente quando um recorte inteiro
 vier zerado.
+
+---
+
+## Escanteio performa pior que gols/cartão -- achado e correção (24/08/2026)
+
+**Contexto:** depois de resolver os 28 bilhetes reais + 3 paper pendentes
+até 23/08 (saldo real -14,34u desde a pausa de 03/08, sem mudança porque
+tudo tem stake=0), o Gabriel perguntou se dava pra melhorar o sistema
+com base no que já temos. Em vez de resposta genérica, puxamos o
+histórico completo (112 bilhetes resolvidos) por mercado:
+
+| Mercado | Bilhetes | Taxa de acerto |
+|---|---|---|
+| Escanteio | 37 | 43,2% |
+| Escanteio 1T combinado | 24 | 45,8% |
+| Chutes 1T | 12 | 16,7% |
+| Gols | 13 | 61,5% |
+| Cartão | 10 | 60,0% |
+
+**Escanteio é o mercado mais usado (69 dos 112 bilhetes) e tem a pior
+taxa entre os que têm amostra razoável.** Isso não contradiz o achado
+antigo do backtest ("escanteio é o mercado mais estável" -- ver
+"Diagnóstico dia 3" acima) -- são perguntas diferentes: estabilidade mede
+se a frequência histórica prevê bem a frequência futura (propriedade do
+dado), não se a casa erra o preço nesse mercado especificamente
+(propriedade do mercado). É bem possível que escanteio seja precificado
+de forma mais eficiente pela bet365 (mercado mais estudado, mais gente
+aposta nele) do que gols/cartão -- ambos com amostra ainda pequena (13 e
+10, abaixo do piso de 20 do projeto), então isso é "observar", não uma
+regra fechada ainda.
+
+**Segundo achado, mais fraco:** dentro de escanteio, "mais" acerta 48,1%
+(n=27) contra 41,2% (n=34) do "menos" -- bate com o padrão notado na
+rodada de 22-23/08 (Fluminense 11 vs linha 6,5, Corinthians 14 vs 4,5,
+Santos 10 vs 6,5, todos "menos" estourando longe, não por pouco). Também
+registrado como observação, não como regra -- não criamos limiar novo
+nem penalizamos "menos" no código, só documentamos pra acompanhar.
+
+### Bug real achado no processo: cartão combinado nunca era avaliado
+
+Ao tentar "dar mais peso a cartão" no código, achamos que **`varredura_auto.py`
+buscava a odd do mercado "Cartão combinado" (Number of Cards In Match) mas
+nunca comparava contra o histórico** -- só imprimia a linha e a odd com o
+comentário "não há série combinada de cartão pra comparar ainda". Ou seja:
+cartão tinha **cobertura zero no pipeline automático** (nem `varredura_auto.py`
+nem `varredura_lote.py`) apesar de ter a 2ª melhor taxa de acerto histórica
+-- os 10 bilhetes de cartão no log são todos de método manual dos primeiros
+dias do projeto, antes da automação via Odds-API.
+
+**Corrigido nos dois scripts**, mesmo padrão já usado pro escanteio 1T
+combinado (série por perspectiva de cada time via `serie_combinada`, sem
+shrinkage -- não validado pra série combinada, mesma cautela já aplicada
+lá): `varredura_auto.py` agora avalia e imprime `[BRUTO]` + momento +
+contra-odd pro cartão combinado igual já fazia pra escanteio 1T;
+`varredura_lote.py` (`_avaliar_jogo`) ganhou o mesmo mercado na lista de
+candidatos possíveis do lote.
+
+Testado com dado simulado (linha 4,5, odds 1,85/1,95) contra Botafogo e
+Athletico -- achou série histórica real (n=85 e n=68), avaliou
+corretamente (Botafogo: gap+21,6pp, desv+4,49, marcou candidato; e o
+mecanismo de momento/contra-odd já criado em 17/08 disparou sozinho por
+cima disso, sem precisar de mudança adicional).
+
+### Bloqueio novo achado no teste: Odds-API não libera mais Bet365
+
+Tentando um teste ao vivo completo (não só simulado), `odds_evento()`
+retornou **403 "Access denied. You're allowed max 2 bookmakers. Allowed:
+Betano, KTO"** -- a conta não tem mais acesso ao Bet365, que é o
+bookmaker padrão (`bookmaker="Bet365"`) usado em toda a base de código
+(`eventos()`, `buscar_evento()`, `odds_evento()`). Testado com
+`bookmaker="Betano"` -- funciona, mas devolve só 2 mercados pro mesmo
+jogo (contra ~100 do Bet365), não cobre escanteio/cartão/gols por time
+que o projeto inteiro depende. **Isso bloqueia a coleta de odds ao vivo
+inteira** (não só cartão) -- `fechamento.yml` também usa o bookmaker
+default e provavelmente está batendo nisso desde que a mudança aconteceu
+do lado da Odds-API. **Ação pendente do Gabriel**: checar a conta em
+odds-api.io -- selecionar Bet365 de volta (se o plano permitir) ou usar
+`PUT /bookmakers/selected/clear` (mencionado no próprio erro) pra resetar
+a seleção. Não investigado mais a fundo aqui porque é ação de conta, não
+de código.
